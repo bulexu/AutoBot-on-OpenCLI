@@ -1,0 +1,31 @@
+{
+  "manifest": {
+    "id": "subscription-draft",
+    "version": "1.0.0",
+    "schemaVersion": 1,
+    "endpoints": [{ "method": "GET", "origin": "https://oa.feishu.cn", "path": "/subscriptions/" }],
+    "inputs": [
+      {
+        "key": "adminUrl",
+        "label": "订阅号新建内容后台地址",
+        "type": "string",
+        "required": true,
+        "default": "https://oa.feishu.cn/subscriptions/admin/account-admin/7710139273966865666/article-card"
+      },
+      {
+        "key": "articlePath",
+        "label": "投稿缓存 JSON 的绝对路径",
+        "type": "string",
+        "required": true
+      },
+      { "key": "author", "label": "作者", "type": "string", "required": true },
+      {
+        "key": "coverPath",
+        "label": "PNG 或 JPG 封面的绝对路径",
+        "type": "string",
+        "required": true
+      }
+    ]
+  },
+  "workflow": { "steps": [{ "id": "save-draft", "op": "subscription.draft" }] }
+}

@@ -38,6 +38,11 @@ export type StepOutcome = {
 };
 
 export type ExecutionOptions = {
+  subscriptionDraft?: (
+    op: 'subscription.draft' | 'subscription.process',
+    parameters: Record<string, InputValue>,
+    mode: ExecutionOptions['mode'],
+  ) => Promise<RecordData>;
   browser?: (step: BrowserStep) => Promise<RecordData>;
   competitorMonthly?: (
     step: CompetitorStep & { month: string; requestIntervalMs: number },
@@ -210,6 +215,47 @@ export async function executeFlow(
     // real execution path instead of guessing it from the failure position.
     const startedAt = Date.now();
     try {
+      if (step.op === 'subscription.draft' || step.op === 'subscription.process') {
+        if (!options.subscriptionDraft) throw new Error('订阅号草稿执行环境未配置');
+        const record = await options.subscriptionDraft(step.op, parameters, options.mode);
+        const rows = step.op === 'subscription.process' ? recordList(record.report) : [record];
+        options.savePage?.(step.id, 1, rows);
+        for (const row of rows) {
+          if (row.error) options.onWarning?.(`${row.recordId}: ${row.error}`);
+          if (step.op === 'subscription.draft' || row.draftUrl) {
+            browserResults.push({
+              stepId: step.id,
+              title: row.title,
+              url: row.draftUrl ?? row.url,
+            });
+          }
+        }
+        if (Array.isArray(record.outsideView) && record.outsideView.length) {
+          options.onWarning?.(`投稿不在指定视图中：${record.outsideView.join('、')}`);
+        }
+        if (step.op === 'subscription.process' && Array.isArray(record.stages)) {
+          for (const [index, stage] of record.stages.entries()) {
+            options.onStep?.({
+              seq: index,
+              stepId: String(stage.id),
+              op: `subscription.${stage.id}`,
+              status: stage.failed ? 'failed' : 'succeeded',
+              rows: Number(stage.rows),
+              durationMs: Math.round(Number(stage.durationMs)),
+            });
+          }
+        } else {
+          options.onStep?.({
+            seq,
+            stepId: step.id,
+            op: step.op,
+            status: 'succeeded',
+            rows: rows.length,
+            durationMs: Date.now() - startedAt,
+          });
+        }
+        continue;
+      }
       if (step.op === 'browser.open' || step.op === 'browser.title') {
         if (!options.browser) throw new Error('浏览器执行环境未配置');
         const record = await options.browser(step);

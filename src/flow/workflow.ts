@@ -92,8 +92,18 @@ export type CompetitorStep = {
 export type BrowserStep =
   | { id: string; op: 'browser.open'; url: string }
   | { id: string; op: 'browser.title'; url: string };
+type SubscriptionDraftStep =
+  { id: string; op: 'subscription.draft' } | { id: string; op: 'subscription.process' };
+
 type Step =
-  BrowserStep | ReadStep | MapStep | WriteStep | CompetitorStep | BitableReadStep | TransformStep;
+  | SubscriptionDraftStep
+  | BrowserStep
+  | ReadStep
+  | MapStep
+  | WriteStep
+  | CompetitorStep
+  | BitableReadStep
+  | TransformStep;
 
 export type Workflow = { steps: Step[] };
 export type Manifest = {
@@ -322,6 +332,34 @@ export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
         outputs.add(id);
         break;
       }
+      case 'subscription.draft':
+      case 'subscription.process':
+        if (workflow.steps.length !== 1) throw new Error('订阅号草稿必须是唯一的步骤');
+        const required = ['adminUrl'];
+        if (step.op === 'subscription.draft') required.push('articlePath', 'author', 'coverPath');
+        for (const key of required) {
+          const input = inputs.find((entry) => entry.key === key);
+          if (!input || input.type !== 'string' || !input.required)
+            throw new Error(`订阅号草稿缺少必填参数：${key}`);
+          if ((key === 'articlePath' || key === 'coverPath') && input.default !== undefined)
+            throw new Error('草稿本地文件路径必须由用户填写');
+        }
+        if (step.op === 'subscription.process') {
+          const cover = inputs.find((entry) => entry.key === 'coverPath');
+          if (cover && (cover.type !== 'string' || cover.default !== undefined))
+            throw new Error('自定义封面路径必须由用户填写');
+
+          const record = inputs.find((entry) => entry.key === 'recordId');
+          if (record && (record.type !== 'string' || record.default !== undefined))
+            throw new Error('投稿记录 ID 必须是用户填写的字符串');
+          assertEndpoint(
+            manifest as Manifest,
+            new URL('https://open.feishu.cn/open-apis/wiki/v2/spaces/get_node'),
+            'GET',
+          );
+        }
+        assertEndpoint(manifest as Manifest, new URL('https://oa.feishu.cn/subscriptions/'), 'GET');
+        break;
       case 'browser.open':
       case 'browser.title':
         assertEndpoint(manifest as Manifest, new URL(string(step.url, 'Browser URL')), 'GET');

@@ -3,6 +3,7 @@ import { parseOpenCliDoctor } from './opencli-doctor.ts';
 import { tagStepFailure } from './failure.ts';
 import { execFile } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertEndpoint, at, validateFlow } from '../flow/workflow.ts';
@@ -34,6 +35,12 @@ type RunRequest = {
 const electronBootstrap = fileURLToPath(
   new URL('../integrations/opencli-electron.mjs', import.meta.url),
 );
+const subscriptionDraftWorker = fileURLToPath(
+  new URL('../../scripts/subscription-draft.mjs', import.meta.url),
+);
+const subscriptionProcessWorker = fileURLToPath(
+  new URL('../../scripts/subscription-process.mjs', import.meta.url),
+);
 const commandModule = new URL('../integrations/opencli-command.ts', import.meta.url).href;
 
 export class OpenCliRunner {
@@ -47,16 +54,11 @@ export class OpenCliRunner {
     this.options = options;
   }
 
-  private command(args: string[], timeoutMs: number) {
-    const { node, nodeArgs, electronAsNode, openCliEntry, profileDirectory } = this.options;
+  private command(args: string[], timeoutMs: number, entry = this.options.openCliEntry) {
+    const { node, nodeArgs, electronAsNode, profileDirectory } = this.options;
     return {
       executable: node,
-      args: [
-        ...(nodeArgs ?? []),
-        ...(electronAsNode ? [electronBootstrap] : []),
-        openCliEntry,
-        ...args,
-      ],
+      args: [...(nodeArgs ?? []), ...(electronAsNode ? [electronBootstrap] : []), entry, ...args],
       timeoutMs,
       env: {
         ...Object.fromEntries(
@@ -164,6 +166,67 @@ cli({
             (step.op === 'http.read' && step.intervalParameter),
         );
         if (
+          workflow.steps[0]?.op === 'subscription.draft' ||
+          workflow.steps[0]?.op === 'subscription.process'
+        ) {
+          result = await executeFlow(manifest, workflow, {
+            mode: request.mode,
+            inputs: bindings.inputs,
+            savePage: (step, page, rows) => store.savePage(runId, step, page, rows),
+            onStep: (step) => store.saveStep(runId, step),
+            subscriptionDraft: async (operation, parameters, mode) => {
+              const combined = operation === 'subscription.process';
+              const paths = combined
+                ? parameters.coverPath === undefined
+                  ? []
+                  : [parameters.coverPath]
+                : [parameters.articlePath, parameters.coverPath];
+              for (const value of paths) {
+                if (typeof value !== 'string' || !isAbsolute(value))
+                  throw new Error('投稿缓存和封面必须使用本机文件的绝对路径');
+              }
+              const command = this.command(
+                [
+                  ...(combined
+                    ? parameters.recordId
+                      ? [`--record=${parameters.recordId}`]
+                      : []
+                    : [
+                        '--flow-worker',
+                        `--article=${parameters.articlePath}`,
+                        `--author=${parameters.author}`,
+                      ]),
+                  `--url=${parameters.adminUrl}`,
+                  ...(parameters.coverPath === undefined
+                    ? []
+                    : [`--cover=${parameters.coverPath}`]),
+                  ...(mode === 'preview' ? ['--preview'] : []),
+                ],
+                combined ? 1_800_000 : 600_000,
+                combined ? subscriptionProcessWorker : subscriptionDraftWorker,
+              );
+              const response = await runOpenCli(
+                {
+                  ...command,
+                  env: {
+                    ...command.env,
+                    AUTOBOT_LARK_HOME: homedir(),
+                    AUTOBOT_SUBSCRIPTION_RECEIPTS: join(profileDirectory, 'subscription-receipts'),
+                    AUTOBOT_OPENCLI_ENTRY: this.options.openCliEntry,
+                    AUTOBOT_OPENCLI_PREFIX: JSON.stringify([
+                      ...(this.options.nodeArgs ?? []),
+                      ...(this.options.electronAsNode ? [electronBootstrap] : []),
+                    ]),
+                  },
+                },
+                null,
+              );
+              if (!response || typeof response !== 'object' || Array.isArray(response))
+                throw new Error('订阅号草稿返回格式无效');
+              return response as Record<string, unknown>;
+            },
+          });
+        } else if (
           workflow.steps.some((step) => step.op === 'browser.open' || step.op === 'browser.title')
         ) {
           const session = 'autobot-' + runId;

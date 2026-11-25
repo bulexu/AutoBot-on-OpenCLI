@@ -56,6 +56,8 @@ const opLabels: Record<string, string> = {
   'competitor.monthly': '竞品月销量抓取',
   'browser.open': '打开网页',
   'browser.title': '读取页面标题',
+  'subscription.draft': '保存订阅号图文草稿',
+  'subscription.process': '审核投稿并保存订阅号草稿',
   'http.read': 'HTTP 读取',
   'records.map': '字段映射',
   'bitable.upsert': '写入目标表',
@@ -93,7 +95,7 @@ function syncInputs() {
   inputs.value = next;
 }
 
-watch(() => flow.value.id, syncInputs);
+watch([() => flow.value.id, () => flow.value.version], syncInputs);
 
 async function guard(action: () => Promise<void>, pending: string, message = feedback) {
   if (busy.value) return;
@@ -349,6 +351,8 @@ onMounted(async () => {
           </div>
         </div>
 
+        <p v-if="feedback" class="feedback" role="status">{{ feedback }}</p>
+
         <Tabs default-value="overview" class="flow-tabs">
           <TabsList>
             <TabsTrigger value="overview">概览</TabsTrigger>
@@ -451,8 +455,6 @@ onMounted(async () => {
                 </li>
               </ul>
             </section>
-
-            <p class="feedback" role="status">{{ feedback }}</p>
           </TabsContent>
 
           <TabsContent value="credentials">

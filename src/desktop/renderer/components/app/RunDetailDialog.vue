@@ -60,6 +60,14 @@ const diagnosis = computed(() => {
 
 const opLabels: Record<string, string> = {
   'competitor.monthly': '竞品月销量抓取',
+  'subscription.draft': '保存订阅号图文草稿',
+  'subscription.process': '审核投稿并保存订阅号草稿',
+  'subscription.read-posts': '读取投稿',
+  'subscription.read-words': '读取违禁词',
+  'subscription.parse-posts': '解析投稿正文',
+  'subscription.review-words': '审核标题和正文',
+  'subscription.save-drafts': '保存通过初审的图文草稿',
+  'subscription.write-review': '回写审核状态和反馈评语',
   'http.read': 'HTTP 读取',
   'records.map': '字段映射',
   'bitable.upsert': '写入目标表',
@@ -114,7 +122,7 @@ function stepDetail(entry: StepEntry) {
   if (entry.state === 'pending') return '未执行';
   if (entry.state === 'unknown') return '无步骤记录';
   const parts: string[] = [];
-  if (entry.rows) parts.push(entry.rows + ' 条记录');
+  if (entry.rows !== undefined) parts.push(entry.rows + ' 条记录');
   if (entry.target) parts.push('目标表 · ' + entry.target);
   return parts.join(' · ') || '已完成';
 }

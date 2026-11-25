@@ -1,0 +1,442 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { basename, extname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { setTimeout } from 'node:timers/promises';
+
+import MarkdownIt from 'markdown-it';
+import { copyDocument } from './subscription-doc-copy.mjs';
+
+const markdownParser = new MarkdownIt();
+const opencli = fileURLToPath(
+  new URL('../node_modules/@jackwener/opencli/dist/src/main.js', import.meta.url),
+);
+
+function browser(session, ...args) {
+  let output;
+  try {
+    output = execFileSync(
+      process.execPath,
+      [
+        ...JSON.parse(process.env.AUTOBOT_OPENCLI_PREFIX ?? '[]'),
+        process.env.AUTOBOT_OPENCLI_ENTRY ?? opencli,
+        'browser',
+        '--session',
+        session,
+        ...args,
+      ],
+      {
+        encoding: 'utf8',
+        timeout: 30_000,
+        maxBuffer: 2 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      },
+    );
+  } catch (error) {
+    if (!error.stdout)
+      throw new Error(`OpenCLI ${args[0]} 执行失败（${error.code ?? error.signal}）`);
+    output = error.stdout;
+  }
+  const response = JSON.parse(output);
+  if (!response.ok) throw new Error(`OpenCLI ${args[0]} 失败：${response.error?.message}`);
+  return response.data;
+}
+
+async function waitFor(read, message) {
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const result = read();
+    if (result) return result;
+    await setTimeout(400);
+  }
+  throw new Error(message);
+}
+
+export async function runDraft(values, { beforeSave } = {}) {
+  const url = URL.parse(values.url ?? '');
+  const account = url?.pathname.match(
+    /^\/subscriptions\/admin\/account-admin\/(\d+)\/article-card\/?$/,
+  )?.[1];
+  if (!account || url.origin !== 'https://oa.feishu.cn' || url.username || url.password) {
+    throw new Error('--url 必须是飞书订阅号的「新建内容」后台地址');
+  }
+  if ((!values.article && !values.articleData) || !values.author?.trim()) {
+    throw new Error('请指定 --article <缓存 JSON> 和 --author <作者>');
+  }
+  const {
+    title,
+    markdown,
+    html,
+    images = [],
+    sourceUrl,
+  } = values.articleData ?? JSON.parse(readFileSync(values.article, 'utf8'));
+  if (
+    typeof title !== 'string' ||
+    !title.trim() ||
+    typeof markdown !== 'string' ||
+    !markdown.trim()
+  ) {
+    throw new Error('缓存 JSON 必须包含非空的 title 和 markdown');
+  }
+  const draftId = values['draft-id'];
+  if (draftId && !/^\d+$/.test(draftId)) throw new Error('--draft-id 必须是数字');
+  if (!values.cover && !draftId) throw new Error('飞书要求封面，请指定 --cover <PNG 或 JPG 文件>');
+  const extension = extname(values.cover ?? '').toLowerCase();
+  if (values.cover && !['.png', '.jpg', '.jpeg'].includes(extension))
+    throw new Error('封面须为 PNG 或 JPG 文件');
+  const cover = values.cover ? readFileSync(values.cover) : undefined;
+  if (cover && (!cover.length || cover.length > 10_000_000))
+    throw new Error('封面大小须在 10 MB 以内');
+  const mime = extension === '.png' ? 'image/png' : 'image/jpeg';
+  const author = values.author.trim();
+  if (values.preview) {
+    return { title, author, url: url.href, status: '只读预览', images: images.length };
+  }
+  const admin = `subscription-admin-${process.pid}`;
+  const editor = `subscription-editor-${process.pid}`;
+  const evaluate = (session, source) => browser(session, 'eval', source);
+  const capture = (session, filename) => {
+    if (!values.screenshots) return;
+    mkdirSync(values.screenshots, { recursive: true });
+    browser(session, 'screenshot', resolve(values.screenshots, filename));
+  };
+  const tabs = () => browser(admin, 'chrome', 'call', 'tabs.query', '[{}]');
+  const editorPath = `/subscriptions/account-admin/${account}/create-article`;
+  const isEditor = (address) => {
+    const candidate = URL.parse(address ?? '');
+    return (
+      candidate?.origin === url.origin &&
+      candidate.pathname === editorPath &&
+      candidate.searchParams.get('type') === '1'
+    );
+  };
+
+  let richHtml = html ?? markdownParser.render(markdown);
+  let richImages = images;
+  let contentSource = html && !sourceUrl ? 'attachment-rich-text' : 'markdown';
+  if (sourceUrl) {
+    try {
+      const direct = await copyDocument(
+        browser,
+        `subscription-source-${process.pid}`,
+        sourceUrl,
+        richHtml,
+      );
+      richHtml = direct.html;
+      richImages = direct.images;
+      contentSource = 'document-copy';
+    } catch (error) {
+      console.error(`飞书原文复制降级为 Markdown：${error.message}`);
+    }
+  }
+
+  if (draftId) {
+    const target = new URL(editorPath, url.origin);
+    target.search = new URLSearchParams({
+      role: url.searchParams.get('role') ?? '1',
+      type: '1',
+      folderId: draftId,
+    });
+    browser(editor, 'open', target.href);
+  } else {
+    browser(admin, 'open', url.href);
+    await waitFor(
+      () =>
+        evaluate(
+          admin,
+          `(() => {
+      if (location.pathname === '/subscriptions/admin/no-auth')
+        throw new Error('当前 Chrome 登录账号没有此订阅号的管理员权限');
+      const cards = [...document.querySelectorAll('[class*="articleCard--"]')]
+        .filter(card => [...card.querySelectorAll('[class*="title--"]')]
+          .some(label => label.textContent.trim() === '图文'));
+      if (cards.length !== 1 || location.origin + location.pathname !== ${JSON.stringify(url.origin + url.pathname.replace(/\/$/, ''))}) return false;
+      cards[0].setAttribute('data-autobot-draft-card', '');
+      return true;
+    })()`,
+        ),
+      '未找到唯一的图文卡片，请检查 Chrome 中的飞书登录状态和后台权限',
+    );
+    const existingTabs = new Set(tabs().map((tab) => tab.id));
+    capture(admin, '01-图文入口.png');
+    browser(admin, 'click', '[data-autobot-draft-card]');
+    const opened = await waitFor(() => {
+      const matches = tabs().filter((tab) => !existingTabs.has(tab.id) && isEditor(tab.url));
+      if (matches.length > 1) throw new Error('打开了多个图文编辑页');
+      return matches[0];
+    }, '图文卡片未打开编辑页');
+    const active = browser(
+      admin,
+      'chrome',
+      'call',
+      'tabs.query',
+      '[{"active":true,"lastFocusedWindow":true}]',
+    );
+    if (active.length !== 1 || active[0].id !== opened.id)
+      throw new Error('新编辑页不在当前前台，请重新运行');
+    if (!isEditor(browser(editor, 'bind').url)) throw new Error('OpenCLI 未绑定到新建图文页');
+  }
+
+  await waitFor(
+    () =>
+      evaluate(
+        editor,
+        'Boolean(document.querySelector(\'iframe[id^="ueditor_"]\')?.contentDocument?.body?.isContentEditable)',
+      ),
+    '图文正文编辑器未就绪',
+  );
+  const titleSelector = 'input[placeholder="请在这里输入标题"]';
+  const authorSelector = 'input[placeholder="请输入作者"]';
+  if (
+    draftId &&
+    !evaluate(
+      editor,
+      `new URL(location.href).searchParams.get('folderId') === ${JSON.stringify(draftId)} && document.querySelector(${JSON.stringify(titleSelector)})?.value === ${JSON.stringify(title)}`,
+    )
+  )
+    throw new Error('当前草稿 ID 或标题与缓存不一致');
+
+  for (const [selector, text] of [
+    [titleSelector, title],
+    [authorSelector, author],
+  ]) {
+    if (!browser(editor, 'fill', selector, text).verified)
+      throw new Error('标题或作者输入校验失败');
+  }
+  const sendToEditor = (value) => {
+    evaluate(editor, 'window.__autobotDraftInput = ""');
+    for (let offset = 0; offset < value.length; offset += 24_000) {
+      evaluate(
+        editor,
+        `void (window.__autobotDraftInput += ${JSON.stringify(value.slice(offset, offset + 24_000))})`,
+      );
+    }
+  };
+  const bodySelector = 'iframe[id^="ueditor_"]';
+  function chooseFile(selector, file) {
+    sendToEditor(file.base64);
+    evaluate(
+      editor,
+      `(() => {
+      const input = document.querySelector(${JSON.stringify(selector)});
+      if (!input) throw new Error('找不到图片上传控件');
+      const bytes = Uint8Array.from(atob(window.__autobotDraftInput), char => char.charCodeAt(0));
+      delete window.__autobotDraftInput;
+      const files = new DataTransfer();
+      files.items.add(new File([bytes], ${JSON.stringify(file.name)}, {type:${JSON.stringify(file.mime)}}));
+      input.files = files.files;
+      input.dispatchEvent(new Event('change', {bubbles:true}));
+    })()`,
+    );
+  }
+
+  const focusBody = `Object.values(window.UE?.instants ?? {}).find(item => item.body === document.querySelector(${JSON.stringify(bodySelector)})?.contentDocument?.body)`;
+  for (const [index, image] of richImages.entries()) {
+    // Use the editor's file-input handler and wait for it to replace the local preview with a hosted asset.
+    evaluate(
+      editor,
+      `(() => {
+      const instance = ${focusBody};
+      instance.setContent('<p><br></p>');
+      instance.focus(true);
+    })()`,
+    );
+    chooseFile('input[type="file"][id$="-file"]', image);
+    const uploaded = await waitFor(
+      () =>
+        evaluate(
+          editor,
+          `(() => {
+      const instance = ${focusBody};
+      const img = instance?.body.querySelector('img');
+      return img?.src?.startsWith('https://') ? img.src : null;
+    })()`,
+        ),
+      `正文第 ${index + 1} 张图片上传未完成`,
+    );
+    richHtml = richHtml.replaceAll(
+      `https://autobot.invalid/article-image/${index}"`,
+      `${uploaded.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`,
+    );
+  }
+
+  sendToEditor(richHtml);
+  const body = evaluate(
+    editor,
+    `(() => {
+    const instance = ${focusBody};
+    const template = document.createElement('template');
+    template.innerHTML = window.__autobotDraftInput;
+    delete window.__autobotDraftInput;
+    const allowed = new Set('p br div span h1 h2 h3 h4 h5 h6 ul ol li strong b em i u s del sup sub table thead tbody tfoot tr th td blockquote pre code hr a img'.toUpperCase().split(' '));
+    for (const el of template.content.querySelectorAll('*')) {
+      if (!allowed.has(el.tagName)) {
+        el.remove();
+        continue;
+      }
+      for (const name of el.getAttributeNames()) {
+        const href = el.tagName === 'A' && name === 'href';
+        const src = el.tagName === 'IMG' && name === 'src';
+        if (href || src) {
+          const url = URL.parse(el.getAttribute(name));
+          if (!url || !['https:', 'http:'].includes(url.protocol) || url.hostname === 'autobot.invalid') el.removeAttribute(name);
+        } else if (!(name === 'alt' && el.tagName === 'IMG') && !(['TD','TH'].includes(el.tagName) && ['rowspan','colspan'].includes(name)) && !(el.tagName === 'OL' && name === 'start')) {
+          el.removeAttribute(name);
+        }
+      }
+    }
+    const expected = template.content.querySelectorAll('img[src]').length;
+    instance.setContent(template.innerHTML);
+    instance.fireEvent('contentchange');
+    const actual = instance.body.querySelectorAll('img[src]').length;
+    if (actual !== expected || actual < ${richImages.length} || !(instance.body.textContent.trim() || actual)) return null;
+    return {
+      text: instance.body.innerText.replace(/\\s+/g, ' ').trim(),
+      images: [...instance.body.querySelectorAll('img[src]')].map(img => img.src),
+      structure: [...instance.body.querySelectorAll('h1,h2,h3,h4,h5,h6,li,strong,b,em,i,table,a[href]')].map(el => el.tagName),
+    };
+  })()`,
+  );
+  if (!body) throw new Error('富文本或图片输入校验失败');
+
+  function clickButton(label, selector = 'button') {
+    const found = evaluate(
+      editor,
+      `(() => {
+      const matches = [...document.querySelectorAll(${JSON.stringify(selector)})]
+        .filter(el => el.innerText.trim() === ${JSON.stringify(label)} && !el.disabled && el.getClientRects().length);
+      if (matches.length !== 1) return false;
+      matches[0].click();
+      return true;
+    })()`,
+    );
+    return found;
+  }
+
+  if (cover && !draftId) {
+    browser(editor, 'click', '[class*="coverArea--"] [class*="empty--"]');
+    const fileSelector = '[role="dialog"] input[type="file"][accept=".png, .jpg, .jpeg"]';
+    await waitFor(
+      () => evaluate(editor, `Boolean(document.querySelector(${JSON.stringify(fileSelector)}))`),
+      '未找到封面上传控件',
+    );
+    chooseFile(fileSelector, {
+      base64: cover.toString('base64'),
+      name: basename(values.cover),
+      mime,
+    });
+    await waitFor(
+      () => clickButton('下一步', '[role="dialog"] button'),
+      '封面上传后未出现可用的「下一步」按钮',
+    );
+    await waitFor(() => clickButton('确定', '[role="dialog"] button'), '未出现封面裁剪确认按钮');
+  }
+
+  await waitFor(
+    () =>
+      evaluate(
+        editor,
+        `Boolean(document.querySelector('[class*="coverArea--"] [class*="showCover--"]')) && !document.querySelector('[role="dialog"]')`,
+      ),
+    '封面上传未完成',
+  );
+
+  evaluate(editor, 'window.scrollTo(0, 0)');
+  capture(editor, '02-保存前.png');
+  await beforeSave?.();
+  if (!clickButton('保存')) throw new Error('未找到唯一可用的「保存」按钮');
+  if (draftId) await setTimeout(2500);
+  const saved = await waitFor(
+    () =>
+      evaluate(
+        editor,
+        `(() => {
+      const id = new URL(location.href).searchParams.get('folderId');
+      return id ? { draftId: id, draftUrl: location.href } : null;
+    })()`,
+      ),
+    '已点击保存，但未获得新草稿 ID。请先核对未发送列表再重试',
+  );
+  browser(editor, 'open', saved.draftUrl);
+  const persisted = await waitFor(
+    () =>
+      evaluate(
+        editor,
+        `(() => {
+    const frame = document.querySelector(${JSON.stringify(bodySelector)});
+    const content = frame?.contentDocument?.body;
+    if (!content?.innerText.trim() || document.querySelector(${JSON.stringify(titleSelector)})?.value !== ${JSON.stringify(title)}) return null;
+    return {
+      text: content.innerText.replace(/\\s+/g, ' ').trim(),
+      images: [...content.querySelectorAll('img[src]')].map(img => img.src),
+      structure: [...content.querySelectorAll('h1,h2,h3,h4,h5,h6,li,strong,b,em,i,table,a[href]')].map(el => el.tagName),
+    };
+  })()`,
+      ),
+    '草稿重新打开后未载入正文',
+  );
+  if (JSON.stringify(persisted) !== JSON.stringify(body))
+    throw new Error('保存后的正文、格式或图片与编辑器内容不一致');
+  const manage = new URL(url.href);
+  manage.pathname = manage.pathname.replace(/article-card\/?$/, 'article-manage');
+  browser(admin, 'open', manage.href);
+  const outcome = await waitFor(
+    () =>
+      evaluate(
+        admin,
+        `(() => {
+      const row = [...document.querySelectorAll('tr')].find(row => {
+        const cells = row.querySelectorAll('td');
+        return cells[0]?.innerText.trim() === ${JSON.stringify(title)} &&
+          [...cells].some(cell => cell.innerText.trim() === '草稿');
+      });
+      return row ? { url: location.href, status: '草稿' } : null;
+    })()`,
+      ),
+    '已点击保存，但尚未在未发送列表确认草稿。请核对后再重试',
+  );
+  capture(admin, '03-草稿列表.png');
+  return {
+    title,
+    author,
+    ...saved,
+    ...outcome,
+    images: persisted.images.length,
+    formattedElements: persisted.structure.length,
+    contentSource,
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { values } = parseArgs({
+    options: {
+      url: { type: 'string' },
+      preview: { type: 'boolean' },
+      'flow-worker': { type: 'boolean' },
+      article: { type: 'string' },
+      author: { type: 'string' },
+      cover: { type: 'string' },
+      'draft-id': { type: 'string' },
+      screenshots: { type: 'string' },
+    },
+  });
+
+  runDraft(values)
+    .then((result) => {
+      const data = values['flow-worker'] ? { ok: true, data: result } : result;
+      console.log(JSON.stringify(data, null, 2));
+    })
+    .catch((error) => {
+      if (values['flow-worker']) {
+        console.log(
+          JSON.stringify({
+            ok: false,
+            error: { code: 'SUBSCRIPTION_DRAFT_FAILED', message: error.message },
+          }),
+        );
+      } else {
+        console.error(error.message);
+      }
+      process.exitCode = 1;
+    });
+}

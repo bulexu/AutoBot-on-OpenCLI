@@ -1,0 +1,84 @@
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { isAbsolute, join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { fileURLToPath } from 'node:url';
+
+import { runDraft } from './subscription-draft.mjs';
+import { runReview } from './subscription-review.mjs';
+
+const { values } = parseArgs({
+  options: {
+    url: { type: 'string' },
+    cover: { type: 'string' },
+    record: { type: 'string' },
+    preview: { type: 'boolean' },
+  },
+});
+
+async function main() {
+  const { url, record, preview } = values;
+  const cover =
+    values.cover ??
+    fileURLToPath(new URL('../assets/subscription-placeholder.png', import.meta.url));
+  const recordIds = record?.split(/[,，]/).map((id) => id.trim());
+  if (recordIds?.some((id) => !/^rec[A-Za-z0-9]+$/.test(id)))
+    throw new Error('指定的投稿记录 ID 格式无效');
+  const input = await runDraft({
+    url,
+    cover,
+    author: '输入校验',
+    preview: true,
+    articleData: { title: '输入校验', markdown: '输入校验' },
+  });
+  const account = new URL(input.url).pathname.split('/')[4];
+  const directory = process.env.AUTOBOT_SUBSCRIPTION_RECEIPTS;
+  if (!preview && (!directory || !isAbsolute(directory))) throw new Error('未配置草稿运行记录目录');
+
+  return runReview(
+    { apply: !preview, record: recordIds },
+    {
+      beforePass: async (article, author) => {
+        mkdirSync(directory, { recursive: true, mode: 0o700 });
+        const file = join(directory, `${account}-${article.recordId}.json`);
+        const checksum = createHash('sha256')
+          .update(JSON.stringify({ article, author }))
+          .digest('hex');
+        if (existsSync(file)) {
+          const receipt = JSON.parse(readFileSync(file, 'utf8'));
+          if (!receipt.draftId) {
+            throw new Error('上次保存结果待核对，请先检查订阅号未发送列表，避免重复创建草稿');
+          }
+          if (receipt.checksum !== checksum) {
+            throw new Error('这条投稿已有草稿，内容已变化，请先人工核对原草稿');
+          }
+          return receipt;
+        }
+        const result = await runDraft(
+          { url, cover, author, articleData: article },
+          {
+            beforeSave: () =>
+              writeFileSync(file, JSON.stringify({ checksum }), { mode: 0o600, flag: 'wx' }),
+          },
+        );
+        const receipt = { checksum, draftId: result.draftId, draftUrl: result.draftUrl };
+        const temporary = `${file}.${process.pid}.tmp`;
+        writeFileSync(temporary, JSON.stringify(receipt), { mode: 0o600, flag: 'wx' });
+        renameSync(temporary, file);
+        return receipt;
+      },
+    },
+  );
+}
+
+try {
+  console.log(JSON.stringify({ ok: true, data: await main() }));
+} catch (error) {
+  console.log(
+    JSON.stringify({
+      ok: false,
+      error: { code: 'SUBSCRIPTION_PROCESS_FAILED', message: error.message },
+    }),
+  );
+  process.exitCode = 1;
+}

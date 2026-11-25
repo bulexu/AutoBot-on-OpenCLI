@@ -5,6 +5,11 @@ directories:
   output: dist
 files:
   - src/**/*
+  - scripts/subscription-draft.mjs
+  - scripts/subscription-doc-copy.mjs
+  - scripts/subscription-review.mjs
+  - scripts/subscription-process.mjs
+  - assets/subscription-placeholder.png
   - renderer-dist/**/*
   - package.json
 win:
@@ -12,3 +17,4 @@ win:
     - target: nsis
       arch:
         - x64
+afterPack: scripts/check-bundled-lark.cjs
