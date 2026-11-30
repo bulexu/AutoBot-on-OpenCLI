@@ -59,5 +59,16 @@ esac
 
 npm ci
 npm run build:renderer
+
+# npm ci 已安装当前平台的 Electron 时，复用本地分发包，避免打包器重复下载。
+electron_dist="$PWD/node_modules/electron/dist"
+case "$platform" in
+  darwin) electron_binary="$electron_dist/Electron.app/Contents/MacOS/Electron" ;;
+  win32) electron_binary="$electron_dist/electron.exe" ;;
+esac
+if [[ -f "$electron_binary" ]]; then
+  builder_args+=("--config.electronDist=$electron_dist")
+fi
+
 npm exec -- electron-builder "${builder_args[@]}" --publish never
 printf '构建完成，产物目录：%s/dist\n' "$PWD"
