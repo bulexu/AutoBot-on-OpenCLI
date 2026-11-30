@@ -1,3 +1,4 @@
+import { initializeMcp } from '../integrations/mcp-session.ts';
 import { setTimeout as delay } from 'node:timers/promises';
 import { flowExpression } from '../flow/expression.ts';
 import { parseJsonValue, readResponse } from '../integrations/http-response.ts';
@@ -49,6 +50,7 @@ export type ExecutionOptions = {
     options: ExecutionOptions,
   ) => Promise<WriteResult[]>;
 
+  resume?: { stepId: string; outputs: Record<string, RecordData[]> };
   inputs?: Record<string, unknown>;
   mode: 'preview' | 'replay';
   previewPages?: number;
@@ -122,6 +124,10 @@ async function readPages(
   if (method === 'POST' && !headers.has('content-type'))
     headers.set('content-type', 'application/json');
 
+  if (step.mcpSession) {
+    headers.set('accept', 'application/json, text/event-stream');
+    await initializeMcp(options.fetch ?? fetch, url, headers);
+  }
   const pagination = step.pagination && createPagination(step.pagination, url, body);
   // A paginated exchange keeps all pages for each sampled input so aggregates are complete.
   const previewLimit =
@@ -206,13 +212,29 @@ export async function executeFlow(
       if (warnings.length < 100) warnings.push(message);
     },
   };
-  const outputs = new Map<string, RecordData[]>();
+  const resumeIndex = options.resume
+    ? workflow.steps.findIndex((step) => step.id === options.resume!.stepId)
+    : 0;
+  if (resumeIndex < 0) throw new Error('恢复步骤不存在');
+  const outputs = new Map<string, RecordData[]>(Object.entries(options.resume?.outputs ?? {}));
+  if (options.resume) {
+    for (const step of workflow.steps.slice(0, resumeIndex)) {
+      if (
+        ['http.read', 'bitable.read', 'records.map', 'records.transform', 'browser.title'].includes(
+          step.op,
+        ) &&
+        !outputs.has(step.id)
+      )
+        throw new Error('恢复缺少已保存的步骤结果：' + step.id);
+    }
+  }
   const writes = [];
   const browserResults: { stepId: string; title: unknown; url: unknown }[] = [];
   for (const [seq, step] of workflow.steps.entries()) {
     // Each step is isolated so a failure names the step that stopped the run,
     // and every settled step reports what it produced so the UI can draw the
     // real execution path instead of guessing it from the failure position.
+    if (seq < resumeIndex) continue;
     const startedAt = Date.now();
     try {
       if (step.op === 'subscription.draft' || step.op === 'subscription.process') {
@@ -337,7 +359,7 @@ export async function executeFlow(
             if (typeof notice === 'string') options.onWarning?.(notice);
           }
         outputs.set(step.id, rows);
-        if (step.op === 'records.transform') options.savePage?.(step.id, 1, rows);
+        options.savePage?.(step.id, 1, rows);
         options.onStep?.({
           seq,
           stepId: step.id,
@@ -381,7 +403,7 @@ export async function executeFlow(
               parameters,
               (rows) => {
                 page++;
-                if (!step.responseMode) options.savePage?.(step.id, page, rows);
+                options.savePage?.(step.id, page, rows);
               },
               pace,
             );
@@ -396,7 +418,9 @@ export async function executeFlow(
             )
               rateLimited = true;
             if (step.responseMode === 'exchange') {
-              records.push({ input, error: error instanceof Error ? error.message : '请求失败' });
+              const failed = { input, error: error instanceof Error ? error.message : '请求失败' };
+              records.push(failed);
+              options.savePage?.(step.id, ++page, [failed]);
               continue;
             }
             lastFailure = error;
@@ -406,6 +430,7 @@ export async function executeFlow(
           }
         }
         if (!step.responseMode && failures && failures === selected.length) throw lastFailure;
+        if (step.responseMode && page === 0) options.savePage?.(step.id, 1, []);
         outputs.set(step.id, records);
         options.onStep?.({
           seq,
@@ -421,6 +446,7 @@ export async function executeFlow(
       if (step.op === 'records.map') {
         const mapped = source.map((row) => mapRecord(row, step.fields));
         outputs.set(step.id, mapped);
+        options.savePage?.(step.id, 1, mapped);
         options.onStep?.({
           seq,
           stepId: step.id,

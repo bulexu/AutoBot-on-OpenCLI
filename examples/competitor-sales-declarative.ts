@@ -21,10 +21,18 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
   return exportFlowPackage(
     {
       ...legacy.manifest,
-      version: '1.3.1',
+      version: '1.3.3',
       inputs: [
-        ...(legacy.manifest.inputs ?? []),
-        { key: 'productFilter', label: '产品范围', type: 'string' },
+        ...(legacy.manifest.inputs ?? []).map((input) => {
+          if (input.key !== 'month') return input;
+          return {
+            key: input.key,
+            label: input.label,
+            type: input.type,
+            required: input.required,
+            defaultSource: 'currentMonth',
+          };
+        }),
       ],
     },
     {
@@ -42,9 +50,9 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
             "德国": "amazon.de", "英国": "amazon.co.uk", "法国": "amazon.fr",
             "意大利": "amazon.it", "西班牙": "amazon.es", "美国": "amazon.com", "日本": "amazon.co.jp"
           };
-          $scope := inputs.productFilter;
+          $scope := "";
           $rates := sources.rates;
-          $rows := sources.competitors[监控状态 = "监控中" and ($not($exists($scope)) or 产品名 = $scope)];
+          $rows := sources.competitors[监控状态 = "监控中" and ($not($scope) or 产品名 = $scope)];
           $expanded := $rows.(
             $row := $;
             $keys($sites).(
@@ -80,7 +88,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
             $assert($count($distinct($matching.group)) = 1, "Conflicting competitor bindings");
             $matching[0]
           )});
-          {"records": [mode = "preview" and $not($exists($scope)) ? $unique[[0..1]] : $unique]}
+          {"records": [mode = "preview" and $not($scope) ? $unique[[0..1]] : $unique]}
         )`,
         },
         {

@@ -190,8 +190,8 @@ test('the October package previews, writes numeric values, and replays without d
               runId,
               mode,
               bindings: migrated
-                ? { inputs: { requestIntervalMs: 30 } }
-                : { inputs: { requestIntervalMs: 30 }, productFilter: 'Fixture' },
+                ? { inputs: { requestIntervalMs: 30, month: '2026-10' } }
+                : { inputs: { requestIntervalMs: 30, month: '2026-10' }, productFilter: 'Fixture' },
               credentials: [
                 { name: 'lark-app-id', origin: 'https://open.feishu.cn', value: 'fixture' },
                 { name: 'lark-app-secret', origin: 'https://open.feishu.cn', value: 'fixture' },
@@ -227,7 +227,17 @@ test('the October package previews, writes numeric values, and replays without d
       '{"records": $unique}',
     );
     modelWorkflow = JSON.stringify({
-      inputs: declarative.manifest.inputs,
+      inputs: declarative.manifest.inputs?.map((input) =>
+        input.key === 'month'
+          ? {
+              key: input.key,
+              label: input.label,
+              type: input.type,
+              required: true,
+              default: '2026-10',
+            }
+          : input,
+      ),
       steps: generatedSteps,
     }).replaceAll(base, 'BaseFlowRef1');
     for (const [index, table] of tables.entries())

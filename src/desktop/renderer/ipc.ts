@@ -35,6 +35,7 @@ export interface FlowInput {
   max?: number;
   required?: boolean;
   default?: string | number | boolean;
+  defaultSource?: 'currentMonth';
 }
 
 export interface FlowStatus {

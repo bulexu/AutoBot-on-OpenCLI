@@ -49,6 +49,7 @@ type ReadStep = {
   bind?: { query?: Record<string, string>; body?: Record<string, string> };
   pagination?: HttpPagination;
   responseMode?: 'exchange';
+  mcpSession?: boolean;
   previewInputLimit?: 'source';
   intervalParameter?: string;
   retry?: {
@@ -300,6 +301,8 @@ export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
           if (method !== 'POST') throw new Error('Only POST reads support a request body');
           object(step.body, 'request body');
         }
+        if (step.mcpSession !== undefined && (step.mcpSession !== true || method !== 'POST'))
+          throw new Error('MCP session requires POST');
         if (step.responseMode !== undefined && (step.responseMode !== 'exchange' || !step.from))
           throw new Error('HTTP exchange requires source records');
         if (

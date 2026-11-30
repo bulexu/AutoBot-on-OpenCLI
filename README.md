@@ -110,4 +110,9 @@ npm run check
 
 扩展运行时算子时，同步核对定义校验、执行、凭证绑定及结果展示。可用既有 API 样例验证只读预览和重复写入，用浏览器标题样例验证 RPA。架构与阶段计划见 [项目设计](docs/base.md)。
 
-在 Windows 打包环境执行 `npm run package:win`，生成 x64 NSIS 安装包，产物位于 `dist/`。
+在仓库根目录运行 [build.sh](build.sh) 构建安装包。需要 Node.js 24 或更新版本，构建时会安装依赖并校验目标平台的内置 `lark-cli`。
+
+- Windows x64 在 Git Bash 中执行 `./build.sh windows`，生成 NSIS 安装包。
+- macOS 执行 `./build.sh mac`，生成与当前 Node.js 架构一致的 DMG 安装包。
+
+省略参数会自动选择当前平台。产物位于 `dist/`。

@@ -278,7 +278,9 @@ onMounted(async () => {
             @click="switchFlow(item.id)"
           >
             <span class="flow-option-text">
-              <span class="flow-option-name">{{ item.alias ?? item.id }}</span>
+              <span class="flow-option-name" :title="item.alias ?? item.id">{{
+                item.alias ?? item.id
+              }}</span>
               <span class="muted">
                 {{
                   [
@@ -392,8 +394,14 @@ onMounted(async () => {
                     :min="field.min"
                     :max="field.max"
                     :step="field.type === 'number' ? 'any' : undefined"
-                    :required="field.required"
-                    :placeholder="field.type === 'month' ? 'YYYY-MM' : undefined"
+                    :required="field.required && !field.defaultSource"
+                    :placeholder="
+                      field.defaultSource === 'currentMonth'
+                        ? '留空使用运行时当前月份'
+                        : field.type === 'month'
+                          ? 'YYYY-MM'
+                          : undefined
+                    "
                   />
                 </Field>
               </FieldGroup>

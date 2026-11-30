@@ -941,7 +941,8 @@
 }
 
 .flow-option {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
@@ -952,6 +953,12 @@
   background: transparent;
   text-align: left;
   transition: background 0.12s ease;
+}
+
+.flow-option > [data-state] {
+  flex-shrink: 0;
+  white-space: nowrap;
+  word-break: keep-all;
 }
 
 .flow-option:hover:not(:disabled) {

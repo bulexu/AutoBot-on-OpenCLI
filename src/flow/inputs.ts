@@ -7,6 +7,7 @@ export type FlowInput = {
   min?: number;
   max?: number;
   default?: InputValue;
+  defaultSource?: 'currentMonth';
 };
 
 function matches(input: FlowInput, value: unknown): value is InputValue {
@@ -39,6 +40,10 @@ export function validateInputs(value: unknown): FlowInput[] {
       (input.max !== undefined && (input.type !== 'number' || !Number.isFinite(input.max))) ||
       (input.min ?? -Infinity) > (input.max ?? Infinity) ||
       (input.required !== undefined && typeof input.required !== 'boolean') ||
+      (input.defaultSource !== undefined &&
+        (input.defaultSource !== 'currentMonth' ||
+          input.type !== 'month' ||
+          input.default !== undefined)) ||
       (input.default !== undefined && !matches(input, input.default))
     ) {
       throw new Error('无效或重复的流程参数声明');
@@ -57,7 +62,12 @@ export function resolveInputs(definitions: FlowInput[], raw: unknown = {}) {
   const values = raw as Record<string, unknown>;
   return Object.fromEntries(
     definitions.flatMap((input) => {
-      const value = Object.hasOwn(values, input.key) ? values[input.key] : input.default;
+      const now = new Date();
+      const fallback =
+        input.defaultSource === 'currentMonth'
+          ? String(now.getFullYear()) + '-' + String(now.getMonth() + 1).padStart(2, '0')
+          : input.default;
+      const value = Object.hasOwn(values, input.key) ? values[input.key] : fallback;
       if (value === undefined || value === '') {
         if (input.required) throw new Error(`请填写 ${input.label}`);
         return [];

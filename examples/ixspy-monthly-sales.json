@@ -1,0 +1,149 @@
+{
+  "manifest": {
+    "id": "ixspy-aliexpress-monthly-sales",
+    "version": "1.1.1",
+    "schemaVersion": 1,
+    "inputs": [
+      {
+        "key": "month",
+        "label": "抓取月份",
+        "type": "month",
+        "required": true,
+        "defaultSource": "currentMonth"
+      },
+      {
+        "key": "requestIntervalMs",
+        "label": "请求间隔（毫秒）",
+        "type": "number",
+        "default": 1000,
+        "min": 0,
+        "max": 10000
+      }
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "origin": "https://open.ixspy.com",
+        "path": "/api/v1/aliexpress/product-trend-data"
+      },
+      {
+        "method": "POST",
+        "origin": "https://meta.magene.cn",
+        "path": "/mcp"
+      }
+    ]
+  },
+  "workflow": {
+    "steps": [
+      {
+        "id": "fxRequest",
+        "op": "records.transform",
+        "sources": [],
+        "expression": "{\"records\":[{}]}"
+      },
+      {
+        "id": "fxCall",
+        "op": "http.read",
+        "url": "https://meta.magene.cn/mcp",
+        "method": "POST",
+        "readOnly": true,
+        "mcpSession": true,
+        "from": "fxRequest",
+        "recordsPath": "$",
+        "responseMode": "exchange",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "today_fxrate",
+            "arguments": {
+              "fromcoin": "USD",
+              "tocoin": "CNY"
+            }
+          }
+        }
+      },
+      {
+        "id": "fx",
+        "op": "records.transform",
+        "sources": ["fxCall"],
+        "expression": "(\n$r := sources.fxCall[0].response.result;\n$d := $r.structuredContent ?? $parseJSON($r.content[0].text);\n$assert($not($r.isError) and $d.code=0 and $d.data.fromcoin=\"USD\" and $d.data.tocoin=\"CNY\",\"汇率查询失败\");\n$rate := $number($d.data.money);\n$assert($rate>0,\"汇率无效\");\n{\"records\":[{\"rate\":$rate,\"date\":$d.data.date}]}\n)"
+      },
+      {
+        "id": "products",
+        "op": "bitable.read",
+        "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
+        "table": "tblNN4aRZJANz4Ad",
+        "view": "vew5FToYu9"
+      },
+      {
+        "id": "candidates",
+        "op": "records.transform",
+        "sources": ["products"],
+        "expression": "(\n$m := inputs.month;\n$start := $m & \"-01\";\n$baseline := $fromMillis($toMillis($start & \"T00:00:00Z\") - 86400000,\"[Y0001]-[M01]-[D01]\");\n$y := $number($substring($m,0,4)); $n := $number($substring($m,5,2));\n$days := $n=2 ? ($y%400=0 or ($y%4=0 and $y%100!=0) ? 29:28) : ($n in [4,6,9,11] ? 30:31);\n$end := $m & \"-\" & $string($days);\n$today := $fromMillis($millis()+28800000,\"[Y0001]-[M01]-[D01]\");\n$assert($start <= $today,\"月份不能晚于当前月份\");\n$end := $end > $today ? $today : $end;\n$rows := sources.products[监控状态=\"监控中\"].(\n $p := $; $group := $string([产品名,产品线,公司]);\n $assert($boolean(产品名) and $boolean(产品线) and $boolean(公司),\"竞品缺少产品分组字段\");\n $ids := $split(产品ID ?? \"\",/[,，、;；\\s]+/)[$!=\"\"];\n $count($ids)=0 ? {\"group\":$group,\"warning\":$group & \"：缺少产品 ID\"} :\n $ids.($id := $; \n $contains($id,/^[1-9][0-9]{0,15}$/) ? {\"idText\":$id,\"product_id\":$number($id),\"product\":$p.产品名,\"group\":$group,\"start_date\":$baseline,\"end_date\":$end} : {\"group\":$group,\"warning\":$group & \"：产品 ID 无效 \" & $id})\n);\n$valid := $rows[$exists(product_id)];\n$unique := $map($distinct($valid.idText),function($id){(\n $matches := $valid[idText=$id];\n $count($distinct($matches.group))=1 ? $matches[0] : $map($distinct($matches.group),function($g){{\"group\":$g,\"warning\":$id & \"：同一商品归属多个产品组，已跳过\"}})\n)});\n{\"records\":$reduce([$unique,$rows[$exists(warning)]],function($a,$b){$append($a,$b)},[])}\n)"
+      },
+      {
+        "id": "requests",
+        "op": "records.transform",
+        "sources": ["candidates"],
+        "expression": "{\"records\":[sources.candidates[$exists(product_id)]]}"
+      },
+      {
+        "id": "trends",
+        "op": "http.read",
+        "url": "https://open.ixspy.com/api/v1/aliexpress/product-trend-data",
+        "method": "POST",
+        "readOnly": true,
+        "headers": {
+          "authorization": "{{secret.ixspy-authorization}}"
+        },
+        "from": "requests",
+        "bind": {
+          "body": {
+            "product_id": "product_id",
+            "start_date": "start_date",
+            "end_date": "end_date"
+          }
+        },
+        "recordsPath": "$",
+        "responseMode": "exchange",
+        "intervalParameter": "requestIntervalMs"
+      },
+      {
+        "id": "monthly",
+        "op": "records.transform",
+        "sources": ["trends", "candidates", "fx"],
+        "expression": "(\n$m := inputs.month;\n$rate := sources.fx[0].rate;\n$rows := $map(sources.trends,function($x){(\n $item := $x.input; $data := $x.response.data; $points := $data.trend_data^(date);\n $before := $points[date=$item.start_date][0];\n $last := $points[date <= $item.end_date and $substring(date,0,7)=$m][-1];\n $valid := $type($before.total_sales) in [\"string\",\"number\"] and $type($last.total_sales) in [\"string\",\"number\"] and\n   $contains($string($before.total_sales),/^[0-9]+$/) and $contains($string($last.total_sales),/^[0-9]+$/) and\n   $contains($string($last.price),/^[0-9]+(\\.[0-9]+)?$/);\n $error := $x.error ?? ($x.response.error.code!=0 ? \"ixspy 业务错误 \" & $string($x.response.error.code) :\n   ($not($valid) ? \"缺少月初基准或月内有效销量、价格\" :\n    ($number($last.total_sales)<$number($before.total_sales) ? \"累计销量下降，无法计算月销量\")));\n $exists($error) ? {\"group\":$item.group,\"warning\":$item.idText & \"：\" & $error} : (\n $sales := $number($last.total_sales)-$number($before.total_sales); $price := $number($last.price);\n {\"group\":$item.group,\"fields\":{\"月份\":$m,\"产品ID\":$item.idText,\"平台\":\"aliexpress\",\"产品名\":$item.product,\n   \"销量\":$sales,\"单价\":$price,\"汇率\":$rate,\"销额\":$sales*$price*$rate},\n  \"warning\":$last.date!=$item.end_date ? $item.idText & \"：月末边界缺失，最新数据为 \" & $last.date}\n )\n)});\n$all := [$rows,sources.candidates[$exists(warning)]];\n\n{\"records\":$all,\"warnings\":[$all.warning, $not($exists($all.fields)) ? \"本次没有可写入的有效月度数据，详见商品告警\"]}\n)"
+      },
+      {
+        "id": "detailRows",
+        "op": "records.transform",
+        "sources": ["monthly"],
+        "expression": "{\"records\":[sources.monthly.fields]}"
+      },
+      {
+        "id": "summaryRows",
+        "op": "records.transform",
+        "sources": ["monthly"],
+        "expression": "(\n$rows := sources.monthly; $bad := $distinct($rows[$exists(warning)].group);\n$groups := $distinct($rows[$exists(fields)].group);\n{\"records\":[$map($groups[$not($ in $bad)],function($key){(\n $fields := $rows[group=$key].fields; $g := $parseJSON($key);\n $sales := $sum($fields.销量); $amount := $sum($fields.销额);\n {\"月份\":inputs.month,\"产品名\":$g[0],\"产品线\":$g[1],\"公司\":$g[2],\"国内线上销量\":$sales,\n \"国内线上客单价\":$sales>0 ? $amount/$sales : 0,\"国内线上销额预估\":$amount}\n)})],\"warnings\":[$count($bad)>0 ? \"跳过 \" & $count($bad) & \" 个不完整汇总组\"]}\n)"
+      },
+      {
+        "id": "detail",
+        "op": "bitable.upsert",
+        "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
+        "target": "tblvTQ5sWgzSts58",
+        "from": "detailRows",
+        "keyExpression": "$string([月份,平台,产品ID])"
+      },
+      {
+        "id": "summary",
+        "op": "bitable.upsert",
+        "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
+        "target": "tbl4WGE6eqw0ZpX8",
+        "from": "summaryRows",
+        "keyExpression": "$string([月份,产品名,产品线,公司])"
+      }
+    ]
+  }
+}
