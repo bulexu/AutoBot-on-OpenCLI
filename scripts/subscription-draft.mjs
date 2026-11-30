@@ -14,6 +14,7 @@ const opencli = fileURLToPath(
 );
 
 function browser(session, ...args) {
+  const { SUBSCRIPTION_APP_ID: _appId, SUBSCRIPTION_APP_SECRET: _appSecret, ...env } = process.env;
   let output;
   try {
     output = execFileSync(
@@ -27,6 +28,7 @@ function browser(session, ...args) {
         ...args,
       ],
       {
+        env,
         encoding: 'utf8',
         timeout: 30_000,
         maxBuffer: 2 * 1024 * 1024,
@@ -205,10 +207,12 @@ export async function runDraft(values, { beforeSave } = {}) {
   }
   const sendToEditor = (value) => {
     evaluate(editor, 'window.__autobotDraftInput = ""');
-    for (let offset = 0; offset < value.length; offset += 24_000) {
+    // Windows counts escaped arguments toward its process command-line limit.
+    const chunkSize = process.platform === 'win32' ? 4_000 : 24_000;
+    for (let offset = 0; offset < value.length; offset += chunkSize) {
       evaluate(
         editor,
-        `void (window.__autobotDraftInput += ${JSON.stringify(value.slice(offset, offset + 24_000))})`,
+        `void (window.__autobotDraftInput += ${JSON.stringify(value.slice(offset, offset + chunkSize))})`,
       );
     }
   };

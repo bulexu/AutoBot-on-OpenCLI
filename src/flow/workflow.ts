@@ -93,8 +93,28 @@ export type CompetitorStep = {
 export type BrowserStep =
   | { id: string; op: 'browser.open'; url: string }
   | { id: string; op: 'browser.title'; url: string };
+type SubscriptionConfig = {
+  wiki: string;
+  submissions: { table: string; view: string };
+  dictionary: { table: string; view: string; field: string };
+  fields: Record<
+    'title' | 'method' | 'attachment' | 'link' | 'status' | 'feedback' | 'creator',
+    string
+  >;
+  methods: { attachment: string; document: string };
+  review: {
+    pending: string[];
+    pass: string;
+    reject: string;
+    passFeedback: string;
+    rejectFeedback: string;
+  };
+  stages: string[];
+};
+
 type SubscriptionDraftStep =
-  { id: string; op: 'subscription.draft' } | { id: string; op: 'subscription.process' };
+  | { id: string; op: 'subscription.draft' }
+  | { id: string; op: 'subscription.process'; config?: SubscriptionConfig };
 
 type Step =
   | SubscriptionDraftStep
@@ -180,6 +200,52 @@ function validatePagination(page: RecordData, method: string) {
     string(page.totalPath, 'pagination total path');
     if (page.hasMorePath !== undefined) throw new Error('Choose one pagination stop signal');
   }
+}
+
+function validateSubscriptionConfig(value: unknown) {
+  const config = object(value, '投稿流程配置');
+  const token = (value: unknown, label: string, prefix = '') => {
+    if (!new RegExp(`^${prefix}[A-Za-z0-9]+$`).test(string(value, label)))
+      throw new Error(`无效的${label}`);
+  };
+  token(config.wiki, '知识库节点');
+  for (const key of ['submissions', 'dictionary']) {
+    const table = object(config[key], key);
+    token(table.table, '表 ID', 'tbl');
+    token(table.view, '视图 ID', 'vew');
+    if (key === 'dictionary') string(table.field, '违禁词字段');
+  }
+  const fields = object(config.fields, '投稿字段');
+  const required = ['title', 'method', 'attachment', 'link', 'status', 'feedback', 'creator'];
+  const names = required.map((key) => string(fields[key], key));
+  if (Object.keys(fields).length !== required.length || new Set(names).size !== names.length)
+    throw new Error('投稿字段必须完整且互不重复');
+  const methods = object(config.methods, '投稿方式');
+  if (string(methods.attachment, '附件投稿方式') === string(methods.document, '文档投稿方式'))
+    throw new Error('投稿方式必须不同');
+  const review = object(config.review, '审核规则');
+  const pass = string(review.pass, '通过状态');
+  const reject = string(review.reject, '拒绝状态');
+  if (
+    !Array.isArray(review.pending) ||
+    !review.pending.length ||
+    review.pending.some(
+      (status) => typeof status !== 'string' || status === pass || status === reject,
+    ) ||
+    pass === reject
+  )
+    throw new Error('审核状态配置无效');
+  string(review.passFeedback, '通过评语');
+  string(review.rejectFeedback, '拒绝评语');
+  const stages = config.stages;
+  const reads = ['read-posts', 'read-words'];
+  if (
+    !Array.isArray(stages) ||
+    stages.length !== 6 ||
+    !reads.every((stage) => stages.slice(0, 2).includes(stage)) ||
+    stages.slice(2).join(',') !== 'parse-posts,review-words,save-drafts,write-review'
+  )
+    throw new Error('投稿阶段必须先读取、解析和审核，再保存草稿和回写');
 }
 
 export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
@@ -348,6 +414,7 @@ export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
             throw new Error('草稿本地文件路径必须由用户填写');
         }
         if (step.op === 'subscription.process') {
+          if (step.config !== undefined) validateSubscriptionConfig(step.config);
           const cover = inputs.find((entry) => entry.key === 'coverPath');
           if (cover && (cover.type !== 'string' || cover.default !== undefined))
             throw new Error('自定义封面路径必须由用户填写');

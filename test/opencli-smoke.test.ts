@@ -127,7 +127,7 @@ test('a failed run records why it stopped so the desktop UI can explain it', asy
 
     await assert.rejects(
       runner.run({ ...flow, taskId: 'smoke-fail-task', mode: 'preview' }),
-      /failed/,
+      /401/,
     );
 
     const store = new RunStore(database);

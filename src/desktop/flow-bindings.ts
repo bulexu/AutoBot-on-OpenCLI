@@ -17,7 +17,11 @@ export function bindingFields(workflow: Workflow) {
         label: '卖家精灵 Secret Key',
         origin: 'https://mcp.sellersprite.com',
       });
-    } else if (step.op === 'bitable.upsert' || step.op === 'bitable.read') {
+    } else if (
+      step.op === 'bitable.upsert' ||
+      step.op === 'bitable.read' ||
+      step.op === 'subscription.process'
+    ) {
       for (const item of feishu) credentials.set(item.name, item);
       if (step.op === 'bitable.upsert' && !step.baseToken) targets.add(step.target);
     } else if (step.op === 'http.read') {

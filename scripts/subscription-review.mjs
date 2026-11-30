@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { dirname, extname, join } from 'node:path';
@@ -8,38 +8,46 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 
 import mammoth from 'mammoth';
 import MarkdownIt from 'markdown-it';
+import { tenantToken } from '../src/integrations/feishu-fields.ts';
 
 const markdownParser = new MarkdownIt();
-const profile = 'autobot-subscription';
-const scopes =
-  'offline_access wiki:node:read bitable:app docx:document:readonly drive:file:download';
-const wiki = 'AfAOwB4SJisSRFkAwwycAoD1nJb';
-const submissions = 'tblqraxL7KgN4tgE';
-const dictionary = 'tbly2D2JDIZuB9cK';
-const submissionView = 'vewF76u145';
-const dictionaryView = 'vew0Q0XCQ3';
+function defaultConfig() {
+  return JSON.parse(
+    readFileSync(new URL('../examples/subscription-process.json', import.meta.url), 'utf8'),
+  ).workflow.steps[0].config;
+}
 const packagePath = createRequire(import.meta.url).resolve('@larksuite/cli/package.json');
 const larkBinary = join(
   dirname(packagePath),
   'bin',
   process.platform === 'win32' ? 'lark-cli.exe' : 'lark-cli',
 );
-const larkHome = process.env.AUTOBOT_LARK_HOME ?? homedir();
-
-function larkProcess(args, options) {
-  if (!existsSync(larkBinary)) throw new Error('Autobot 自带的 lark-cli 二进制缺失，请检查安装包');
-  return execFileSync(larkBinary, args, {
-    ...options,
-    env: { ...process.env, HOME: larkHome, USERPROFILE: larkHome },
-    windowsHide: true,
-  });
+async function applicationIdentity() {
+  const appId = process.env.SUBSCRIPTION_APP_ID?.trim();
+  const appSecret = process.env.SUBSCRIPTION_APP_SECRET?.trim();
+  if (!appId || !appSecret) throw new Error('请在流程凭证页保存飞书 App ID 和 App Secret');
+  const token = await tenantToken({ appId, appSecret });
+  return { appId, token };
 }
 
-function lark(args, cwd, downloadPath) {
+function lark(identity, args, cwd, downloadPath) {
   let output;
   let failed = false;
   try {
-    output = larkProcess([...args, '--profile', profile, '--as', 'user'], {
+    if (!existsSync(larkBinary))
+      throw new Error('Autobot 自带的 lark-cli 二进制缺失，请检查安装包');
+    const { SUBSCRIPTION_APP_SECRET: _secret, ...env } = process.env;
+    delete env.LARKSUITE_CLI_APP_SECRET;
+    delete env.LARKSUITE_CLI_USER_ACCESS_TOKEN;
+    delete env.LARKSUITE_CLI_PROFILE;
+    output = execFileSync(larkBinary, [...args, '--as', 'bot'], {
+      env: {
+        ...env,
+        LARKSUITE_CLI_APP_ID: identity.appId,
+        LARKSUITE_CLI_BRAND: 'feishu',
+        LARKSUITE_CLI_TENANT_ACCESS_TOKEN: identity.token,
+      },
+      windowsHide: true,
       cwd,
       encoding: 'utf8',
       maxBuffer: 32 * 1024 * 1024,
@@ -49,17 +57,17 @@ function lark(args, cwd, downloadPath) {
   } catch (error) {
     failed = true;
     output = error.stdout || error.stderr;
-    if (!output) throw new Error(`飞书命令执行失败（${error.code ?? error.signal ?? 'unknown'}）`);
+    if (!output) {
+      if (!error.code && !error.signal) throw error;
+      throw new Error(`飞书命令执行失败（${error.code ?? error.signal}）`);
+    }
   }
   if (!failed && downloadPath && existsSync(downloadPath)) return;
   const result = JSON.parse(output);
   if (failed || result.ok === false || (result.code && result.code !== 0)) {
     const error = result.error ?? result;
-    if (error.subtype === 'token_missing') {
-      throw new Error(
-        '飞书 CLI 无可用的用户凭证。请运行 npm run subscription:review -- --authorize',
-      );
-    }
+    if (error.subtype === 'token_missing' || error.subtype === 'not_configured')
+      throw new Error('内置 lark-cli 未能使用飞书应用访问凭证，请检查客户端版本');
     const detail = error.message ?? error.msg ?? '未知错误';
     const scopes = error.permission_violations?.map((entry) => entry.scope).filter(Boolean);
     throw new Error(
@@ -69,8 +77,8 @@ function lark(args, cwd, downloadPath) {
   return result.data;
 }
 
-function api(method, path, params, data) {
-  return lark([
+function request(call, method, path, params, data) {
+  return call([
     'api',
     method,
     path,
@@ -81,7 +89,7 @@ function api(method, path, params, data) {
   ]);
 }
 
-function* list(path, params = {}) {
+function* pages(api, path, params = {}) {
   const cursors = new Set();
   let pageToken;
   do {
@@ -134,7 +142,7 @@ function sourceUrl(value) {
   return url.origin + url.pathname;
 }
 
-async function readAttachment(attachment, rich) {
+async function readAttachment(call, attachment, rich) {
   if (!attachment?.file_token || typeof attachment.name !== 'string')
     throw new Error('附件缺少文件信息');
   const extension = extname(attachment.name).toLowerCase();
@@ -145,7 +153,7 @@ async function readAttachment(attachment, rich) {
   const path = join(folder, filename);
   const extra = URL.parse(attachment.url ?? '')?.searchParams.get('extra');
   try {
-    lark(
+    call(
       [
         'api',
         'GET',
@@ -206,15 +214,15 @@ async function readAttachment(attachment, rich) {
   }
 }
 
-async function articleMarkdown(record, columns, rich) {
+async function articleMarkdown(call, record, columns, methods, rich) {
   const method = cellText(record.fields[columns.method]).trim();
-  if (method.includes('附件')) {
+  if (method === methods.attachment) {
     const attachments = record.fields[columns.attachment];
     if (!Array.isArray(attachments) || !attachments.length) throw new Error('投稿记录没有附件');
     const texts = [];
     for (const attachment of attachments) {
       const parts = rich?.parts.length;
-      const content = (await readAttachment(attachment, rich)).trim();
+      const content = (await readAttachment(call, attachment, rich)).trim();
       if (!content && rich?.parts.length === parts) throw new Error('附件没有可提取的文字');
       if (rich && rich.parts.length === parts) {
         const markdownFile = /\.m(?:d|arkdown)$/i.test(attachment.name);
@@ -228,10 +236,10 @@ async function articleMarkdown(record, columns, rich) {
     }
     return texts.join('\n\n');
   }
-  if (method.includes('文档') || method.includes('链接')) {
+  if (method === methods.document) {
     const url = sourceUrl(record.fields[columns.link]);
     if (rich) rich.sourceUrl = url;
-    return lark([
+    return call([
       'docs',
       '+fetch',
       '--doc',
@@ -249,11 +257,9 @@ function normalized(text) {
   return text.normalize('NFKC').toLowerCase();
 }
 
-export async function runReview(options, { beforePass } = {}) {
+export async function runReview(options, { beforePass, config = defaultConfig() } = {}) {
   const stages = Object.fromEntries(
-    ['read-posts', 'read-words', 'parse-posts', 'review-words', 'save-drafts', 'write-review'].map(
-      (id) => [id, { id, rows: 0, failed: 0, durationMs: 0 }],
-    ),
+    config.stages.map((id) => [id, { id, rows: 0, failed: 0, durationMs: 0 }]),
   );
   async function measure(id, action, count = () => 1) {
     const stage = stages[id];
@@ -272,46 +278,21 @@ export async function runReview(options, { beforePass } = {}) {
   if (options['cache-articles'] && (options.apply || !options.record?.length)) {
     throw new Error('--cache-articles 需要显式指定 --record，且不能与 --apply 一起使用');
   }
-  if (options.configure) {
-    const { SUBSCRIPTION_APP_ID: id, SUBSCRIPTION_APP_SECRET: secret } = process.env;
-    if (!id || !secret)
-      throw new Error('请在 .env 配置 SUBSCRIPTION_APP_ID 和 SUBSCRIPTION_APP_SECRET');
-    larkProcess(['profile', 'add', '--name', profile, '--app-id', id, '--app-secret-stdin'], {
-      input: secret,
-      stdio: ['pipe', 'inherit', 'inherit'],
-      timeout: 30_000,
-    });
-  }
-  if (process.env.SUBSCRIPTION_APP_ID) {
-    const status = JSON.parse(
-      larkProcess(['auth', 'status', '--profile', profile, '--json'], {
-        encoding: 'utf8',
-        timeout: 15_000,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      }),
-    );
-    if (status.appId !== process.env.SUBSCRIPTION_APP_ID)
-      throw new Error('飞书 CLI 配置的应用与 SUBSCRIPTION_APP_ID 不一致');
-  }
-  if (options.authorize) {
-    larkProcess(['auth', 'login', '--profile', profile, '--scope', scopes], {
-      stdio: 'inherit',
-      timeout: 11 * 60_000,
-    });
-  }
-  // A user API call lets the CLI renew an expiring token and persist the rotated token.
-  // Local auth status alone does not exercise the refresh path.
-  const node = api('GET', '/open-apis/wiki/v2/spaces/get_node', { token: wiki }).node;
+  const identity = await applicationIdentity();
+  const call = lark.bind(null, identity);
+  const api = request.bind(null, call);
+  const list = pages.bind(null, api);
+  const node = api('GET', '/open-apis/wiki/v2/spaces/get_node', { token: config.wiki }).node;
   if (node?.obj_type !== 'bitable' || !/^[A-Za-z0-9]+$/.test(node.obj_token))
     throw new Error('知识库节点未解析为多维表格');
-  if (options.authorize || options['auth-check']) {
-    console.log('飞书用户凭证有效，可以访问投稿多维表格。');
+  if (options['auth-check']) {
+    console.log('飞书应用凭证有效，可以访问投稿多维表格。');
     return;
   }
   const base = node.obj_token;
   const tablePath = (table) => `/open-apis/bitable/v1/apps/${base}/tables/${table}`;
-  const submissionFields = [...list(`${tablePath(submissions)}/fields`)];
-  const dictionaryFields = [...list(`${tablePath(dictionary)}/fields`)];
+  const submissionFields = [...list(`${tablePath(config.submissions.table)}/fields`)];
+  const dictionaryFields = [...list(`${tablePath(config.dictionary.table)}/fields`)];
   if (options.inspect) {
     const summarize = (fields) =>
       fields.map(({ field_name, type, property }) => ({
@@ -331,161 +312,46 @@ export async function runReview(options, { beforePass } = {}) {
     );
     return;
   }
-  const columns = {
-    title: field(submissionFields, 'SUBSCRIPTION_TITLE_FIELD', ['作品标题', '文章标题', '标题']),
-    method: field(submissionFields, 'SUBSCRIPTION_METHOD_FIELD', ['投稿方式']),
-    attachment: field(
-      submissionFields,
-      'SUBSCRIPTION_ATTACHMENT_FIELD',
-      ['投稿上传入口1', '文章附件', '投稿附件', '附件上传', '附件'],
-      17,
-    ),
-    link: field(submissionFields, 'SUBSCRIPTION_LINK_FIELD', [
-      '投稿上传入口2',
-      '飞书文档链接',
-      '文章链接',
-      '文档链接',
-      '飞书文档',
-    ]),
-    status: field(submissionFields, 'SUBSCRIPTION_STATUS_FIELD', ['审核状态']),
-    feedback: field(submissionFields, 'SUBSCRIPTION_FEEDBACK_FIELD', ['反馈评语'], 1),
-  };
-  if (beforePass) {
-    columns.creator = field(submissionFields, 'SUBSCRIPTION_CREATOR_FIELD', ['创建人'], 1003);
-  }
+  const columns = Object.fromEntries(
+    Object.entries(config.fields)
+      .filter(([key]) => key !== 'creator' || beforePass)
+      .map(([key, name]) => [
+        key,
+        field(
+          submissionFields,
+          `SUBSCRIPTION_${key.toUpperCase()}_FIELD`,
+          [name],
+          { attachment: 17, feedback: 1, creator: 1003 }[key],
+        ),
+      ]),
+  );
   const termColumn = field(
     dictionaryFields,
     'SUBSCRIPTION_TERM_FIELD',
-    ['关键字', '违禁词', '敏感词', '词条'],
+    [config.dictionary.field],
     1,
   );
   const stateField = submissionFields.find((entry) => entry.field_name === columns.status);
   if (![1, 3].includes(stateField.type)) throw new Error('审核状态须为文本或单选字段');
-  const pass = statusOption(stateField, 'SUBSCRIPTION_PASS_STATUS', '待人工复核');
-  const reject = statusOption(stateField, 'SUBSCRIPTION_REJECT_STATUS', '不录用');
+  const pass = statusOption(stateField, 'SUBSCRIPTION_PASS_STATUS', config.review.pass);
+  const reject = statusOption(stateField, 'SUBSCRIPTION_REJECT_STATUS', config.review.reject);
   if (pass === reject) throw new Error('通过与不通过状态必须不同');
   const pending = new Set(
-    (process.env.SUBSCRIPTION_PENDING_STATUS ?? '待AI初审,待审核,待审批,待AI审核,待AI审批')
+    (process.env.SUBSCRIPTION_PENDING_STATUS ?? config.review.pending.join(','))
       .split(',')
       .map((value) => value.trim()),
   );
   pending.add('');
   if (pending.has(pass) || pending.has(reject)) throw new Error('待审核状态与审核结果重叠');
-  const path = `${tablePath(submissions)}/records`;
+  const path = `${tablePath(config.submissions.table)}/records`;
   const requested = new Set(options.record ?? []);
   const seen = new Set();
   const report = new Map();
   const parsed = [];
   const reviewed = [];
   const cache = options['cache-articles'];
-  const records = await measure(
-    'read-posts',
-    () =>
-      [...list(path, { view_id: submissionView })].filter(
-        (record) => !requested.size || requested.has(record.record_id),
-      ),
-    (result) => result.length,
-  );
-  const terms = await measure(
-    'read-words',
-    () => {
-      const entries = new Map();
-      for (const record of list(`${tablePath(dictionary)}/records`, { view_id: dictionaryView })) {
-        const term = cellText(record.fields[termColumn]).trim();
-        if (term) entries.set(normalized(term), term);
-      }
-      if (!entries.size) throw new Error('违禁词视图没有可用词条');
-      return entries;
-    },
-    (result) => result.size,
-  );
-  for (const record of records) {
-    const id = record.record_id;
-    if (!/^rec[A-Za-z0-9]+$/.test(id)) throw new Error('飞书返回了无效的记录 ID');
-    if (seen.has(id) || (requested.size && !requested.has(id))) continue;
-    seen.add(id);
-    if (!cache && !pending.has(cellText(record.fields[columns.status]).trim())) {
-      if (requested.has(id)) report.set(id, { recordId: id, skipped: '当前状态无需审核' });
-      continue;
-    }
-    report.set(id, { recordId: id });
-    try {
-      const { title, markdown, article } = await measure('parse-posts', async () => {
-        const title = cellText(record.fields[columns.title]).trim();
-        if (!title) throw new Error('缺少文章标题');
-        const rich = cache || (options.apply && beforePass) ? { parts: [], images: [] } : undefined;
-        const markdown = await articleMarkdown(record, columns, rich);
-        if (!markdown && !rich?.parts.length) throw new Error('文章正文为空');
-        const article = rich && {
-          recordId: id,
-          title,
-          markdown,
-          html: rich.parts.length ? rich.parts.join('\n') : markdownParser.render(markdown),
-          images: rich.images,
-          ...(rich.sourceUrl ? { sourceUrl: rich.sourceUrl } : {}),
-        };
-        return { title, markdown, article };
-      });
-      if (cache) {
-        const directory = '.autobot-subscription';
-        const file = join(directory, `${id}.json`);
-        mkdirSync(directory, { recursive: true, mode: 0o700 });
-        writeFileSync(file, JSON.stringify(article, null, 2) + '\n', {
-          mode: 0o600,
-        });
-        report.set(id, { recordId: id, title, file });
-        continue;
-      }
-      parsed.push({ id, record, title, markdown, article });
-    } catch (error) {
-      report.set(id, { recordId: id, error: error.message });
-    }
-  }
-
-  for (const { id, record, title, markdown, article } of parsed) {
-    try {
-      const { hits, status, feedback, author } = await measure('review-words', () => {
-        const titleText = normalized(title);
-        const bodyText = normalized(
-          markdown
-            .replace(/\]\(<?https?:\/\/[^\s)>]+>?\)/gi, ']')
-            .replace(/https?:\/\/[^\s<>()]+/gi, ''),
-        );
-        const titleHits = [];
-        const bodyHits = [];
-        for (const [pattern, term] of terms) {
-          if (titleText.includes(pattern)) titleHits.push(term);
-          if (bodyText.includes(pattern)) bodyHits.push(term);
-        }
-        const hits = [
-          titleHits.length && `标题命中「${titleHits.join('、')}」`,
-          bodyHits.length && `正文命中「${bodyHits.join('、')}」`,
-        ].filter(Boolean);
-        const status = hits.length ? reject : pass;
-        const feedback = hits.length
-          ? `${hits.join('；')}。请修改后重新提交审核。`
-          : '文章标题和正文均未命中违禁词。';
-        const author =
-          !hits.length && beforePass ? record.fields[columns.creator]?.name?.trim() : undefined;
-        if (!hits.length && beforePass && !author)
-          throw new Error('创建人字段未返回姓名，无法填写草稿作者');
-        return { hits, status, feedback, author };
-      });
-      const row = {
-        recordId: id,
-        title,
-        status,
-        feedback,
-        ...(options.markdown ? { markdown } : {}),
-        ...(author ? { author } : {}),
-      };
-      report.set(id, row);
-      if (options.apply) reviewed.push({ record, row, article, approved: !hits.length });
-    } catch (error) {
-      report.set(id, { recordId: id, error: error.message });
-    }
-  }
-
+  let records;
+  let terms;
   function checkUnchanged(record) {
     const latest = api('GET', `${path}/${record.record_id}`).record;
     if (
@@ -504,42 +370,165 @@ export async function runReview(options, { beforePass } = {}) {
       throw new Error('投稿记录在审核期间发生更新，请重新运行');
   }
 
-  // Finish reviewing the entire batch before any browser or Bitable write.
-  if (beforePass) {
-    for (const { record, row, article, approved } of reviewed) {
-      if (!approved) continue;
-      try {
-        const draft = await measure('save-drafts', () => {
-          checkUnchanged(record);
-          return beforePass(article, row.author);
-        });
-        Object.assign(row, { draftId: draft.draftId, draftUrl: draft.draftUrl });
-      } catch (error) {
-        report.set(row.recordId, { recordId: row.recordId, error: error.message });
+  const handlers = {
+    'read-posts': async () => {
+      records = await measure(
+        'read-posts',
+        () =>
+          [...list(path, { view_id: config.submissions.view })].filter(
+            (record) => !requested.size || requested.has(record.record_id),
+          ),
+        (result) => result.length,
+      );
+    },
+    'read-words': async () => {
+      terms = await measure(
+        'read-words',
+        () => {
+          const entries = new Map();
+          for (const record of list(`${tablePath(config.dictionary.table)}/records`, {
+            view_id: config.dictionary.view,
+          })) {
+            const term = cellText(record.fields[termColumn]).trim();
+            if (term) entries.set(normalized(term), term);
+          }
+          if (!entries.size) throw new Error('违禁词视图没有可用词条');
+          return entries;
+        },
+        (result) => result.size,
+      );
+    },
+    'parse-posts': async () => {
+      for (const record of records) {
+        const id = record.record_id;
+        if (!/^rec[A-Za-z0-9]+$/.test(id)) throw new Error('飞书返回了无效的记录 ID');
+        if (seen.has(id) || (requested.size && !requested.has(id))) continue;
+        seen.add(id);
+        if (!cache && !pending.has(cellText(record.fields[columns.status]).trim())) {
+          if (requested.has(id)) report.set(id, { recordId: id, skipped: '当前状态无需审核' });
+          continue;
+        }
+        report.set(id, { recordId: id });
+        try {
+          const { title, markdown, article } = await measure('parse-posts', async () => {
+            const title = cellText(record.fields[columns.title]).trim();
+            if (!title) throw new Error('缺少文章标题');
+            const rich =
+              cache || (options.apply && beforePass) ? { parts: [], images: [] } : undefined;
+            const markdown = await articleMarkdown(call, record, columns, config.methods, rich);
+            if (!markdown && !rich?.parts.length) throw new Error('文章正文为空');
+            const article = rich && {
+              recordId: id,
+              title,
+              markdown,
+              html: rich.parts.length ? rich.parts.join('\n') : markdownParser.render(markdown),
+              images: rich.images,
+              ...(rich.sourceUrl ? { sourceUrl: rich.sourceUrl } : {}),
+            };
+            return { title, markdown, article };
+          });
+          if (cache) {
+            const directory = '.autobot-subscription';
+            const file = join(directory, `${id}.json`);
+            mkdirSync(directory, { recursive: true, mode: 0o700 });
+            writeFileSync(file, JSON.stringify(article, null, 2) + '\n', {
+              mode: 0o600,
+            });
+            report.set(id, { recordId: id, title, file });
+            continue;
+          }
+          parsed.push({ id, record, title, markdown, article });
+        } catch (error) {
+          report.set(id, { recordId: id, error: error.message });
+        }
       }
-    }
-  }
-
-  for (const { record, row } of reviewed) {
-    if (report.get(row.recordId).error) continue;
-    try {
-      await measure('write-review', () => {
-        checkUnchanged(record);
-        return api('PUT', `${path}/${row.recordId}`, undefined, {
-          fields: {
-            [columns.status]: row.status,
-            [columns.feedback]: row.feedback,
-          },
-        });
-      });
-    } catch (error) {
-      report.set(row.recordId, {
-        recordId: row.recordId,
-        error: error.message,
-        ...(row.draftId ? { draftId: row.draftId, draftUrl: row.draftUrl } : {}),
-      });
-    }
-  }
+    },
+    'review-words': async () => {
+      for (const { id, record, title, markdown, article } of parsed) {
+        try {
+          const { hits, status, feedback, author } = await measure('review-words', () => {
+            const titleText = normalized(title);
+            const bodyText = normalized(
+              markdown
+                .replace(/\]\(<?https?:\/\/[^\s)>]+>?\)/gi, ']')
+                .replace(/https?:\/\/[^\s<>()]+/gi, ''),
+            );
+            const titleHits = [];
+            const bodyHits = [];
+            for (const [pattern, term] of terms) {
+              if (titleText.includes(pattern)) titleHits.push(term);
+              if (bodyText.includes(pattern)) bodyHits.push(term);
+            }
+            const hits = [
+              titleHits.length && `标题命中「${titleHits.join('、')}」`,
+              bodyHits.length && `正文命中「${bodyHits.join('、')}」`,
+            ].filter(Boolean);
+            const status = hits.length ? reject : pass;
+            const feedback = hits.length
+              ? `${hits.join('；')}。${config.review.rejectFeedback}`
+              : config.review.passFeedback;
+            const author =
+              !hits.length && beforePass ? record.fields[columns.creator]?.name?.trim() : undefined;
+            if (!hits.length && beforePass && !author)
+              throw new Error('创建人字段未返回姓名，无法填写草稿作者');
+            return { hits, status, feedback, author };
+          });
+          const row = {
+            recordId: id,
+            title,
+            status,
+            feedback,
+            ...(options.markdown ? { markdown } : {}),
+            ...(author ? { author } : {}),
+          };
+          report.set(id, row);
+          if (options.apply) reviewed.push({ record, row, article, approved: !hits.length });
+        } catch (error) {
+          report.set(id, { recordId: id, error: error.message });
+        }
+      }
+    },
+    'save-drafts': async () => {
+      // Finish reviewing the entire batch before any browser or Bitable write.
+      if (beforePass) {
+        for (const { record, row, article, approved } of reviewed) {
+          if (!approved) continue;
+          try {
+            const draft = await measure('save-drafts', () => {
+              checkUnchanged(record);
+              return beforePass(article, row.author);
+            });
+            Object.assign(row, { draftId: draft.draftId, draftUrl: draft.draftUrl });
+          } catch (error) {
+            report.set(row.recordId, { recordId: row.recordId, error: error.message });
+          }
+        }
+      }
+    },
+    'write-review': async () => {
+      for (const { record, row } of reviewed) {
+        if (report.get(row.recordId).error) continue;
+        try {
+          await measure('write-review', () => {
+            checkUnchanged(record);
+            return api('PUT', `${path}/${row.recordId}`, undefined, {
+              fields: {
+                [columns.status]: row.status,
+                [columns.feedback]: row.feedback,
+              },
+            });
+          });
+        } catch (error) {
+          report.set(row.recordId, {
+            recordId: row.recordId,
+            error: error.message,
+            ...(row.draftId ? { draftId: row.draftId, draftUrl: row.draftUrl } : {}),
+          });
+        }
+      }
+    },
+  };
+  for (const stage of config.stages) await handlers[stage]();
   const outsideView = [...requested].filter((id) => !seen.has(id));
   return {
     mode: cache ? 'cache' : options.apply ? 'apply' : 'preview',
@@ -552,8 +541,6 @@ export async function runReview(options, { beforePass } = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { values: options } = parseArgs({
     options: {
-      configure: { type: 'boolean' },
-      authorize: { type: 'boolean' },
       'auth-check': { type: 'boolean' },
       'cache-articles': { type: 'boolean' },
       inspect: { type: 'boolean' },

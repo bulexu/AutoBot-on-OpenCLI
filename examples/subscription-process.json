@@ -1,10 +1,14 @@
 {
   "manifest": {
     "id": "subscription-process",
-    "version": "1.0.4",
+    "version": "1.1.0",
     "schemaVersion": 1,
     "endpoints": [
-      { "method": "GET", "origin": "https://oa.feishu.cn", "path": "/subscriptions/" },
+      {
+        "method": "GET",
+        "origin": "https://oa.feishu.cn",
+        "path": "/subscriptions/"
+      },
       {
         "method": "GET",
         "origin": "https://open.feishu.cn",
@@ -24,8 +28,59 @@
         "label": "自定义封面绝对路径（可选，默认使用内置占位图）",
         "type": "string"
       },
-      { "key": "recordId", "label": "投稿记录 ID（可选，多个用逗号分隔）", "type": "string" }
+      {
+        "key": "recordId",
+        "label": "投稿记录 ID（可选，多个用逗号分隔）",
+        "type": "string"
+      }
     ]
   },
-  "workflow": { "steps": [{ "id": "review-and-draft", "op": "subscription.process" }] }
+  "workflow": {
+    "steps": [
+      {
+        "id": "review-and-draft",
+        "op": "subscription.process",
+        "config": {
+          "wiki": "AfAOwB4SJisSRFkAwwycAoD1nJb",
+          "submissions": {
+            "table": "tblqraxL7KgN4tgE",
+            "view": "vewF76u145"
+          },
+          "dictionary": {
+            "table": "tbly2D2JDIZuB9cK",
+            "view": "vew0Q0XCQ3",
+            "field": "关键字"
+          },
+          "fields": {
+            "title": "作品标题",
+            "method": "投稿方式",
+            "attachment": "投稿上传入口1",
+            "link": "投稿上传入口2",
+            "status": "审核状态",
+            "feedback": "反馈评语",
+            "creator": "创建人"
+          },
+          "methods": {
+            "attachment": "上传附件",
+            "document": "填写飞书文档链接"
+          },
+          "review": {
+            "pending": ["", "待AI初审", "待审核", "待审批", "待AI审核", "待AI审批"],
+            "pass": "待人工复核",
+            "reject": "不录用",
+            "passFeedback": "文章标题和正文均未命中违禁词。",
+            "rejectFeedback": "请修改后重新提交审核。"
+          },
+          "stages": [
+            "read-posts",
+            "read-words",
+            "parse-posts",
+            "review-words",
+            "save-drafts",
+            "write-review"
+          ]
+        }
+      }
+    ]
+  }
 }

@@ -57,9 +57,11 @@ node scripts/pack-flow.mjs path/to/definition.json path/to/output.flow
 
 在 Autobot 中导入 [投稿审核并保存草稿 Flow](examples/subscription-process.flow)，订阅号后台地址默认指向 demo，草稿默认使用内置占位封面。可填写自定义封面文件的绝对路径。草稿作者自动使用投稿表「创建人」的姓名。可填写投稿记录 ID 限定本次处理范围，留空则扫描投稿视图中的待审记录。只读预览显示拟审核结果。正式执行时，先完成本批次所有待审投稿的违禁词审核，再统一为通过项保存草稿，最后回写审核结果。命中违禁词的投稿写为「不录用」，确认草稿已保存的投稿写为「待人工复核」。草稿失败时保留原状态。重试时会复用本机已确认的草稿，遇到结果不明的上次保存会提示先人工核对。
 
-Autobot 安装包包含 `lark-cli`。它在首次使用时需要绑定 `SUBSCRIPTION_APP` 并完成用户授权。源码环境在 `.env` 填好应用 ID 和密钥后运行 `npm run subscription:review -- --configure --authorize`。已有 `autobot-subscription` 配置的用户可直接复用。安装版可使用应用资源目录 `app/node_modules/@larksuite/cli/bin` 下的内置二进制，先用 `profile add --name autobot-subscription --app-id <App ID> --app-secret-stdin` 绑定应用，再用 `--profile autobot-subscription auth login --scope "offline_access wiki:node:read bitable:app docx:document:readonly drive:file:download"` 授权。Chrome 需单独登录订阅号后台并连接 OpenCLI Browser Bridge。
+Autobot 内置 `lark-cli`。导入流程后在「凭证」页保存 `SUBSCRIPTION_APP` 的飞书 App ID 和 App Secret。客户端用应用凭证获取 `tenant_access_token`，无需配置 CLI 用户账号或扫码。请为应用开通所需 API 权限，并让应用可访问投稿知识库、多维表格和投稿文档。投稿表需要可编辑，附件需要可下载。Chrome 仍需登录有订阅号管理权限的账号并连接 OpenCLI Browser Bridge。
 
-在项目根目录执行下列命令。流程使用已绑定到 `.env` 中 `SUBSCRIPTION_APP_ID` 和 `SUBSCRIPTION_APP_SECRET` 的 `autobot-subscription` 飞书 CLI 配置，并以登录用户身份调用飞书 API。
+投稿表和视图、字段映射、投稿方式、状态和评语以及执行顺序由 Flow 定义中的 `workflow.steps[0].config` 声明。在支持这套配置的客户端上，更改这些定义后重新打包并导入即可。客户端提供飞书应用凭证、正文解析、违禁词匹配、浏览器草稿保存和回写能力。流程校验会确保整批审核先于保存和回写。
+
+在项目根目录运行以下命令时，脚本从 `.env` 读取 `SUBSCRIPTION_APP_ID` 和 `SUBSCRIPTION_APP_SECRET`，同样以应用身份调用飞书 API。
 
 ```sh
 npm run subscription:review -- --inspect
@@ -70,8 +72,8 @@ npm run subscription:review -- --apply
 - `--inspect` 查看投稿表和违禁词表的字段与审核选项。若实际名称不同，可以用脚本中的 `SUBSCRIPTION_*_FIELD`、`SUBSCRIPTION_PASS_STATUS`、`SUBSCRIPTION_REJECT_STATUS` 和 `SUBSCRIPTION_PENDING_STATUS` 配置。待审核状态以逗号分隔，空状态也会进入审核。
 - 默认运行只读预览，`--markdown` 在 JSON 结果中附带正文。追加 `--record <记录ID>` 可限定记录，可重复指定。正式运行时，`--apply` 只更新审核状态和反馈评语。
 - 待 AI 初审的投稿通过后进入「待人工复核」，命中违禁词时进入「不录用」。审核对标题和解析后的正文做 Unicode 归一化及忽略大小写的子串匹配，保留 Markdown 链接的显示文字并跳过 HTTP(S) 地址。无法读取正文的记录会报告错误并保留原审核状态。DOCX、Markdown 和 UTF-8 文本附件由客户端依赖解析。旧版 DOC 的纯文本提取依赖 macOS 的 `textutil`，PDF 纯文本提取依赖 `pdftotext`。
-- 用户须有权读取投稿表、违禁词表和投稿文档，能够下载附件并编辑投稿审核字段。
-- 首次授权或续期凭证失效时，运行 `npm run subscription:review -- --authorize` 生成新的授权链接并完成确认。该命令申请 `offline_access`。日常审核通过飞书 CLI 自动续期即将过期的 `user_access_token`，轮换后的凭证由 CLI 保存在本机钥匙串。没有投稿需要处理时，也可运行 `npm run subscription:review -- --auth-check`，用一次只读 API 调用检查凭证并在需要时触发续期。长时间停跑后，续期凭证可能过期。
+- 应用须有权读取投稿表、违禁词表和投稿文档，能够下载附件并编辑投稿审核字段。
+- `npm run subscription:review -- --auth-check` 检查应用凭证能否访问投稿多维表格。
 
 ### 保存订阅号图文草稿
 

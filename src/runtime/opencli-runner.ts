@@ -3,7 +3,6 @@ import { parseOpenCliDoctor } from './opencli-doctor.ts';
 import { tagStepFailure } from './failure.ts';
 import { execFile } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertEndpoint, at, validateFlow } from '../flow/workflow.ts';
@@ -176,6 +175,16 @@ cli({
             onStep: (step) => store.saveStep(runId, step),
             subscriptionDraft: async (operation, parameters, mode) => {
               const combined = operation === 'subscription.process';
+              const appId = request.credentials?.get('lark-app-id');
+              const appSecret = request.credentials?.get('lark-app-secret');
+              if (
+                combined &&
+                [appId, appSecret].some(
+                  (item) => !item?.value || item.origin !== 'https://open.feishu.cn',
+                )
+              )
+                throw new Error('请在流程凭证页保存飞书 App ID 和 App Secret');
+
               const paths = combined
                 ? parameters.coverPath === undefined
                   ? []
@@ -210,7 +219,12 @@ cli({
                   ...command,
                   env: {
                     ...command.env,
-                    AUTOBOT_LARK_HOME: homedir(),
+                    ...(combined && appId && appSecret
+                      ? {
+                          SUBSCRIPTION_APP_ID: appId.value,
+                          SUBSCRIPTION_APP_SECRET: appSecret.value,
+                        }
+                      : {}),
                     AUTOBOT_SUBSCRIPTION_RECEIPTS: join(profileDirectory, 'subscription-receipts'),
                     AUTOBOT_OPENCLI_ENTRY: this.options.openCliEntry,
                     AUTOBOT_OPENCLI_PREFIX: JSON.stringify([
@@ -219,7 +233,9 @@ cli({
                     ]),
                   },
                 },
-                null,
+                combined && workflow.steps[0]?.op === 'subscription.process'
+                  ? (workflow.steps[0].config ?? null)
+                  : null,
               );
               if (!response || typeof response !== 'object' || Array.isArray(response))
                 throw new Error('订阅号草稿返回格式无效');
@@ -280,17 +296,18 @@ cli({
         // parent does not overwrite a good diagnosis with a bare status.
         const recorded = store.failure(runId);
         const detail = error instanceof OpenCliError ? error.detail : undefined;
+        const message =
+          recorded?.message ??
+          detail ??
+          (failureStep(error) && error instanceof Error ? error.message : undefined) ??
+          describeProcessFailure('WORKFLOW_FAILED');
+        const step = recorded?.step ?? failureStep(error);
         store.finish(runId, 'incomplete', {
           code: recorded?.code ?? (error instanceof OpenCliError ? error.code : 'WORKFLOW_FAILED'),
-          message:
-            recorded?.message ??
-            detail ??
-            (failureStep(error) && error instanceof Error ? error.message : undefined) ??
-            describeProcessFailure('WORKFLOW_FAILED'),
-          step: recorded?.step ?? failureStep(error),
+          message,
+          step,
         });
-        const failed = new Error(`Run ${runId} failed`, { cause: error });
-        const step = recorded?.step ?? failureStep(error);
+        const failed = new Error(`运行失败（${runId}）：${message}`, { cause: error });
         throw step ? tagStepFailure(failed, step) : failed;
       }
       const warnings = at(result, 'warnings');

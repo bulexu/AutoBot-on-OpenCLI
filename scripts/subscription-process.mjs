@@ -18,6 +18,9 @@ const { values } = parseArgs({
 
 async function main() {
   const { url, record, preview } = values;
+  let body = '';
+  for await (const chunk of process.stdin.setEncoding('utf8')) body += chunk;
+  const config = body ? JSON.parse(body) : undefined;
   const cover =
     values.cover ??
     fileURLToPath(new URL('../assets/subscription-placeholder.png', import.meta.url));
@@ -38,6 +41,7 @@ async function main() {
   return runReview(
     { apply: !preview, record: recordIds },
     {
+      config,
       beforePass: async (article, author) => {
         mkdirSync(directory, { recursive: true, mode: 0o700 });
         const file = join(directory, `${account}-${article.recordId}.json`);

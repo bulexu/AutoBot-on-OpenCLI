@@ -23,7 +23,7 @@ async function request<T>(url: string | URL, options: RequestInit): Promise<T> {
   return payload as T;
 }
 
-async function tenantToken({ appId, appSecret }: FeishuApplication) {
+export async function tenantToken({ appId, appSecret }: FeishuApplication) {
   if (!appId || !appSecret) throw new Error('Feishu application credentials are required');
 
   const auth = await request<{ tenant_access_token: string }>(
