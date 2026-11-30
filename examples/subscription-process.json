@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "subscription-process",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "schemaVersion": 1,
     "endpoints": [
       {
@@ -78,7 +78,13 @@
             "review-words",
             "save-drafts",
             "write-review"
-          ]
+          ],
+          "cover": {
+            "assetFile": "../assets/subscription-placeholder.png",
+            "sourceLabel": "从本地上传",
+            "nextLabel": "下一步",
+            "confirmLabel": "确定"
+          }
         }
       }
     ]

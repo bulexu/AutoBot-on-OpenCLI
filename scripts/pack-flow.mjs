@@ -1,3 +1,4 @@
+import { dirname, resolve } from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
 import { exportFlowPackage, importFlowPackage } from '../src/flow/package.ts';
 
@@ -8,10 +9,20 @@ if (!definitionPath || !outputPath?.endsWith('.flow') || process.argv.length !==
 } else {
   try {
     const { manifest, workflow } = JSON.parse(await readFile(definitionPath, 'utf8'));
+    for (const step of workflow.steps ?? []) {
+      const cover = step.op === 'subscription.process' ? step.config?.cover : undefined;
+      if (cover?.assetFile !== undefined) {
+        const { assetFile, ...actions } = cover;
+        const asset = await readFile(resolve(dirname(definitionPath), assetFile));
+        step.config.cover = { ...actions, pngBase64: asset.toString('base64') };
+      }
+    }
     const bytes = exportFlowPackage(manifest, workflow);
     const { manifest: validated, workflow: compiled } = importFlowPackage(bytes);
     await writeFile(outputPath, bytes, { flag: 'wx' });
-    console.log(`${validated.id} v${validated.version} · ${compiled.steps.length} steps · ${outputPath}`);
+    console.log(
+      `${validated.id} v${validated.version} · ${compiled.steps.length} steps · ${outputPath}`,
+    );
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

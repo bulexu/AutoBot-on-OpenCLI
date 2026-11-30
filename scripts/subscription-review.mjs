@@ -66,6 +66,9 @@ function lark(identity, args, cwd, downloadPath) {
   const result = JSON.parse(output);
   if (failed || result.ok === false || (result.code && result.code !== 0)) {
     const error = result.error ?? result;
+    if (args[0] === 'docs' && ['3380003', '131005'].includes(String(error.code ?? result.code))) {
+      throw new Error('投稿原文已删除或链接不可用，请在投稿表中替换为应用可访问的飞书文档链接');
+    }
     if (error.subtype === 'token_missing' || error.subtype === 'not_configured')
       throw new Error('内置 lark-cli 未能使用飞书应用访问凭证，请检查客户端版本');
     const detail = error.message ?? error.msg ?? '未知错误';

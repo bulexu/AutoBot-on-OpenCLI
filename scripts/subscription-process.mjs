@@ -21,15 +21,22 @@ async function main() {
   let body = '';
   for await (const chunk of process.stdin.setEncoding('utf8')) body += chunk;
   const config = body ? JSON.parse(body) : undefined;
+  const coverData =
+    !values.cover && config?.cover?.pngBase64
+      ? Buffer.from(config.cover.pngBase64, 'base64')
+      : undefined;
   const cover =
     values.cover ??
-    fileURLToPath(new URL('../assets/subscription-placeholder.png', import.meta.url));
+    (coverData
+      ? undefined
+      : fileURLToPath(new URL('../assets/subscription-placeholder.png', import.meta.url)));
+  const coverOptions = { cover, coverData, coverActions: config?.cover };
   const recordIds = record?.split(/[,，]/).map((id) => id.trim());
   if (recordIds?.some((id) => !/^rec[A-Za-z0-9]+$/.test(id)))
     throw new Error('指定的投稿记录 ID 格式无效');
   const input = await runDraft({
     url,
-    cover,
+    ...coverOptions,
     author: '输入校验',
     preview: true,
     articleData: { title: '输入校验', markdown: '输入校验' },
@@ -59,7 +66,7 @@ async function main() {
           return receipt;
         }
         const result = await runDraft(
-          { url, cover, author, articleData: article },
+          { url, ...coverOptions, author, articleData: article },
           {
             beforeSave: () =>
               writeFileSync(file, JSON.stringify({ checksum }), { mode: 0o600, flag: 'wx' }),

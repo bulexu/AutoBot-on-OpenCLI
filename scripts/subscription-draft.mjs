@@ -82,25 +82,32 @@ export async function runDraft(values, { beforeSave } = {}) {
   }
   const draftId = values['draft-id'];
   if (draftId && !/^\d+$/.test(draftId)) throw new Error('--draft-id 必须是数字');
-  if (!values.cover && !draftId) throw new Error('飞书要求封面，请指定 --cover <PNG 或 JPG 文件>');
+  if (!values.cover && !values.coverData && !draftId)
+    throw new Error('飞书要求封面，请指定 --cover <PNG 或 JPG 文件>');
   const extension = extname(values.cover ?? '').toLowerCase();
   if (values.cover && !['.png', '.jpg', '.jpeg'].includes(extension))
     throw new Error('封面须为 PNG 或 JPG 文件');
-  const cover = values.cover ? readFileSync(values.cover) : undefined;
+  const cover = values.cover ? readFileSync(values.cover) : values.coverData;
   if (cover && (!cover.length || cover.length > 10_000_000))
     throw new Error('封面大小须在 10 MB 以内');
-  const mime = extension === '.png' ? 'image/png' : 'image/jpeg';
+  const mime = values.coverData || extension === '.png' ? 'image/png' : 'image/jpeg';
   const author = values.author.trim();
   if (values.preview) {
     return { title, author, url: url.href, status: '只读预览', images: images.length };
   }
   const admin = `subscription-admin-${process.pid}`;
   const editor = `subscription-editor-${process.pid}`;
-  const evaluate = (session, source) => browser(session, 'eval', source);
-  const capture = (session, filename) => {
+  const evaluate = (session, source, tab) =>
+    browser(session, 'eval', source, ...(tab ? ['--tab', tab] : []));
+  const capture = (session, filename, tab) => {
     if (!values.screenshots) return;
     mkdirSync(values.screenshots, { recursive: true });
-    browser(session, 'screenshot', resolve(values.screenshots, filename));
+    browser(
+      session,
+      'screenshot',
+      resolve(values.screenshots, filename),
+      ...(tab ? ['--tab', tab] : []),
+    );
   };
   const tabs = () => browser(admin, 'chrome', 'call', 'tabs.query', '[{}]');
   const editorPath = `/subscriptions/account-admin/${account}/create-article`;
@@ -318,22 +325,50 @@ export async function runDraft(values, { beforeSave } = {}) {
   }
 
   if (cover && !draftId) {
+    const { sourceLabel, nextLabel, confirmLabel } =
+      values.coverActions ??
+      JSON.parse(
+        readFileSync(new URL('../examples/subscription-process.json', import.meta.url), 'utf8'),
+      ).workflow.steps[0].config.cover;
     browser(editor, 'click', '[class*="coverArea--"] [class*="empty--"]');
     const fileSelector = '[role="dialog"] input[type="file"][accept=".png, .jpg, .jpeg"]';
+    await waitFor(
+      () =>
+        evaluate(
+          editor,
+          `(() => {
+        const dialog = [...document.querySelectorAll('[role="dialog"]')]
+          .find(element => element.getClientRects().length);
+        if (!dialog) return false;
+        const local = [...dialog.querySelectorAll('label,[role="radio"]')]
+          .find(element => element.innerText.trim() === ${JSON.stringify(sourceLabel)});
+        if (local) {
+          const radio = local.querySelector('input[type="radio"],[role="radio"]') ?? local;
+          if (!radio.checked && radio.getAttribute('aria-checked') !== 'true') local.click();
+          return true;
+        }
+        return Boolean(dialog.querySelector('input[type="file"]'));
+      })()`,
+        ),
+      `封面弹窗未显示「${sourceLabel}」`,
+    );
     await waitFor(
       () => evaluate(editor, `Boolean(document.querySelector(${JSON.stringify(fileSelector)}))`),
       '未找到封面上传控件',
     );
     chooseFile(fileSelector, {
       base64: cover.toString('base64'),
-      name: basename(values.cover),
+      name: values.cover ? basename(values.cover) : 'placeholder.png',
       mime,
     });
     await waitFor(
-      () => clickButton('下一步', '[role="dialog"] button'),
+      () => clickButton(nextLabel, '[role="dialog"] button'),
       '封面上传后未出现可用的「下一步」按钮',
     );
-    await waitFor(() => clickButton('确定', '[role="dialog"] button'), '未出现封面裁剪确认按钮');
+    await waitFor(
+      () => clickButton(confirmLabel, '[role="dialog"] button'),
+      '未出现封面裁剪确认按钮',
+    );
   }
 
   await waitFor(
@@ -361,11 +396,21 @@ export async function runDraft(values, { beforeSave } = {}) {
       ),
     '已点击保存，但未获得新草稿 ID。请先核对未发送列表再重试',
   );
-  browser(editor, 'open', saved.draftUrl);
+  if (!isEditor(saved.draftUrl) || !/^\d+$/.test(saved.draftId))
+    throw new Error('保存后返回的草稿地址无效');
+  // The editing tab may still have an unsaved-changes guard during save.
+  // Read back through a separate tab without navigating away from the editor.
+  const verifier = `subscription-verify-${process.pid}`;
+  const openVerificationTab = (address) => {
+    const result = browser(verifier, 'tab', 'new', address);
+    if (typeof result?.page !== 'string') throw new Error('OpenCLI 未返回验证标签页 ID');
+    return result.page;
+  };
+  const draftTab = openVerificationTab(saved.draftUrl);
   const persisted = await waitFor(
     () =>
       evaluate(
-        editor,
+        verifier,
         `(() => {
     const frame = document.querySelector(${JSON.stringify(bodySelector)});
     const content = frame?.contentDocument?.body;
@@ -376,6 +421,7 @@ export async function runDraft(values, { beforeSave } = {}) {
       structure: [...content.querySelectorAll('h1,h2,h3,h4,h5,h6,li,strong,b,em,i,table,a[href]')].map(el => el.tagName),
     };
   })()`,
+        draftTab,
       ),
     '草稿重新打开后未载入正文',
   );
@@ -383,11 +429,11 @@ export async function runDraft(values, { beforeSave } = {}) {
     throw new Error('保存后的正文、格式或图片与编辑器内容不一致');
   const manage = new URL(url.href);
   manage.pathname = manage.pathname.replace(/article-card\/?$/, 'article-manage');
-  browser(admin, 'open', manage.href);
+  const manageTab = openVerificationTab(manage.href);
   const outcome = await waitFor(
     () =>
       evaluate(
-        admin,
+        verifier,
         `(() => {
       const row = [...document.querySelectorAll('tr')].find(row => {
         const cells = row.querySelectorAll('td');
@@ -396,10 +442,11 @@ export async function runDraft(values, { beforeSave } = {}) {
       });
       return row ? { url: location.href, status: '草稿' } : null;
     })()`,
+        manageTab,
       ),
     '已点击保存，但尚未在未发送列表确认草稿。请核对后再重试',
   );
-  capture(admin, '03-草稿列表.png');
+  capture(verifier, '03-草稿列表.png', manageTab);
   return {
     title,
     author,

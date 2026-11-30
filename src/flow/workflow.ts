@@ -94,6 +94,8 @@ export type BrowserStep =
   | { id: string; op: 'browser.open'; url: string }
   | { id: string; op: 'browser.title'; url: string };
 type SubscriptionConfig = {
+  cover?: { sourceLabel: string; nextLabel: string; confirmLabel: string; pngBase64: string };
+
   wiki: string;
   submissions: { table: string; view: string };
   dictionary: { table: string; view: string; field: string };
@@ -204,6 +206,21 @@ function validatePagination(page: RecordData, method: string) {
 
 function validateSubscriptionConfig(value: unknown) {
   const config = object(value, '投稿流程配置');
+  if (config.cover !== undefined) {
+    const cover = object(config.cover, '封面配置');
+    for (const key of ['sourceLabel', 'nextLabel', 'confirmLabel']) {
+      if (string(cover[key], key).length > 80) throw new Error('封面控件名称过长');
+    }
+    const png = string(cover.pngBase64, '内嵌 PNG 封面');
+    if (
+      png.length > 350_000 ||
+      !png.startsWith('iVBORw0KGgo') ||
+      png.length % 4 !== 0 ||
+      !/^[A-Za-z0-9+/]+={0,2}$/.test(png)
+    )
+      throw new Error('内嵌封面必须是 256 KiB 以内的 PNG');
+  }
+
   const token = (value: unknown, label: string, prefix = '') => {
     if (!new RegExp(`^${prefix}[A-Za-z0-9]+$`).test(string(value, label)))
       throw new Error(`无效的${label}`);
