@@ -13,7 +13,10 @@ files:
   - assets/subscription-placeholder.png
   - renderer-dist/**/*
   - package.json
+mac:
+  icon: assets/autobot-icon.icns
 win:
+  icon: assets/autobot-icon.ico
   target:
     - target: nsis
       arch:
