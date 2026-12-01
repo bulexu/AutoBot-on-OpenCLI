@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "subscription-process",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "schemaVersion": 1,
     "endpoints": [
       {
@@ -68,6 +68,7 @@
             "pending": ["", "待AI初审", "待审核", "待审批", "待AI审核", "待AI审批"],
             "pass": "待人工复核",
             "reject": "不录用",
+            "documentAccessDenied": "无访问权限",
             "passFeedback": "文章标题和正文均未命中违禁词。",
             "rejectFeedback": "请修改后重新提交审核。"
           },

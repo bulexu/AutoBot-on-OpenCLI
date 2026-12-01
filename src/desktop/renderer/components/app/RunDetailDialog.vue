@@ -195,7 +195,11 @@ const note = computed(() => {
           <Badge class="diagnosis-badge">{{ diagnosis.code }}</Badge>
           <strong>{{ diagnosis.summary }}</strong>
         </div>
-        <p class="diagnosis-reason">{{ diagnosis.reason }}</p>
+        <div class="diagnosis-reason">
+          <div v-for="(line, index) in diagnosis.reason.split(/\r?\n/)" :key="index">
+            {{ line }}
+          </div>
+        </div>
         <p v-if="diagnosis.advice" class="diagnosis-advice">{{ diagnosis.advice }}</p>
       </section>
 

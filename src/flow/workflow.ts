@@ -252,6 +252,8 @@ function validateSubscriptionConfig(value: unknown) {
     pass === reject
   )
     throw new Error('审核状态配置无效');
+  if (review.documentAccessDenied !== undefined)
+    string(review.documentAccessDenied, '文档无权限提示');
   string(review.passFeedback, '通过评语');
   string(review.rejectFeedback, '拒绝评语');
   const stages = config.stages;

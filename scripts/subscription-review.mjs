@@ -79,6 +79,9 @@ function lark(identity, args, cwd, downloadPath) {
   const result = JSON.parse(output);
   if (failed || result.ok === false || (result.code && result.code !== 0)) {
     const error = result.error ?? result;
+    if (userDocument && String(error.code ?? result.code) === '3380004') {
+      throw new Error(identity.documentAccessDenied);
+    }
     if (args[0] === 'docs' && ['3380003', '131005'].includes(String(error.code ?? result.code))) {
       throw new Error('投稿原文已删除或链接不可用，请在投稿表中替换为授权用户可访问的飞书文档链接');
     }
@@ -301,7 +304,10 @@ export async function runReview(options, { beforePass, config = defaultConfig() 
   if (options['cache-articles'] && (options.apply || !options.record?.length)) {
     throw new Error('--cache-articles 需要显式指定 --record，且不能与 --apply 一起使用');
   }
-  const identity = await applicationIdentity();
+  const identity = {
+    ...(await applicationIdentity()),
+    documentAccessDenied: config.review.documentAccessDenied ?? '无访问权限',
+  };
   const call = lark.bind(null, identity);
   const api = request.bind(null, call);
   const list = pages.bind(null, api);
@@ -462,7 +468,11 @@ export async function runReview(options, { beforePass, config = defaultConfig() 
           }
           parsed.push({ id, record, title, markdown, article });
         } catch (error) {
-          report.set(id, { recordId: id, error: error.message });
+          report.set(id, {
+            recordId: id,
+            title: cellText(record.fields[columns.title]).trim(),
+            error: error.message,
+          });
         }
       }
     },
@@ -507,7 +517,11 @@ export async function runReview(options, { beforePass, config = defaultConfig() 
           report.set(id, row);
           if (options.apply) reviewed.push({ record, row, article, approved: !hits.length });
         } catch (error) {
-          report.set(id, { recordId: id, error: error.message });
+          report.set(id, {
+            recordId: id,
+            title: cellText(record.fields[columns.title]).trim(),
+            error: error.message,
+          });
         }
       }
     },

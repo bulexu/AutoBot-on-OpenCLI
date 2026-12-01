@@ -243,7 +243,11 @@ export async function executeFlow(
         const rows = step.op === 'subscription.process' ? recordList(record.report) : [record];
         options.savePage?.(step.id, 1, rows);
         for (const row of rows) {
-          if (row.error) options.onWarning?.(`${row.recordId}: ${row.error}`);
+          if (row.error) {
+            const title =
+              typeof row.title === 'string' && row.title.trim() ? `「${row.title}」` : '';
+            options.onWarning?.(`${title}${row.recordId}：${row.error}`.replace(/[\r\n]+/g, ' '));
+          }
           if (step.op === 'subscription.draft' || row.draftUrl) {
             browserResults.push({
               stepId: step.id,
