@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import { executeFlow } from './execute.ts';
 import { parseOpenCliDoctor } from './opencli-doctor.ts';
 import { tagStepFailure } from './failure.ts';
@@ -225,6 +226,7 @@ cli({
                           SUBSCRIPTION_APP_SECRET: appSecret.value,
                         }
                       : {}),
+                    AUTOBOT_LARK_HOME: homedir(),
                     AUTOBOT_SUBSCRIPTION_RECEIPTS: join(profileDirectory, 'subscription-receipts'),
                     AUTOBOT_OPENCLI_ENTRY: this.options.openCliEntry,
                     AUTOBOT_OPENCLI_PREFIX: JSON.stringify([

@@ -31,6 +31,7 @@ async function applicationIdentity() {
 }
 
 function lark(identity, args, cwd, downloadPath) {
+  const userDocument = args[0] === 'docs' && args[1] === '+fetch';
   let output;
   let failed = false;
   try {
@@ -40,12 +41,24 @@ function lark(identity, args, cwd, downloadPath) {
     delete env.LARKSUITE_CLI_APP_SECRET;
     delete env.LARKSUITE_CLI_USER_ACCESS_TOKEN;
     delete env.LARKSUITE_CLI_PROFILE;
-    output = execFileSync(larkBinary, [...args, '--as', 'bot'], {
+    delete env.LARKSUITE_CLI_APP_ID;
+    delete env.LARKSUITE_CLI_TENANT_ACCESS_TOKEN;
+    const authArgs = userDocument
+      ? ['--profile', 'autobot-subscription', '--as', 'user']
+      : ['--as', 'bot'];
+    const userHome = process.env.AUTOBOT_LARK_HOME;
+    output = execFileSync(larkBinary, [...args, ...authArgs], {
       env: {
         ...env,
-        LARKSUITE_CLI_APP_ID: identity.appId,
-        LARKSUITE_CLI_BRAND: 'feishu',
-        LARKSUITE_CLI_TENANT_ACCESS_TOKEN: identity.token,
+        ...(userDocument
+          ? userHome
+            ? { HOME: userHome, USERPROFILE: userHome }
+            : {}
+          : {
+              LARKSUITE_CLI_APP_ID: identity.appId,
+              LARKSUITE_CLI_BRAND: 'feishu',
+              LARKSUITE_CLI_TENANT_ACCESS_TOKEN: identity.token,
+            }),
       },
       windowsHide: true,
       cwd,
@@ -67,8 +80,15 @@ function lark(identity, args, cwd, downloadPath) {
   if (failed || result.ok === false || (result.code && result.code !== 0)) {
     const error = result.error ?? result;
     if (args[0] === 'docs' && ['3380003', '131005'].includes(String(error.code ?? result.code))) {
-      throw new Error('投稿原文已删除或链接不可用，请在投稿表中替换为应用可访问的飞书文档链接');
+      throw new Error('投稿原文已删除或链接不可用，请在投稿表中替换为授权用户可访问的飞书文档链接');
     }
+    if (
+      userDocument &&
+      ['token_missing', 'not_configured', 'token_expired'].includes(error.subtype)
+    )
+      throw new Error(
+        '读取投稿文档需要用户授权，请使用内置 lark-cli 登录 autobot-subscription 配置',
+      );
     if (error.subtype === 'token_missing' || error.subtype === 'not_configured')
       throw new Error('内置 lark-cli 未能使用飞书应用访问凭证，请检查客户端版本');
     const detail = error.message ?? error.msg ?? '未知错误';
