@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "subscription-process",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "schemaVersion": 1,
     "endpoints": [
       {
