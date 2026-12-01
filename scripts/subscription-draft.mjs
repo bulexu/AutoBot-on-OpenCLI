@@ -15,6 +15,7 @@ const opencli = fileURLToPath(
 
 function browser(session, ...args) {
   const { SUBSCRIPTION_APP_ID: _appId, SUBSCRIPTION_APP_SECRET: _appSecret, ...env } = process.env;
+  delete env.AUTOBOT_LLM_AK;
   let output;
   try {
     output = execFileSync(

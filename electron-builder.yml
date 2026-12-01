@@ -8,6 +8,7 @@ files:
   - scripts/subscription-draft.mjs
   - scripts/subscription-doc-copy.mjs
   - scripts/subscription-review.mjs
+  - scripts/subscription-llm-review.mjs
   - examples/subscription-process.json
   - scripts/subscription-process.mjs
   - assets/subscription-placeholder.png

@@ -1,3 +1,4 @@
+import { reviewArticle } from './subscription-llm-review.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -38,6 +39,7 @@ function lark(identity, args, cwd, downloadPath) {
     if (!existsSync(larkBinary))
       throw new Error('Autobot 自带的 lark-cli 二进制缺失，请检查安装包');
     const { SUBSCRIPTION_APP_SECRET: _secret, ...env } = process.env;
+    delete env.AUTOBOT_LLM_AK;
     delete env.LARKSUITE_CLI_APP_SECRET;
     delete env.LARKSUITE_CLI_USER_ACCESS_TOKEN;
     delete env.LARKSUITE_CLI_PROFILE;
@@ -479,27 +481,47 @@ export async function runReview(options, { beforePass, config = defaultConfig() 
     'review-words': async () => {
       for (const { id, record, title, markdown, article } of parsed) {
         try {
-          const { hits, status, feedback, author } = await measure('review-words', () => {
-            const titleText = normalized(title);
-            const bodyText = normalized(
-              markdown
-                .replace(/\]\(<?https?:\/\/[^\s)>]+>?\)/gi, ']')
-                .replace(/https?:\/\/[^\s<>()]+/gi, ''),
-            );
-            const titleHits = [];
-            const bodyHits = [];
-            for (const [pattern, term] of terms) {
-              if (titleText.includes(pattern)) titleHits.push(term);
-              if (bodyText.includes(pattern)) bodyHits.push(term);
+          const { hits, status, feedback, author } = await measure('review-words', async () => {
+            let hits;
+            let typos = [];
+            if (config.review.aiInstructions) {
+              const result = await reviewArticle({
+                title,
+                markdown,
+                words: [...terms.values()],
+                instructions: config.review.aiInstructions,
+              });
+              hits = result.hits.length
+                ? [`命中违禁词「${[...new Set(result.hits)].join('、')}」`]
+                : [];
+              typos = result.typos;
+            } else {
+              const titleText = normalized(title);
+              const bodyText = normalized(
+                markdown
+                  .replace(/\]\(<?https?:\/\/[^\s)>]+>?\)/gi, ']')
+                  .replace(/https?:\/\/[^\s<>()]+/gi, ''),
+              );
+              const titleHits = [];
+              const bodyHits = [];
+              for (const [pattern, term] of terms) {
+                if (titleText.includes(pattern)) titleHits.push(term);
+                if (bodyText.includes(pattern)) bodyHits.push(term);
+              }
+              hits = [
+                titleHits.length && `标题命中「${titleHits.join('、')}」`,
+                bodyHits.length && `正文命中「${bodyHits.join('、')}」`,
+              ].filter(Boolean);
             }
-            const hits = [
-              titleHits.length && `标题命中「${titleHits.join('、')}」`,
-              bodyHits.length && `正文命中「${bodyHits.join('、')}」`,
-            ].filter(Boolean);
             const status = hits.length ? reject : pass;
-            const feedback = hits.length
+            let feedback = hits.length
               ? `${hits.join('；')}。${config.review.rejectFeedback}`
               : config.review.passFeedback;
+            if (typos.length)
+              feedback +=
+                ' 错别字建议：' +
+                typos.map((item) => `「${item.original}」→「${item.suggestion}」`).join('、') +
+                '。';
             const author =
               !hits.length && beforePass ? record.fields[columns.creator]?.name?.trim() : undefined;
             if (!hits.length && beforePass && !author)

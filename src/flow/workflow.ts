@@ -108,6 +108,7 @@ type SubscriptionConfig = {
     pending: string[];
     pass: string;
     reject: string;
+    aiInstructions?: string;
     passFeedback: string;
     rejectFeedback: string;
   };
@@ -433,7 +434,13 @@ export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
             throw new Error('草稿本地文件路径必须由用户填写');
         }
         if (step.op === 'subscription.process') {
-          if (step.config !== undefined) validateSubscriptionConfig(step.config);
+          if (step.config !== undefined) {
+            validateSubscriptionConfig(step.config);
+            const review = object(object(step.config, '投稿配置').review, '审核规则');
+            if (review.aiInstructions !== undefined) {
+              string(review.aiInstructions, 'AI 审核指令');
+            }
+          }
           const cover = inputs.find((entry) => entry.key === 'coverPath');
           if (cover && (cover.type !== 'string' || cover.default !== undefined))
             throw new Error('自定义封面路径必须由用户填写');

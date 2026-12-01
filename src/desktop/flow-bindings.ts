@@ -23,6 +23,23 @@ export function bindingFields(workflow: Workflow) {
       step.op === 'subscription.process'
     ) {
       for (const item of feishu) credentials.set(item.name, item);
+      if (step.op === 'subscription.process' && step.config?.review.aiInstructions) {
+        credentials.set('llm_ak', {
+          name: 'llm_ak',
+          label: 'llm_ak · 模型 API Key',
+          origin: 'https://llm.local',
+        });
+        credentials.set('llm_url', {
+          name: 'llm_url',
+          label: 'llm_url · 模型接口 HTTPS 地址',
+          origin: 'https://llm.local',
+        });
+        credentials.set('llm_model', {
+          name: 'llm_model',
+          label: 'llm_model · 模型名称',
+          origin: 'https://llm.local',
+        });
+      }
       if (step.op === 'bitable.upsert' && !step.baseToken) targets.add(step.target);
     } else if (step.op === 'http.read') {
       for (const [header, value] of Object.entries(step.headers ?? {})) {

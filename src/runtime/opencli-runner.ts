@@ -226,6 +226,13 @@ cli({
                           SUBSCRIPTION_APP_SECRET: appSecret.value,
                         }
                       : {}),
+                    ...(combined
+                      ? {
+                          AUTOBOT_LLM_URL: request.credentials?.get('llm_url')?.value ?? '',
+                          AUTOBOT_LLM_MODEL: request.credentials?.get('llm_model')?.value ?? '',
+                          AUTOBOT_LLM_AK: request.credentials?.get('llm_ak')?.value ?? '',
+                        }
+                      : {}),
                     AUTOBOT_LARK_HOME: homedir(),
                     AUTOBOT_SUBSCRIPTION_RECEIPTS: join(profileDirectory, 'subscription-receipts'),
                     AUTOBOT_OPENCLI_ENTRY: this.options.openCliEntry,
