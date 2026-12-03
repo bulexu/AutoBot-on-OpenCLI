@@ -71,3 +71,11 @@ export function savedInputs(preferences: FlowPreferences, definitions: FlowInput
     Object.entries(saved).filter(([key]) => definitions.some((input) => input.key === key)),
   );
 }
+
+export function scheduledInputs(preferences: FlowPreferences, definitions: FlowInput[]) {
+  const values = savedInputs(preferences, definitions);
+  for (const input of definitions) {
+    if (input.defaultSource) delete values[input.key];
+  }
+  return resolveInputs(definitions, values);
+}

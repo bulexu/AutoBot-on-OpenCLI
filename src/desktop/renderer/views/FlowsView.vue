@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { inputDefault } from '../../../flow/inputs.ts';
 import { computed, onMounted, ref, watch } from 'vue';
 import { Download, Eye, Pencil, Play, Upload, Workflow } from '@lucide/vue';
 import { Badge } from '@/components/ui/badge';
@@ -90,11 +91,7 @@ function syncInputs() {
   const next: Record<string, string> = {};
   for (const field of flow.value.inputs ?? []) {
     const value = flow.value.inputValues?.[field.key];
-    const now = new Date();
-    const fallback =
-      field.defaultSource === 'currentMonth'
-        ? String(now.getFullYear()) + '-' + String(now.getMonth() + 1).padStart(2, '0')
-        : field.default;
+    const fallback = inputDefault(field);
     next[field.key] = value === undefined || value === '' ? String(fallback ?? '') : String(value);
   }
   inputs.value = next;
@@ -401,8 +398,8 @@ onMounted(async () => {
                     :step="field.type === 'number' ? 'any' : undefined"
                     :required="field.required && !field.defaultSource"
                     :placeholder="
-                      field.defaultSource === 'currentMonth'
-                        ? '留空使用运行时当前月份'
+                      field.defaultSource
+                        ? '留空使用运行时默认月份'
                         : field.type === 'month'
                           ? 'YYYY-MM'
                           : undefined

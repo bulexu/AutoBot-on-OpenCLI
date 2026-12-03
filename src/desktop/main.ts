@@ -16,7 +16,12 @@ import { OpenCliRunner } from '../runtime/opencli-runner.ts';
 import { RunStore } from '../storage/run-store.ts';
 import { bindingFields, mergeDesktopBindings, readDesktopBindings } from './flow-bindings.ts';
 
-import { dueOccurrence, parseFlowPreferences, savedInputs } from './flow-preferences.ts';
+import {
+  dueOccurrence,
+  parseFlowPreferences,
+  savedInputs,
+  scheduledInputs,
+} from './flow-preferences.ts';
 import type { FlowPreferences } from './flow-preferences.ts';
 
 const directory = fileURLToPath(new URL('.', import.meta.url));
@@ -423,7 +428,7 @@ else
                 await runInstalled(
                   current,
                   'replay',
-                  savedInputs(latest, current.manifest.inputs ?? []),
+                  scheduledInputs(latest, current.manifest.inputs ?? []),
                 );
               } catch (error) {
                 console.error('Scheduled workflow failed:', id, error);

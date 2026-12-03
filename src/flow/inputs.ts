@@ -7,7 +7,7 @@ export type FlowInput = {
   min?: number;
   max?: number;
   default?: InputValue;
-  defaultSource?: 'currentMonth';
+  defaultSource?: 'currentMonth' | 'previousMonth';
 };
 
 function matches(input: FlowInput, value: unknown): value is InputValue {
@@ -41,7 +41,7 @@ export function validateInputs(value: unknown): FlowInput[] {
       (input.min ?? -Infinity) > (input.max ?? Infinity) ||
       (input.required !== undefined && typeof input.required !== 'boolean') ||
       (input.defaultSource !== undefined &&
-        (input.defaultSource !== 'currentMonth' ||
+        (!['currentMonth', 'previousMonth'].includes(input.defaultSource) ||
           input.type !== 'month' ||
           input.default !== undefined)) ||
       (input.default !== undefined && !matches(input, input.default))
@@ -53,6 +53,16 @@ export function validateInputs(value: unknown): FlowInput[] {
   });
 }
 
+export function inputDefault(input: FlowInput, now = new Date()): InputValue | undefined {
+  if (!input.defaultSource) return input.default;
+  const month = new Date(
+    now.getFullYear(),
+    now.getMonth() - (input.defaultSource === 'previousMonth' ? 1 : 0),
+    1,
+  );
+  return String(month.getFullYear()) + '-' + String(month.getMonth() + 1).padStart(2, '0');
+}
+
 export function resolveInputs(definitions: FlowInput[], raw: unknown = {}) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('流程参数必须为对象');
   for (const key of Object.keys(raw)) {
@@ -62,11 +72,7 @@ export function resolveInputs(definitions: FlowInput[], raw: unknown = {}) {
   const values = raw as Record<string, unknown>;
   return Object.fromEntries(
     definitions.flatMap((input) => {
-      const now = new Date();
-      const fallback =
-        input.defaultSource === 'currentMonth'
-          ? String(now.getFullYear()) + '-' + String(now.getMonth() + 1).padStart(2, '0')
-          : input.default;
+      const fallback = inputDefault(input);
       const value = Object.hasOwn(values, input.key) ? values[input.key] : fallback;
       if (value === undefined || value === '') {
         if (input.required) throw new Error(`请填写 ${input.label}`);

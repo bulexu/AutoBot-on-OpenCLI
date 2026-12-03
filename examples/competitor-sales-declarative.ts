@@ -21,7 +21,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
   return exportFlowPackage(
     {
       ...legacy.manifest,
-      version: '1.4.0',
+      version: '1.4.1',
       inputs: [
         ...(legacy.manifest.inputs ?? []).map((input) => {
           if (input.key !== 'month') return input;
@@ -30,7 +30,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
             label: input.label,
             type: input.type,
             required: input.required,
-            defaultSource: 'currentMonth',
+            defaultSource: 'previousMonth',
           };
         }),
       ],
