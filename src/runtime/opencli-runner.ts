@@ -206,6 +206,11 @@ cli({
                         `--article=${parameters.articlePath}`,
                         `--author=${parameters.author}`,
                       ]),
+                  ...(combined
+                    ? ['editor', 'reviewer', 'contact'].flatMap((key) =>
+                        typeof parameters[key] === 'string' ? [`--${key}=${parameters[key]}`] : [],
+                      )
+                    : []),
                   `--url=${parameters.adminUrl}`,
                   ...(parameters.coverPath === undefined
                     ? []

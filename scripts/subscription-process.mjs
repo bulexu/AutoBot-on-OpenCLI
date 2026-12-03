@@ -13,6 +13,9 @@ const { values } = parseArgs({
     url: { type: 'string' },
     cover: { type: 'string' },
     record: { type: 'string' },
+    editor: { type: 'string' },
+    reviewer: { type: 'string' },
+    contact: { type: 'string' },
     preview: { type: 'boolean' },
   },
 });
@@ -75,8 +78,29 @@ async function main() {
         const presentation = config?.draftPresentation;
         mkdirSync(directory, { recursive: true, mode: 0o700 });
         const file = join(directory, `${account}-${article.recordId}.json`);
+        const { editor, reviewer, contact } = values;
+        const names = { author, editor, reviewer, contact };
+        const format = (text) =>
+          text.replace(/{{(author|editor|reviewer|contact)}}/g, (_match, key) => {
+            const value = names[key]?.trim();
+            if (!value) throw new Error(`草稿署名缺少流程参数 ${key}`);
+            return value;
+          });
+        const footer = presentation?.footer.map(format);
         const checksum = createHash('sha256')
-          .update(JSON.stringify({ article, author, presentation }))
+          .update(
+            JSON.stringify({
+              article,
+              author,
+              presentation,
+              ...(footer?.some(
+                (line, index) =>
+                  line !== presentation.footer[index].replaceAll('{{author}}', () => author),
+              )
+                ? { footer }
+                : {}),
+            }),
+          )
           .digest('hex');
         if (existsSync(file)) {
           const receipt = JSON.parse(readFileSync(file, 'utf8'));
@@ -108,7 +132,6 @@ async function main() {
               warnings.add('封面生成失败，相关投稿使用占位封面');
             }
           }
-          const format = (text) => text.replaceAll('{{author}}', () => author);
           draftOptions = {
             ...draftOptions,
             ...(image
@@ -120,7 +143,7 @@ async function main() {
                 }
               : {}),
             author: format(presentation.authorTemplate),
-            footer: presentation.footer.map(format),
+            footer,
           };
         }
         const result = await runDraft(draftOptions, {
