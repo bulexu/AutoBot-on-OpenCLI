@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "subscription-process",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "schemaVersion": 1,
     "endpoints": [
       {
@@ -109,7 +109,8 @@
               "📬 投稿 / 推荐故事，请联系 {{contact}}，下一期主角就是你 ！"
             ],
             "imagePrompt": "为企业内部 AI 订阅号文章绘制简洁的横向封面。根据标题和栏目提炼一个视觉主题。使用简明几何插画、干净留白、居中构图，不添加文字，确保中心主体适合裁剪成 16:9。",
-            "imageSize": "1536x1024"
+            "imageSize": "1024x1024",
+            "imageQuality": "low"
           }
         }
       }

@@ -53,7 +53,8 @@ async function main() {
   function configured(prefix) {
     const url = URL.parse(process.env[`AUTOBOT_${prefix}_URL`]?.trim() ?? '');
     return (
-      url?.protocol === 'https:' &&
+      url &&
+      ['http:', 'https:'].includes(url.protocol) &&
       !url.username &&
       !url.password &&
       !url.hash &&
@@ -123,6 +124,7 @@ async function main() {
                 model: process.env.AUTOBOT_IMAGE_MODEL?.trim(),
                 apiKey: process.env.AUTOBOT_IMAGE_AK?.trim(),
                 size: presentation.imageSize,
+                quality: presentation.imageQuality,
                 prompt:
                   presentation.imagePrompt +
                   '\n' +

@@ -489,8 +489,11 @@ onMounted(async () => {
                       :id="'cred-' + field.name"
                       v-model="credentialValues[credentials.indexOf(field)]"
                       type="password"
-                      :required="!flow.credentialsSaved"
-                      :placeholder="flow.credentialsSaved ? '已配置，留空保留当前值' : undefined"
+                      :placeholder="
+                        flow.savedCredentialNames?.includes(field.name)
+                          ? '已配置，留空保留当前值'
+                          : '未配置'
+                      "
                     />
                   </Field>
                   <template v-if="targets.length">

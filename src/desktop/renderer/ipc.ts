@@ -43,6 +43,7 @@ export interface FlowStatus {
   alias?: string;
   version?: string;
   month?: string;
+  savedCredentialNames?: string[];
   credentialsSaved?: boolean;
   ready?: boolean;
   runtimeVersion?: string;

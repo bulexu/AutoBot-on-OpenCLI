@@ -143,6 +143,24 @@ else
         return join(data, 'credentials-' + createHash('sha256').update(id).digest('hex'));
       }
 
+      async function savedCredentialNames(active: ReturnType<typeof importFlowPackage>) {
+        try {
+          const encrypted = await readFile(vaultPath(active.manifest.id));
+          const saved = JSON.parse((await safeStorage.decryptStringAsync(encrypted)).result);
+          const values: unknown[] = Array.isArray(saved)
+            ? saved
+            : Array.isArray(saved?.values)
+              ? saved.values
+              : [];
+          return bindingFields(active.workflow).credentials.flatMap((field, index) => {
+            const value = values[index];
+            return typeof value === 'string' && value.trim() ? [field.name] : [];
+          });
+        } catch {
+          return [];
+        }
+      }
+
       async function credentialsReady(flow: ReturnType<typeof importFlowPackage>) {
         const fields = bindingFields(flow.workflow);
         if (!fields.credentials.length && !fields.targets.length) return true;
@@ -194,6 +212,7 @@ else
           alias: config.alias,
           cron: config.cron,
           timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          savedCredentialNames: active ? await savedCredentialNames(active) : [],
           credentialsSaved: active ? Boolean(ready[flows.indexOf(active)]) : false,
           ...(await runtime),
           fields,

@@ -57,7 +57,7 @@ node scripts/pack-flow.mjs path/to/definition.json path/to/output.flow
 
 在 Autobot 中导入 [投稿审核并保存草稿 Flow](examples/subscription-process.flow)，订阅号后台地址默认指向 demo，草稿默认使用当前 Flow 包内嵌的占位封面。可填写自定义封面文件的绝对路径。草稿作者自动使用投稿表「创建人」的姓名。可填写投稿记录 ID 限定本次处理范围，留空则扫描投稿视图中的待审记录。只读预览显示拟审核结果。正式执行时，先完成本批次所有待审投稿的违禁词审核，再统一为通过项保存草稿，最后回写审核结果。命中违禁词的投稿写为「AI初审未通过」，确认草稿已保存的投稿写为「待人工复核」。草稿失败时保留原状态。重试时会复用本机已确认的草稿，遇到结果不明的上次保存会提示先人工核对。
 
-Flow v1.4.0 的作者栏格式为「投稿人：姓名」，正文末尾插入固定署名与投稿邀请。封面用标题和「意向栏目」生成。在凭证页保存 `image_url`、`image_model` 和 `image_ak`。接口使用 HTTPS 和 OpenAI 兼容的图片生成协议，须返回 `data[0].b64_json` 中的 PNG 或 JPG。上传前裁剪为 1280 × 720，生图失败的投稿保留待审。
+Flow v1.4.0 的作者栏格式为「投稿人：姓名」，正文末尾插入固定署名与投稿邀请。封面用标题和「意向栏目」生成。在凭证页保存 `image_url`、`image_model` 和 `image_ak`。接口支持 HTTP(S) 和 OpenAI 兼容的图片生成协议，须返回 `data[0].b64_json` 中的 PNG 或 JPG。上传前裁剪为 1280 × 720，生图失败的投稿保留待审。
 
 Autobot 内置 `lark-cli`。导入流程后在「凭证」页保存 `SUBSCRIPTION_APP` 的飞书 App ID 和 App Secret。客户端用 `tenant_access_token` 读写多维表并下载附件。飞书文档正文通过 `autobot-subscription` 配置的 `user_access_token` 读取。首次处理文档链接时，需用内置 CLI 绑定该配置并执行 `--profile autobot-subscription auth login --scope "offline_access wiki:node:read docx:document:readonly"`。请为应用开通所需 API 权限，并让应用可访问投稿知识库、多维表格。授权用户须能读取投稿文档。 客户端运行前会验证用户凭证，内置 CLI 会在续期凭证有效时自动续期。初次授权或凭证失效时，手动运行会打开浏览器完成授权。投稿表需要可编辑，附件需要可下载。Chrome 仍需登录有订阅号管理权限的账号并连接 OpenCLI Browser Bridge。
 

@@ -31,7 +31,7 @@ export function bindingFields(workflow: Workflow) {
         });
         credentials.set('llm_url', {
           name: 'llm_url',
-          label: 'llm_url · 模型接口 HTTPS 地址',
+          label: 'llm_url · 模型接口 HTTP(S) 地址',
           origin: 'https://llm.local',
         });
         credentials.set('llm_model', {
@@ -42,7 +42,7 @@ export function bindingFields(workflow: Workflow) {
       }
       if (step.op === 'subscription.process' && step.config?.draftPresentation) {
         for (const [name, label] of [
-          ['image_url', '生图接口 HTTPS 地址'],
+          ['image_url', '生图接口 HTTP(S) 地址'],
           ['image_model', '生图模型'],
           ['image_ak', '生图 API Key'],
         ]) {

@@ -1,7 +1,15 @@
-export async function generateImage({ endpoint, model, apiKey, prompt, size }) {
+export async function generateImage({ endpoint, model, apiKey, prompt, size, quality }) {
   const url = URL.parse(endpoint);
-  if (url?.protocol !== 'https:' || url.username || url.password || url.hash || !model || !apiKey)
-    throw new Error('请保存有效的 HTTPS image_url、image_model 和 image_ak 凭证');
+  if (
+    !url ||
+    !['http:', 'https:'].includes(url.protocol) ||
+    url.username ||
+    url.password ||
+    url.hash ||
+    !model ||
+    !apiKey
+  )
+    throw new Error('请保存有效的 HTTP(S) image_url、image_model 和 image_ak 凭证');
   if (!url.pathname.endsWith('/images/generations'))
     url.pathname = url.pathname.replace(/\/$/, '') + '/images/generations';
   const response = await fetch(url, {
@@ -9,7 +17,7 @@ export async function generateImage({ endpoint, model, apiKey, prompt, size }) {
     redirect: 'error',
     signal: AbortSignal.timeout(180_000),
     headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ model, prompt, size, n: 1 }),
+    body: JSON.stringify({ model, prompt, size, ...(quality ? { quality } : {}) }),
   });
   if (!response.ok) throw new Error(`封面生成接口调用失败（HTTP ${response.status}）`);
   const result = await response.json();

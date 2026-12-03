@@ -99,6 +99,7 @@ type SubscriptionConfig = {
     footer: string[];
     imagePrompt: string;
     imageSize: string;
+    imageQuality?: string;
   };
   cover?: { sourceLabel: string; nextLabel: string; confirmLabel: string; pngBase64: string };
 
@@ -246,6 +247,7 @@ function validateSubscriptionConfig(value: unknown) {
     const presentation = object(config.draftPresentation, '草稿内容配置');
     for (const key of ['authorTemplate', 'imagePrompt', 'imageSize'])
       string(presentation[key], key);
+    if (presentation.imageQuality !== undefined) string(presentation.imageQuality, '生图质量');
     if (!Array.isArray(presentation.footer) || !presentation.footer.length)
       throw new Error('草稿片尾必须至少有一行');
     for (const line of presentation.footer) string(line, '片尾');

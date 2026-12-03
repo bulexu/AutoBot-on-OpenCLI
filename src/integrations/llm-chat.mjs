@@ -1,7 +1,15 @@
 export async function completeChat({ endpoint, model, apiKey, messages }) {
   const url = URL.parse(endpoint);
-  if (url?.protocol !== 'https:' || url.username || url.password || url.hash || !model || !apiKey)
-    throw new Error('请保存有效的 HTTPS llm_url、llm_model 和 llm_ak 凭证');
+  if (
+    !url ||
+    !['http:', 'https:'].includes(url.protocol) ||
+    url.username ||
+    url.password ||
+    url.hash ||
+    !model ||
+    !apiKey
+  )
+    throw new Error('请保存有效的 HTTP(S) llm_url、llm_model 和 llm_ak 凭证');
   if (!url.pathname.endsWith('/chat/completions'))
     url.pathname = url.pathname.replace(/\/$/, '') + '/chat/completions';
 
