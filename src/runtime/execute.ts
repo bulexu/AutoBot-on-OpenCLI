@@ -256,6 +256,9 @@ export async function executeFlow(
             });
           }
         }
+        if (Array.isArray(record.warnings))
+          for (const warning of record.warnings)
+            if (typeof warning === 'string') options.onWarning?.(warning);
         if (Array.isArray(record.outsideView) && record.outsideView.length) {
           options.onWarning?.(`投稿不在指定视图中：${record.outsideView.join('、')}`);
         }

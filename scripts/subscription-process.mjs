@@ -46,10 +46,31 @@ async function main() {
   const directory = process.env.AUTOBOT_SUBSCRIPTION_RECEIPTS;
   if (!preview && (!directory || !isAbsolute(directory))) throw new Error('未配置草稿运行记录目录');
 
-  return runReview(
+  const warnings = new Set();
+  function configured(prefix) {
+    const url = URL.parse(process.env[`AUTOBOT_${prefix}_URL`]?.trim() ?? '');
+    return (
+      url?.protocol === 'https:' &&
+      !url.username &&
+      !url.password &&
+      !url.hash &&
+      Boolean(
+        process.env[`AUTOBOT_${prefix}_MODEL`]?.trim() &&
+        process.env[`AUTOBOT_${prefix}_AK`]?.trim(),
+      )
+    );
+  }
+  const imageReady = configured('IMAGE');
+  const llmReady = configured('LLM');
+  if (config?.draftPresentation && !imageReady) warnings.add('生图配置缺失或无效，使用占位封面');
+  if (config?.review.aiInstructions && !llmReady)
+    warnings.add('LLM 配置缺失或无效，使用违禁词表匹配，未检查错别字');
+  const review = await runReview(
     { apply: !preview, record: recordIds },
     {
       config,
+      useLlm: llmReady,
+      onLlmFailure: () => warnings.add('LLM 调用失败，相关投稿使用违禁词表匹配，未检查错别字'),
       beforePass: async (article, author) => {
         const presentation = config?.draftPresentation;
         mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -69,24 +90,35 @@ async function main() {
         }
         let draftOptions = { url, ...coverOptions, author, articleData: article };
         if (presentation) {
-          if (!article.column) throw new Error('投稿缺少意向栏目，无法按栏目生成封面');
-          const image = await generateImage({
-            endpoint: process.env.AUTOBOT_IMAGE_URL?.trim(),
-            model: process.env.AUTOBOT_IMAGE_MODEL?.trim(),
-            apiKey: process.env.AUTOBOT_IMAGE_AK?.trim(),
-            size: presentation.imageSize,
-            prompt:
-              presentation.imagePrompt +
-              '\n' +
-              JSON.stringify({ title: article.title, column: article.column }),
-          });
+          let image;
+          if (imageReady) {
+            try {
+              if (!article.column) throw new Error('投稿缺少意向栏目，无法按栏目生成封面');
+              image = await generateImage({
+                endpoint: process.env.AUTOBOT_IMAGE_URL?.trim(),
+                model: process.env.AUTOBOT_IMAGE_MODEL?.trim(),
+                apiKey: process.env.AUTOBOT_IMAGE_AK?.trim(),
+                size: presentation.imageSize,
+                prompt:
+                  presentation.imagePrompt +
+                  '\n' +
+                  JSON.stringify({ title: article.title, column: article.column }),
+              });
+            } catch {
+              warnings.add('封面生成失败，相关投稿使用占位封面');
+            }
+          }
           const format = (text) => text.replaceAll('{{author}}', () => author);
           draftOptions = {
             ...draftOptions,
-            cover: undefined,
-            coverData: image.bytes,
-            coverMime: image.mime,
-            normalizeCover: true,
+            ...(image
+              ? {
+                  cover: undefined,
+                  coverData: image.bytes,
+                  coverMime: image.mime,
+                  normalizeCover: true,
+                }
+              : {}),
             author: format(presentation.authorTemplate),
             footer: presentation.footer.map(format),
           };
@@ -103,6 +135,7 @@ async function main() {
       },
     },
   );
+  return { ...review, warnings: [...warnings] };
 }
 
 try {

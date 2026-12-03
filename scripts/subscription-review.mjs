@@ -286,7 +286,10 @@ function normalized(text) {
   return text.normalize('NFKC').toLowerCase();
 }
 
-export async function runReview(options, { beforePass, config = defaultConfig() } = {}) {
+export async function runReview(
+  options,
+  { beforePass, config = defaultConfig(), useLlm = true, onLlmFailure } = {},
+) {
   const stages = Object.fromEntries(
     config.stages.map((id) => [id, { id, rows: 0, failed: 0, durationMs: 0 }]),
   );
@@ -486,18 +489,24 @@ export async function runReview(options, { beforePass, config = defaultConfig() 
           const { hits, status, feedback, author } = await measure('review-words', async () => {
             let hits;
             let typos = [];
-            if (config.review.aiInstructions) {
-              const result = await reviewArticle({
-                title,
-                markdown,
-                words: [...terms.values()],
-                instructions: config.review.aiInstructions,
-              });
-              hits = result.hits.length
-                ? [`命中违禁词「${[...new Set(result.hits)].join('、')}」`]
-                : [];
-              typos = result.typos;
-            } else {
+            if (config.review.aiInstructions && useLlm) {
+              try {
+                const result = await reviewArticle({
+                  title,
+                  markdown,
+                  words: [...terms.values()],
+                  instructions: config.review.aiInstructions,
+                });
+                hits = result.hits.length
+                  ? [`命中违禁词「${[...new Set(result.hits)].join('、')}」`]
+                  : [];
+                typos = result.typos;
+              } catch (error) {
+                if (!onLlmFailure) throw error;
+                onLlmFailure();
+              }
+            }
+            if (!hits) {
               const titleText = normalized(title);
               const bodyText = normalized(
                 markdown

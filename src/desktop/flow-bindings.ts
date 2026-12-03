@@ -69,6 +69,8 @@ export function bindingFields(workflow: Workflow) {
   return { credentials: [...credentials.values()], targets: [...targets] };
 }
 
+const optionalModelCredentials = /^(llm|image)_(url|model|ak)$/;
+
 export function readDesktopBindings(workflow: Workflow, value: unknown) {
   const fields = bindingFields(workflow);
   // The first desktop build stored the three competitor credentials as an array.
@@ -78,17 +80,19 @@ export function readDesktopBindings(workflow: Workflow, value: unknown) {
     typeof raw !== 'object' ||
     !('values' in raw) ||
     !Array.isArray(raw.values) ||
-    raw.values.length !== fields.credentials.length
+    raw.values.length > fields.credentials.length
   )
     throw new Error('凭证配置不完整');
   const values = raw.values as unknown[];
   const credentials = new Map(
-    fields.credentials.map((field, index) => {
+    fields.credentials.flatMap((field, index) => {
       const item = values[index];
+      if (optionalModelCredentials.test(field.name) && (item === undefined || item === ''))
+        return [];
       if (typeof item !== 'string' || !item.trim() || item.length > 4096) {
         throw new Error('请填写所需凭证');
       }
-      return [field.name, { origin: field.origin, value: item }];
+      return [[field.name, { origin: field.origin, value: item }] as const];
     }),
   );
   const bindings = validateServiceBindings('bindings' in raw ? raw.bindings : undefined);
