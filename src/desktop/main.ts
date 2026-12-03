@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { app, BrowserWindow, dialog, ipcMain, safeStorage } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from 'electron';
 import { DesignConversation, RpaConversation } from '../design/conversation.ts';
 import { parseModelConfig, publicModelConfig } from '../design/model-config.ts';
 import { createDesignGuide, createProposer, createRpaProposer } from '../design/model.ts';
@@ -10,6 +10,7 @@ import { startDesign } from '../design/session.ts';
 import { importFlowPackage } from '../flow/package.ts';
 import { resolveInputs } from '../flow/inputs.ts';
 import { at } from '../flow/workflow.ts';
+import { ensureLarkDocumentAuthorization } from '../integrations/lark-user-auth.ts';
 import { bundledOpenCliEntry } from '../integrations/opencli.ts';
 import { OpenCliRunner } from '../runtime/opencli-runner.ts';
 import { RunStore } from '../storage/run-store.ts';
@@ -309,6 +310,7 @@ else
         active: ReturnType<typeof importFlowPackage>,
         mode: 'preview' | 'replay',
         inputs?: unknown,
+        interactive = false,
       ) {
         if (!(await runtime).ready) throw new Error('OpenCLI 未就绪，请重启工作台');
         if (!(await credentialsReady(active))) throw new Error('请先保存该流程的凭证');
@@ -325,6 +327,16 @@ else
         if (running) throw new Error('已有流程正在运行');
         running = true;
         try {
+          if (active.workflow.steps.some((step) => step.op === 'subscription.process')) {
+            const appId = credentials.get('lark-app-id')?.value.trim();
+            const appSecret = credentials.get('lark-app-secret')?.value.trim();
+            if (!appId || !appSecret) throw new Error('请先保存飞书 App ID 和 App Secret');
+            await ensureLarkDocumentAuthorization(
+              appId,
+              appSecret,
+              interactive ? (url) => shell.openExternal(url) : undefined,
+            );
+          }
           return await runner.run({
             ...active,
             taskId: active.manifest.id,
@@ -351,7 +363,7 @@ else
           'inputs' in value
             ? value.inputs
             : savedInputs(await preferences(active.manifest.id), active.manifest.inputs ?? []);
-        return runInstalled(active, value.mode, inputs);
+        return runInstalled(active, value.mode, inputs, true);
       });
 
       handle('flow:preferences', async (value) => {

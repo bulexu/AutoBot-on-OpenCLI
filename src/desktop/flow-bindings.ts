@@ -40,6 +40,19 @@ export function bindingFields(workflow: Workflow) {
           origin: 'https://llm.local',
         });
       }
+      if (step.op === 'subscription.process' && step.config?.draftPresentation) {
+        for (const [name, label] of [
+          ['image_url', '生图接口 HTTPS 地址'],
+          ['image_model', '生图模型'],
+          ['image_ak', '生图 API Key'],
+        ]) {
+          credentials.set(name, {
+            name,
+            label: `${name} · ${label}`,
+            origin: 'https://image.local',
+          });
+        }
+      }
       if (step.op === 'bitable.upsert' && !step.baseToken) targets.add(step.target);
     } else if (step.op === 'http.read') {
       for (const [header, value] of Object.entries(step.headers ?? {})) {

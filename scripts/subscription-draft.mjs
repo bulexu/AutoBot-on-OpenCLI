@@ -16,6 +16,7 @@ const opencli = fileURLToPath(
 function browser(session, ...args) {
   const { SUBSCRIPTION_APP_ID: _appId, SUBSCRIPTION_APP_SECRET: _appSecret, ...env } = process.env;
   delete env.AUTOBOT_LLM_AK;
+  delete env.AUTOBOT_IMAGE_AK;
   let output;
   try {
     output = execFileSync(
@@ -91,7 +92,8 @@ export async function runDraft(values, { beforeSave } = {}) {
   const cover = values.cover ? readFileSync(values.cover) : values.coverData;
   if (cover && (!cover.length || cover.length > 10_000_000))
     throw new Error('封面大小须在 10 MB 以内');
-  const mime = values.coverData || extension === '.png' ? 'image/png' : 'image/jpeg';
+  const mime =
+    values.coverMime ?? (values.coverData || extension === '.png' ? 'image/png' : 'image/jpeg');
   const author = values.author.trim();
   if (values.preview) {
     return { title, author, url: url.href, status: '只读预览', images: images.length };
@@ -225,17 +227,31 @@ export async function runDraft(values, { beforeSave } = {}) {
     }
   };
   const bodySelector = 'iframe[id^="ueditor_"]';
-  function chooseFile(selector, file) {
+  function chooseFile(selector, file, normalize = false) {
     sendToEditor(file.base64);
     evaluate(
       editor,
-      `(() => {
+      `(async () => {
       const input = document.querySelector(${JSON.stringify(selector)});
       if (!input) throw new Error('找不到图片上传控件');
       const bytes = Uint8Array.from(atob(window.__autobotDraftInput), char => char.charCodeAt(0));
       delete window.__autobotDraftInput;
       const files = new DataTransfer();
-      files.items.add(new File([bytes], ${JSON.stringify(file.name)}, {type:${JSON.stringify(file.mime)}}));
+      let blob = new Blob([bytes], {type:${JSON.stringify(file.mime)}});
+      if (${normalize}) {
+        const image = await createImageBitmap(blob);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1280;
+        canvas.height = 720;
+        const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
+        const width = image.width * scale;
+        const height = image.height * scale;
+        canvas.getContext('2d').drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+        image.close();
+        blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+        if (!blob || blob.size > 10000000) throw new Error('无法生成符合要求的 16:9 封面');
+      }
+      files.items.add(new File([blob], ${JSON.stringify(file.name)}, {type:blob.type}));
       input.files = files.files;
       input.dispatchEvent(new Event('change', {bubbles:true}));
     })()`,
@@ -272,6 +288,11 @@ export async function runDraft(values, { beforeSave } = {}) {
     );
   }
 
+  if (values.footer?.length) {
+    const escape = (text) =>
+      text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    richHtml += '<hr>' + values.footer.map((line) => `<p>${escape(line)}</p>`).join('');
+  }
   sendToEditor(richHtml);
   const body = evaluate(
     editor,
@@ -357,11 +378,19 @@ export async function runDraft(values, { beforeSave } = {}) {
       () => evaluate(editor, `Boolean(document.querySelector(${JSON.stringify(fileSelector)}))`),
       '未找到封面上传控件',
     );
-    chooseFile(fileSelector, {
-      base64: cover.toString('base64'),
-      name: values.cover ? basename(values.cover) : 'placeholder.png',
-      mime,
-    });
+    chooseFile(
+      fileSelector,
+      {
+        base64: cover.toString('base64'),
+        name: values.cover
+          ? basename(values.cover)
+          : values.normalizeCover
+            ? 'cover.jpg'
+            : 'placeholder.png',
+        mime,
+      },
+      values.normalizeCover,
+    );
     await waitFor(
       () => clickButton(nextLabel, '[role="dialog"] button'),
       '封面上传后未出现可用的「下一步」按钮',

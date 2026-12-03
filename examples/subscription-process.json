@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "subscription-process",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "schemaVersion": 1,
     "endpoints": [
       {
@@ -22,11 +22,6 @@
         "type": "string",
         "required": true,
         "default": "https://oa.feishu.cn/subscriptions/admin/account-admin/7710139273966865666/article-card"
-      },
-      {
-        "key": "coverPath",
-        "label": "自定义封面绝对路径（可选，默认使用内置占位图）",
-        "type": "string"
       },
       {
         "key": "recordId",
@@ -58,7 +53,8 @@
             "link": "投稿上传入口2",
             "status": "审核状态",
             "feedback": "反馈评语",
-            "creator": "创建人"
+            "creator": "创建人",
+            "column": "意向栏目"
           },
           "methods": {
             "attachment": "上传附件",
@@ -67,7 +63,7 @@
           "review": {
             "pending": ["", "待AI初审", "待审核", "待审批", "待AI审核", "待AI审批"],
             "pass": "待人工复核",
-            "reject": "不录用",
+            "reject": "AI初审未通过",
             "documentAccessDenied": "无访问权限",
             "passFeedback": "文章标题和正文均未命中违禁词。",
             "rejectFeedback": "请修改后重新提交审核。",
@@ -86,6 +82,16 @@
             "sourceLabel": "从本地上传",
             "nextLabel": "下一步",
             "confirmLabel": "确定"
+          },
+          "draftPresentation": {
+            "authorTemplate": "投稿人：{{author}}",
+            "footer": [
+              "✍️ 投稿：{{author}}｜ 📝 小编：戴淯帆 ｜ ✅ 审核：HRD-来庆凤",
+              "📢 「迈金AI前沿」员工投稿持续更新中.....",
+              "📬 投稿 / 推荐故事，请联系 戴淯帆/HRBP，下一期主角就是你 ！"
+            ],
+            "imagePrompt": "为企业内部 AI 订阅号文章绘制简洁的横向封面。根据标题和栏目提炼一个视觉主题。使用简明几何插画、干净留白、居中构图，不添加文字，确保中心主体适合裁剪成 16:9。",
+            "imageSize": "1536x1024"
           }
         }
       }

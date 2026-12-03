@@ -4,6 +4,7 @@ import { isAbsolute, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
+import { generateImage } from '../src/integrations/image-generation.mjs';
 import { runDraft } from './subscription-draft.mjs';
 import { runReview } from './subscription-review.mjs';
 
@@ -50,10 +51,11 @@ async function main() {
     {
       config,
       beforePass: async (article, author) => {
+        const presentation = config?.draftPresentation;
         mkdirSync(directory, { recursive: true, mode: 0o700 });
         const file = join(directory, `${account}-${article.recordId}.json`);
         const checksum = createHash('sha256')
-          .update(JSON.stringify({ article, author }))
+          .update(JSON.stringify({ article, author, presentation }))
           .digest('hex');
         if (existsSync(file)) {
           const receipt = JSON.parse(readFileSync(file, 'utf8'));
@@ -65,13 +67,34 @@ async function main() {
           }
           return receipt;
         }
-        const result = await runDraft(
-          { url, ...coverOptions, author, articleData: article },
-          {
-            beforeSave: () =>
-              writeFileSync(file, JSON.stringify({ checksum }), { mode: 0o600, flag: 'wx' }),
-          },
-        );
+        let draftOptions = { url, ...coverOptions, author, articleData: article };
+        if (presentation) {
+          if (!article.column) throw new Error('投稿缺少意向栏目，无法按栏目生成封面');
+          const image = await generateImage({
+            endpoint: process.env.AUTOBOT_IMAGE_URL?.trim(),
+            model: process.env.AUTOBOT_IMAGE_MODEL?.trim(),
+            apiKey: process.env.AUTOBOT_IMAGE_AK?.trim(),
+            size: presentation.imageSize,
+            prompt:
+              presentation.imagePrompt +
+              '\n' +
+              JSON.stringify({ title: article.title, column: article.column }),
+          });
+          const format = (text) => text.replaceAll('{{author}}', () => author);
+          draftOptions = {
+            ...draftOptions,
+            cover: undefined,
+            coverData: image.bytes,
+            coverMime: image.mime,
+            normalizeCover: true,
+            author: format(presentation.authorTemplate),
+            footer: presentation.footer.map(format),
+          };
+        }
+        const result = await runDraft(draftOptions, {
+          beforeSave: () =>
+            writeFileSync(file, JSON.stringify({ checksum }), { mode: 0o600, flag: 'wx' }),
+        });
         const receipt = { checksum, draftId: result.draftId, draftUrl: result.draftUrl };
         const temporary = `${file}.${process.pid}.tmp`;
         writeFileSync(temporary, JSON.stringify(receipt), { mode: 0o600, flag: 'wx' });

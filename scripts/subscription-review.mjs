@@ -40,6 +40,7 @@ function lark(identity, args, cwd, downloadPath) {
       throw new Error('Autobot 自带的 lark-cli 二进制缺失，请检查安装包');
     const { SUBSCRIPTION_APP_SECRET: _secret, ...env } = process.env;
     delete env.AUTOBOT_LLM_AK;
+    delete env.AUTOBOT_IMAGE_AK;
     delete env.LARKSUITE_CLI_APP_SECRET;
     delete env.LARKSUITE_CLI_USER_ACCESS_TOKEN;
     delete env.LARKSUITE_CLI_PROFILE;
@@ -451,6 +452,7 @@ export async function runReview(options, { beforePass, config = defaultConfig() 
             const article = rich && {
               recordId: id,
               title,
+              ...(columns.column ? { column: cellText(record.fields[columns.column]).trim() } : {}),
               markdown,
               html: rich.parts.length ? rich.parts.join('\n') : markdownParser.render(markdown),
               images: rich.images,

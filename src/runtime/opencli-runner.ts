@@ -230,6 +230,9 @@ cli({
                       ? {
                           AUTOBOT_LLM_URL: request.credentials?.get('llm_url')?.value ?? '',
                           AUTOBOT_LLM_MODEL: request.credentials?.get('llm_model')?.value ?? '',
+                          AUTOBOT_IMAGE_URL: request.credentials?.get('image_url')?.value ?? '',
+                          AUTOBOT_IMAGE_MODEL: request.credentials?.get('image_model')?.value ?? '',
+                          AUTOBOT_IMAGE_AK: request.credentials?.get('image_ak')?.value ?? '',
                           AUTOBOT_LLM_AK: request.credentials?.get('llm_ak')?.value ?? '',
                         }
                       : {}),

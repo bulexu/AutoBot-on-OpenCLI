@@ -94,6 +94,12 @@ export type BrowserStep =
   | { id: string; op: 'browser.open'; url: string }
   | { id: string; op: 'browser.title'; url: string };
 type SubscriptionConfig = {
+  draftPresentation?: {
+    authorTemplate: string;
+    footer: string[];
+    imagePrompt: string;
+    imageSize: string;
+  };
   cover?: { sourceLabel: string; nextLabel: string; confirmLabel: string; pngBase64: string };
 
   wiki: string;
@@ -235,6 +241,16 @@ function validateSubscriptionConfig(value: unknown) {
   }
   const fields = object(config.fields, '投稿字段');
   const required = ['title', 'method', 'attachment', 'link', 'status', 'feedback', 'creator'];
+  if (config.draftPresentation !== undefined) {
+    required.push('column');
+    const presentation = object(config.draftPresentation, '草稿内容配置');
+    for (const key of ['authorTemplate', 'imagePrompt', 'imageSize'])
+      string(presentation[key], key);
+    if (!Array.isArray(presentation.footer) || !presentation.footer.length)
+      throw new Error('草稿片尾必须至少有一行');
+    for (const line of presentation.footer) string(line, '片尾');
+  }
+
   const names = required.map((key) => string(fields[key], key));
   if (Object.keys(fields).length !== required.length || new Set(names).size !== names.length)
     throw new Error('投稿字段必须完整且互不重复');
