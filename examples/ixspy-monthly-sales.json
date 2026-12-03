@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "ixspy-aliexpress-monthly-sales",
-    "version": "1.1.1",
+    "version": "1.2.1",
     "schemaVersion": 1,
     "inputs": [
       {
@@ -108,13 +108,18 @@
         },
         "recordsPath": "$",
         "responseMode": "exchange",
-        "intervalParameter": "requestIntervalMs"
+        "intervalParameter": "requestIntervalMs",
+        "stopWhen": {
+          "path": "error.code",
+          "value": 5024,
+          "message": "ixspy 积分已耗尽（5024），已停止本次后续请求，请补充套餐或个人积分后重跑"
+        }
       },
       {
         "id": "monthly",
         "op": "records.transform",
         "sources": ["trends", "candidates", "fx"],
-        "expression": "(\n$m := inputs.month;\n$rate := sources.fx[0].rate;\n$rows := $map(sources.trends,function($x){(\n $item := $x.input; $data := $x.response.data; $points := $data.trend_data^(date);\n $before := $points[date=$item.start_date][0];\n $last := $points[date <= $item.end_date and $substring(date,0,7)=$m][-1];\n $valid := $type($before.total_sales) in [\"string\",\"number\"] and $type($last.total_sales) in [\"string\",\"number\"] and\n   $contains($string($before.total_sales),/^[0-9]+$/) and $contains($string($last.total_sales),/^[0-9]+$/) and\n   $contains($string($last.price),/^[0-9]+(\\.[0-9]+)?$/);\n $error := $x.error ?? ($x.response.error.code!=0 ? \"ixspy 业务错误 \" & $string($x.response.error.code) :\n   ($not($valid) ? \"缺少月初基准或月内有效销量、价格\" :\n    ($number($last.total_sales)<$number($before.total_sales) ? \"累计销量下降，无法计算月销量\")));\n $exists($error) ? {\"group\":$item.group,\"warning\":$item.idText & \"：\" & $error} : (\n $sales := $number($last.total_sales)-$number($before.total_sales); $price := $number($last.price);\n {\"group\":$item.group,\"fields\":{\"月份\":$m,\"产品ID\":$item.idText,\"平台\":\"aliexpress\",\"产品名\":$item.product,\n   \"销量\":$sales,\"单价\":$price,\"汇率\":$rate,\"销额\":$sales*$price*$rate},\n  \"warning\":$last.date!=$item.end_date ? $item.idText & \"：月末边界缺失，最新数据为 \" & $last.date}\n )\n)});\n$all := [$rows,sources.candidates[$exists(warning)]];\n\n{\"records\":$all,\"warnings\":[$all.warning, $not($exists($all.fields)) ? \"本次没有可写入的有效月度数据，详见商品告警\"]}\n)"
+        "expression": "(\n$m := inputs.month;\n$rate := sources.fx[0].rate;\n$rows := $map(sources.trends,function($x){(\n $item := $x.input; $data := $x.response.data; $points := $data.trend_data^(date);\n $before := $points[date=$item.start_date][0];\n $last := $points[date <= $item.end_date and $substring(date,0,7)=$m][-1];\n $valid := $type($before.total_sales) in [\"string\",\"number\"] and $type($last.total_sales) in [\"string\",\"number\"] and\n   $contains($string($before.total_sales),/^[0-9]+$/) and $contains($string($last.total_sales),/^[0-9]+$/) and\n   $contains($string($last.price),/^[0-9]+(\\.[0-9]+)?$/);\n $error := $x.error ?? ($x.response.error.code!=0 ? ($x.response.error.code=5024 ? \"ixspy 积分不足（5024）：套餐积分和个人积分均已耗尽\" : \"ixspy 业务错误 \" & $string($x.response.error.code)) :\n   ($not($valid) ? \"缺少月初基准或月内有效销量、价格\" :\n    ($number($last.total_sales)<$number($before.total_sales) ? \"累计销量下降，无法计算月销量\")));\n $exists($error) ? {\"group\":$item.group,\"warning\":$item.idText & \"：\" & $error} : (\n $sales := $number($last.total_sales)-$number($before.total_sales); $price := $number($last.price);\n {\"group\":$item.group,\"fields\":{\"月份\":$m,\"产品ID\":$item.idText,\"平台\":\"aliexpress\",\"产品名\":$item.product,\n   \"销量\":$sales,\"单价\":$price,\"汇率\":$rate,\"销额\":$sales*$price*$rate},\n  \"warning\":$last.date!=$item.end_date ? $item.idText & \"：月末边界缺失，最新数据为 \" & $last.date}\n )\n)});\n$all := [$rows,sources.candidates[$exists(warning)]];\n\n{\"records\":$all,\"warnings\":[$all.warning, $not($exists($all.fields)) ? \"本次没有可写入的有效月度数据，详见商品告警\"]}\n)"
       },
       {
         "id": "detailRows",
@@ -126,7 +131,7 @@
         "id": "summaryRows",
         "op": "records.transform",
         "sources": ["monthly"],
-        "expression": "(\n$rows := sources.monthly; $bad := $distinct($rows[$exists(warning)].group);\n$groups := $distinct($rows[$exists(fields)].group);\n{\"records\":[$map($groups[$not($ in $bad)],function($key){(\n $fields := $rows[group=$key].fields; $g := $parseJSON($key);\n $sales := $sum($fields.销量); $amount := $sum($fields.销额);\n {\"月份\":inputs.month,\"产品名\":$g[0],\"产品线\":$g[1],\"公司\":$g[2],\"国内线上销量\":$sales,\n \"国内线上客单价\":$sales>0 ? $amount/$sales : 0,\"国内线上销额预估\":$amount}\n)})],\"warnings\":[$count($bad)>0 ? \"跳过 \" & $count($bad) & \" 个不完整汇总组\"]}\n)"
+        "expression": "(\n  $rows := sources.monthly[$exists(fields)];\n  $keys := $distinct($rows.fields.$string([月份,产品名]));\n  {\"records\": [$map($keys, function($key) {(\n    $pair := $parseJSON($key);\n    $matched := $rows[fields.月份 = $pair[0] and fields.产品名 = $pair[1]];\n    $fields := $matched.fields;\n    $sales := $sum($fields.销量);\n    $amount := $sum($fields.销额);\n    {\n      \"月份\": $pair[0], \"产品名\": $pair[1],\n      \"产品线\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[1] })), \"、\"),\n      \"公司\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[2] })), \"、\"),\n      \"国内线上销量\": $sales, \"国内线上客单价\": $sales > 0 ? $amount / $sales : 0,\n      \"国内线上销额预估\": $amount\n    }\n  )})]}\n)"
       },
       {
         "id": "detail",
@@ -142,7 +147,7 @@
         "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
         "target": "tbl4WGE6eqw0ZpX8",
         "from": "summaryRows",
-        "keyExpression": "$string([月份,产品名,产品线,公司])"
+        "keyExpression": "$string([月份,产品名])"
       }
     ]
   }

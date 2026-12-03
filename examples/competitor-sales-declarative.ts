@@ -21,7 +21,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
   return exportFlowPackage(
     {
       ...legacy.manifest,
-      version: '1.3.3',
+      version: '1.4.0',
       inputs: [
         ...(legacy.manifest.inputs ?? []).map((input) => {
           if (input.key !== 'month') return input;
@@ -192,24 +192,23 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
           op: 'records.transform',
           sources: ['monthly'],
           expression: `(
-          $rows := sources.monthly;
-          $incomplete := $distinct($rows[$exists(warning)].group);
-          $groups := $distinct($rows[$exists(fields)].group);
-          {
-            "records": [$map($groups[$not($ in $incomplete)], function($key) {(
-              $matched := $rows[group = $key].fields;
-              $group := $parseJSON($key);
-              $sales := $sum($matched.销量);
-              $amount := $sum($matched.\`销额（CNY）\`);
-              {
-                "月份": $matched[0].月份, "产品名": $group[0], "产品线": $group[1],
-                "公司": $group[2], "销量": $sales, "客单价": $sales ? $amount / $sales : 0,
-                "预估销额": $amount
-              }
-            )})],
-            "warnings": [$count($incomplete) ? "跳过 " & $count($incomplete) & " 个数据不完整的汇总组"]
-          }
-        )`,
+  $rows := sources.monthly[$exists(fields)];
+  $keys := $distinct($rows.fields.$string([月份,产品名]));
+  {"records": [$map($keys, function($key) {(
+    $pair := $parseJSON($key);
+    $matched := $rows[fields.月份 = $pair[0] and fields.产品名 = $pair[1]];
+    $fields := $matched.fields;
+    $sales := $sum($fields.销量);
+    $amount := $sum($fields.\`销额（CNY）\`);
+    {
+      "月份": $pair[0], "产品名": $pair[1],
+      "产品线": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[1] })), "、"),
+      "公司": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[2] })), "、"),
+      "销量": $sales, "客单价": $sales > 0 ? $amount / $sales : 0,
+      "预估销额": $amount
+    }
+  )})]}
+)`,
         },
         {
           id: 'detail',
@@ -225,8 +224,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
           from: 'summary-rows',
           baseToken,
           target: 'tblP2rZ9sKG82cHr',
-          keyExpression:
-            '月份 and 产品名 and 产品线 and 公司 ? $string([月份, 产品名, 产品线, 公司])',
+          keyExpression: '月份 and 产品名 ? $string([月份, 产品名])',
         },
       ],
     },

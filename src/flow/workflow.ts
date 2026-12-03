@@ -60,6 +60,7 @@ type ReadStep = {
     decodedPath?: string;
   };
   stopOnRateLimit?: boolean;
+  stopWhen?: { path: string; value: string | number; message: string };
 };
 
 type MapStep = { id: string; op: 'records.map'; from: string; fields: Record<string, Field> };
@@ -427,6 +428,18 @@ export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
           if (retry.decodedPath !== undefined) string(retry.decodedPath, 'decoded response path');
           integer(retry.waitMs, 0, 'retry wait');
           if (Number(retry.waitMs) > 60_000) throw new Error('HTTP retry wait exceeds 60 seconds');
+        }
+        if (step.stopWhen !== undefined) {
+          const condition = object(step.stopWhen, 'HTTP stop condition');
+          if (step.responseMode !== 'exchange')
+            throw new Error('HTTP stop condition requires exchange mode');
+          string(condition.path, 'HTTP stop path');
+          string(condition.message, 'HTTP stop message');
+          if (
+            typeof condition.value !== 'string' &&
+            !(typeof condition.value === 'number' && Number.isFinite(condition.value))
+          )
+            throw new Error('Invalid HTTP stop value');
         }
         if (step.stopOnRateLimit !== undefined && typeof step.stopOnRateLimit !== 'boolean')
           throw new Error('Invalid HTTP rate-limit policy');

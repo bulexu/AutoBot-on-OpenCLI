@@ -392,6 +392,7 @@ export async function executeFlow(
           throw new Error('HTTP 请求间隔必须在 0–10000 毫秒之间');
         let nextRequestAt = 0;
         let rateLimited = false;
+        let stopMessage: string | undefined;
         const pace = async () => {
           const wait = nextRequestAt - performance.now();
           if (wait > 0) await delay(Math.ceil(wait));
@@ -401,6 +402,7 @@ export async function executeFlow(
         let lastFailure: unknown;
         for (const [index, input] of selected.entries()) {
           try {
+            if (stopMessage) throw new Error(stopMessage);
             if (rateLimited) throw new Error('本次运行已触发限流保护');
             const result = await readPages(
               step,
@@ -415,6 +417,11 @@ export async function executeFlow(
               pace,
             );
             for (const row of result) records.push(row);
+            if (
+              step.stopWhen &&
+              result.some((row) => at(row.response, step.stopWhen!.path) === step.stopWhen!.value)
+            )
+              stopMessage = step.stopWhen.message;
           } catch (error) {
             if (!step.from) throw error;
             failures++;

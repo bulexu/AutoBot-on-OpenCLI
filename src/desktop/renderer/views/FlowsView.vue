@@ -90,7 +90,12 @@ function syncInputs() {
   const next: Record<string, string> = {};
   for (const field of flow.value.inputs ?? []) {
     const value = flow.value.inputValues?.[field.key];
-    next[field.key] = value === undefined ? String(field.default ?? '') : String(value);
+    const now = new Date();
+    const fallback =
+      field.defaultSource === 'currentMonth'
+        ? String(now.getFullYear()) + '-' + String(now.getMonth() + 1).padStart(2, '0')
+        : field.default;
+    next[field.key] = value === undefined || value === '' ? String(fallback ?? '') : String(value);
   }
   inputs.value = next;
 }

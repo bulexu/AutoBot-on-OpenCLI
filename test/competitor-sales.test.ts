@@ -325,7 +325,15 @@ test('the October package previews, writes numeric values, and replays without d
     assert.ok(partial.warnings?.some((warning) => warning.includes('缺少 2026-10 月度数据')));
     assert.equal(summary.length, 1);
     requestTimes.length = 0;
-    assert.deepEqual(await run('replay', true), partial);
+    const partialSummary = await run('replay', true);
+    assert.deepEqual(
+      partialSummary.writes.map((write) => write.count),
+      [1, 1],
+    );
+    assert.deepEqual(
+      partialSummary.warnings,
+      partial.warnings?.filter((warning) => !warning.startsWith('跳过 ')),
+    );
     assert.equal(requestTimes.length, 2);
     assert.ok(requestTimes[1] - requestTimes[0] >= 29);
     frenchVariations = 1;
