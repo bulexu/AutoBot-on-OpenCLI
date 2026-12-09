@@ -164,11 +164,6 @@ cli({
       return await withCallStats(database, runId, async () => {
         let result: unknown;
         try {
-          const paced = workflow.steps.some(
-            (step) =>
-              (step.op === 'competitor.monthly' && step.requestIntervalParameter) ||
-              (step.op === 'http.read' && step.intervalParameter),
-          );
           if (
             workflow.steps[0]?.op === 'subscription.draft' ||
             workflow.steps[0]?.op === 'subscription.process'
@@ -302,21 +297,18 @@ cli({
               await browserCommand(['close']).catch(() => undefined);
             }
           } else {
-            result = await runOpenCli(
-              this.command(['autobot', 'run', '-f', 'json'], paced ? 1_800_000 : 300_000),
-              {
-                manifest,
-                workflow,
-                database,
-                runId,
-                mode: request.mode,
-                bindings,
-                credentials: Array.from(request.credentials ?? [], ([name, credential]) => ({
-                  name,
-                  ...credential,
-                })),
-              },
-            );
+            result = await runOpenCli(this.command(['autobot', 'run', '-f', 'json'], 0), {
+              manifest,
+              workflow,
+              database,
+              runId,
+              mode: request.mode,
+              bindings,
+              credentials: Array.from(request.credentials ?? [], ([name, credential]) => ({
+                name,
+                ...credential,
+              })),
+            });
           }
         } catch (error) {
           // The worker may already have recorded the reason. Read it back so the

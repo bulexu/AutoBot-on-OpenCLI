@@ -64,7 +64,7 @@ export const failureAdvice: Record<string, string> = {
   UPSTREAM_ERROR: '目标服务返回了错误状态码。可在系统设置中确认模型与接口配置后重试。',
   VALIDATION_ERROR: '流程数据不符合预期。请检查流程定义中的字段映射与去重键。',
   PROCESS_FAILED: '执行进程异常退出，未返回结构化结果。请重启客户端后重试。',
-  PROCESS_TERMINATED: '执行被终止，可能超出了 300 秒的总时长限制。',
+  PROCESS_TERMINATED: '执行进程被终止，请检查客户端退出、系统休眠或外部进程终止情况。',
   INVALID_RESPONSE: '执行进程返回了无法解析的结果。请重启客户端后重试。',
   WORKFLOW_FAILED: '执行在返回具体原因前中断。',
 };

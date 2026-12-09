@@ -35,7 +35,7 @@ export function describeProcessFailure(code: string): string {
     case 'PROCESS_FAILED':
       return '执行进程异常退出，未返回结构化结果。';
     case 'PROCESS_TERMINATED':
-      return '执行进程被终止，可能超出了 300 秒的超时限制。';
+      return '执行进程被终止，请检查客户端退出、系统休眠或外部进程终止情况。';
     case 'INVALID_RESPONSE':
       return '执行进程返回了无法解析的结果。';
     default:
