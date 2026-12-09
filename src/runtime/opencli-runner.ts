@@ -211,7 +211,7 @@ cli({
                           `--author=${parameters.author}`,
                         ]),
                     ...(combined
-                      ? ['editor', 'reviewer', 'contact'].flatMap((key) =>
+                      ? ['editor', 'reviewer', 'contact', 'promotionPrompt'].flatMap((key) =>
                           typeof parameters[key] === 'string'
                             ? [`--${key}=${parameters[key]}`]
                             : [],

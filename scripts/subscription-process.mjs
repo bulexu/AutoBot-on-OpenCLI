@@ -1,3 +1,4 @@
+import { generatePromotion } from './subscription-promotion.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
@@ -16,6 +17,7 @@ const { values } = parseArgs({
     editor: { type: 'string' },
     reviewer: { type: 'string' },
     contact: { type: 'string' },
+    promotionPrompt: { type: 'string' },
     preview: { type: 'boolean' },
   },
 });
@@ -69,10 +71,15 @@ async function main() {
   if (config?.draftPresentation && !imageReady) warnings.add('生图配置缺失或无效，使用占位封面');
   if (config?.review.aiInstructions && !llmReady)
     warnings.add('LLM 配置缺失或无效，使用违禁词表匹配，未检查错别字');
+  if (config?.fields?.promotion && !llmReady)
+    throw new Error('生成宣传稿需要配置有效的 llm_url、llm_model 和 llm_ak');
   const review = await runReview(
     { apply: !preview, record: recordIds },
     {
       config,
+      generatePromotion: config?.fields?.promotion
+        ? (article) => generatePromotion({ ...article, instructions: values.promotionPrompt })
+        : undefined,
       useLlm: llmReady,
       onLlmFailure: () => warnings.add('LLM 调用失败，相关投稿使用违禁词表匹配，未检查错别字'),
       beforePass: async (article, author) => {

@@ -254,6 +254,7 @@ function validateSubscriptionConfig(value: unknown) {
     for (const line of presentation.footer) string(line, '片尾');
   }
 
+  if (fields.promotion !== undefined) required.push('promotion');
   const names = required.map((key) => string(fields[key], key));
   if (Object.keys(fields).length !== required.length || new Set(names).size !== names.length)
     throw new Error('投稿字段必须完整且互不重复');

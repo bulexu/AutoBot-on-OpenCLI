@@ -11,6 +11,7 @@ files:
   - scripts/subscription-llm-review.mjs
   - examples/subscription-process.json
   - scripts/subscription-process.mjs
+  - scripts/subscription-promotion.mjs
   - assets/subscription-placeholder.png
   - renderer-dist/**/*
   - package.json

@@ -292,7 +292,7 @@ function normalized(text) {
 
 export async function runReview(
   options,
-  { beforePass, config = defaultConfig(), useLlm = true, onLlmFailure } = {},
+  { beforePass, generatePromotion, config = defaultConfig(), useLlm = true, onLlmFailure } = {},
 ) {
   const stages = Object.fromEntries(
     config.stages.map((id) => [id, { id, rows: 0, failed: 0, durationMs: 0 }]),
@@ -360,7 +360,7 @@ export async function runReview(
           submissionFields,
           `SUBSCRIPTION_${key.toUpperCase()}_FIELD`,
           [name],
-          { attachment: 17, feedback: 1, creator: 1003 }[key],
+          { attachment: 17, feedback: 1, creator: 1003, promotion: 1 }[key],
         ),
       ]),
   );
@@ -568,8 +568,11 @@ export async function runReview(
         for (const { record, row, article, approved } of reviewed) {
           if (!approved) continue;
           try {
-            const draft = await measure('save-drafts', () => {
+            const draft = await measure('save-drafts', async () => {
               checkUnchanged(record);
+              if (columns.promotion && generatePromotion) {
+                row.promotion = await generatePromotion(article);
+              }
               return beforePass(article, row.author);
             });
             Object.assign(row, { draftId: draft.draftId, draftUrl: draft.draftUrl });
@@ -589,6 +592,9 @@ export async function runReview(
               fields: {
                 [columns.status]: row.status,
                 [columns.feedback]: row.feedback,
+                ...(row.promotion && columns.promotion
+                  ? { [columns.promotion]: row.promotion }
+                  : {}),
               },
             });
           });

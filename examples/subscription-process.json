@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "subscription-process",
-    "version": "1.4.2",
+    "version": "1.5.0",
     "schemaVersion": 1,
     "endpoints": [
       {
@@ -45,6 +45,12 @@
         "label": "投稿联系人",
         "type": "string",
         "default": "戴淯帆/HRBP"
+      },
+      {
+        "key": "promotionPrompt",
+        "label": "宣传稿提示词（100～200字）",
+        "type": "string",
+        "default": "为企业内部订阅号撰写投稿宣传稿。概括文章主题、核心内容和阅读价值，语气自然亲切，结尾欢迎大家浏览原文。只依据原文，不编造事实、成果或链接。"
       }
     ]
   },
@@ -72,7 +78,8 @@
             "status": "审核状态",
             "feedback": "反馈评语",
             "creator": "创建人",
-            "column": "意向栏目"
+            "column": "意向栏目",
+            "promotion": "宣传稿"
           },
           "methods": {
             "attachment": "上传附件",
