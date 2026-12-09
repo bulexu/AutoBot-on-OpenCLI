@@ -71,7 +71,16 @@ test('the October package previews, writes numeric values, and replays without d
             structuredContent: {
               asin: { parent: 'B0PARENT01', variations: frenchVariations },
               salesTrendPoints: frenchVariations
-                ? [{ month: '2026-10', price: 5, parentUnitSales: 3, parentSalesRevenue: 15 }]
+                ? [
+                    {
+                      month: '2026-10',
+                      price: 5,
+                      childUnitSales: 3,
+                      childSalesRevenue: 15,
+                      parentUnitSales: 30,
+                      parentSalesRevenue: 150,
+                    },
+                  ]
                 : [],
             },
           },
@@ -351,8 +360,8 @@ test('the October package previews, writes numeric values, and replays without d
     includeMissingSite = false;
     sharedParent = true;
     const deduplicated = await run('preview', true);
-    assert.equal(deduplicated.writes[0].count, 1);
-    assert.equal(deduplicated.writes[1].records?.[0]?.销量, 4);
+    assert.equal(deduplicated.writes[0].count, 2);
+    assert.equal(deduplicated.writes[1].records?.[0]?.销量, 8);
     sharedParent = false;
     const genericRunId = store.start('generic-test', 'replay');
     await executeOpenCliCommand(

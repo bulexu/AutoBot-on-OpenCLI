@@ -79,6 +79,7 @@ export interface RunRecord {
   failure_message?: string | null;
   failed_step?: string | null;
   steps?: RunStep[];
+  callCounts?: { api: number; opencli: number; larkcli: number };
 }
 
 export interface ModelConfig {

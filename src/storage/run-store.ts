@@ -27,6 +27,12 @@ export class RunStore {
         failure_message TEXT,
         failed_step TEXT
       );
+      CREATE TABLE IF NOT EXISTS run_call_counts (
+        run_id TEXT PRIMARY KEY REFERENCES runs(id) ON DELETE CASCADE,
+        api INTEGER NOT NULL DEFAULT 0,
+        opencli INTEGER NOT NULL DEFAULT 0,
+        larkcli INTEGER NOT NULL DEFAULT 0
+      );
       CREATE TABLE IF NOT EXISTS run_pages (
         run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
         step_id TEXT NOT NULL,
@@ -65,7 +71,15 @@ export class RunStore {
     this.db
       .prepare('INSERT INTO runs (id, task_id, mode, status, started_at) VALUES (?, ?, ?, ?, ?)')
       .run(id, taskId, mode, 'running', new Date().toISOString());
+    this.db.prepare('INSERT INTO run_call_counts (run_id) VALUES (?)').run(id);
     return id;
+  }
+
+  callCounts(runId: string) {
+    const row = this.db
+      .prepare('SELECT api, opencli, larkcli FROM run_call_counts WHERE run_id = ?')
+      .get(runId) as { api: number; opencli: number; larkcli: number } | undefined;
+    return row ? { ...row } : undefined;
   }
 
   savePage(runId: string, stepId: string, page: number, records: RecordData[]) {

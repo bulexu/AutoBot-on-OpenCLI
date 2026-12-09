@@ -190,6 +190,25 @@ const note = computed(() => {
         </div>
       </div>
 
+      <section class="run-detail-section">
+        <h3 class="detail-section-title">调用次数</h3>
+        <div v-if="shown?.callCounts" class="run-detail-facts">
+          <div class="fact">
+            <span class="fact-label">外部 API</span
+            ><span class="fact-value">{{ shown.callCounts.api }}</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">OpenCLI</span
+            ><span class="fact-value">{{ shown.callCounts.opencli }}</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Lark CLI</span
+            ><span class="fact-value">{{ shown.callCounts.larkcli }}</span>
+          </div>
+        </div>
+        <p v-else class="muted">此运行未采集调用次数</p>
+      </section>
+
       <section v-if="diagnosis" class="diagnosis" :data-state="diagnosis.state">
         <div class="diagnosis-head">
           <Badge class="diagnosis-badge">{{ diagnosis.code }}</Badge>

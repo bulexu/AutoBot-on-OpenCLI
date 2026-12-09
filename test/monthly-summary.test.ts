@@ -99,3 +99,51 @@ test('ixspy stops requests after exhausted credits and retains collected records
   assert.match(String(collected[2].error), /积分已耗尽/);
   assert.equal((collected[0].response as { error: { code: number } }).error.code, 0);
 });
+
+test('ixspy falls back to earliest and latest in-month records only when baseline is missing', async () => {
+  const definition = JSON.parse(
+    await readFile(new URL('../examples/ixspy-monthly-sales.json', import.meta.url), 'utf8'),
+  );
+  const step = definition.workflow.steps.find((step: { id: string }) => step.id === 'monthly');
+  const calculate = async (points: unknown[]) =>
+    (await flowExpression(step.expression)({
+      inputs: { month: '2026-11' },
+      sources: {
+        fx: [{ rate: 7 }],
+        candidates: [],
+        trends: [
+          {
+            input: {
+              start_date: '2026-10-31',
+              end_date: '2026-11-30',
+              idText: '1',
+              product: 'A',
+              group: '["A","line","company"]',
+            },
+            response: { error: { code: 0 }, data: { trend_data: points } },
+          },
+        ],
+      },
+    })) as { records: { fields?: { 销量: number }; warning?: string }[] };
+  const points = [
+    { date: '2026-11-30', total_sales: '110', price: '5' },
+    { date: '2026-11-03', total_sales: '100', price: '5' },
+  ];
+  const fallback = await calculate(points);
+  assert.equal(fallback.records[0].fields?.销量, 10);
+  assert.match(fallback.records[0].warning ?? '', /2026-11-03 至 2026-11-30/);
+  const baseline = await calculate([
+    ...points,
+    { date: '2026-10-31', total_sales: '90', price: '5' },
+  ]);
+  assert.equal(baseline.records[0].fields?.销量, 20);
+  assert.equal(baseline.records[0].warning, undefined);
+  const declining = await calculate([
+    points[1],
+    { date: '2026-11-30', total_sales: '80', price: '5' },
+  ]);
+  assert.equal(declining.records[0].fields, undefined);
+  assert.match(declining.records[0].warning ?? '', /累计销量下降/);
+  const empty = await calculate([]);
+  assert.equal(empty.records[0].fields, undefined);
+});

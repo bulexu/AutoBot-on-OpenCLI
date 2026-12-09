@@ -1,3 +1,4 @@
+import { withCallStats } from '../runtime/call-stats.mjs';
 import type { Readable } from 'node:stream';
 import { validateFlow } from '../flow/workflow.ts';
 import { executeFlow } from '../runtime/execute.ts';
@@ -59,16 +60,18 @@ export async function executeOpenCliCommand(input: Readable) {
   const { database, runId, mode } = request;
   const store = new RunStore(database);
   try {
-    return await executeFlow(manifest, workflow, {
-      ...bindServices(credentials, bindings),
-      inputs: bindings.inputs ?? (bindings.month ? { month: bindings.month } : undefined),
-      mode,
-      credentials,
-      savePage: (step, page, records) => store.savePage(runId, step, page, records),
-      // The step trace is written as the run proceeds, so the parent can read
-      // it back even when the worker dies mid-flight.
-      onStep: (outcome) => store.saveStep(runId, outcome),
-    });
+    return await withCallStats(database, runId, () =>
+      executeFlow(manifest, workflow, {
+        ...bindServices(credentials, bindings),
+        inputs: bindings.inputs ?? (bindings.month ? { month: bindings.month } : undefined),
+        mode,
+        credentials,
+        savePage: (step, page, records) => store.savePage(runId, step, page, records),
+        // The step trace is written as the run proceeds, so the parent can read
+        // it back even when the worker dies mid-flight.
+        onStep: (outcome) => store.saveStep(runId, outcome),
+      }),
+    );
   } catch (error) {
     // Record the reason inside the worker so the parent can read it back even
     // though the error also travels through the envelope.

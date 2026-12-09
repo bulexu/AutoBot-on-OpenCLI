@@ -1,3 +1,4 @@
+import { countCall, useWorkerCallStats } from '../src/runtime/call-stats.mjs';
 import { reviewArticle } from './subscription-llm-review.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +11,8 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import mammoth from 'mammoth';
 import MarkdownIt from 'markdown-it';
 import { tenantToken } from '../src/integrations/feishu-fields.ts';
+
+useWorkerCallStats();
 
 const markdownParser = new MarkdownIt();
 function defaultConfig() {
@@ -50,6 +53,7 @@ function lark(identity, args, cwd, downloadPath) {
       ? ['--profile', 'autobot-subscription', '--as', 'user']
       : ['--as', 'bot'];
     const userHome = process.env.AUTOBOT_LARK_HOME;
+    countCall('larkcli');
     output = execFileSync(larkBinary, [...args, ...authArgs], {
       env: {
         ...env,

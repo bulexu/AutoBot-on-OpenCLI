@@ -1,3 +1,4 @@
+import { countCall, useWorkerCallStats } from '../src/runtime/call-stats.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
@@ -7,6 +8,8 @@ import { setTimeout } from 'node:timers/promises';
 
 import MarkdownIt from 'markdown-it';
 import { copyDocument } from './subscription-doc-copy.mjs';
+
+useWorkerCallStats();
 
 const markdownParser = new MarkdownIt();
 const opencli = fileURLToPath(
@@ -19,6 +22,7 @@ function browser(session, ...args) {
   delete env.AUTOBOT_IMAGE_AK;
   let output;
   try {
+    countCall('opencli');
     output = execFileSync(
       process.execPath,
       [

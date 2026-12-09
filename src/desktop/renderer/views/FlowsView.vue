@@ -218,8 +218,9 @@ function saveCredentials() {
   );
 }
 
-function run(mode: 'preview' | 'replay') {
-  return guard(async () => {
+async function run(mode: 'preview' | 'replay') {
+  feedback.value = '流程已提交，最多同时运行 4 个，超出后排队。';
+  try {
     result.value = undefined;
     try {
       const response = await api.run({ mode, inputs: readInputs() });
@@ -232,7 +233,9 @@ function run(mode: 'preview' | 'replay') {
     } finally {
       await refreshHistory();
     }
-  }, '正在运行流程…');
+  } catch (error) {
+    feedback.value = error instanceof Error ? error.message : String(error);
+  }
 }
 
 async function refreshHistory() {

@@ -241,6 +241,7 @@ else
       }
 
       let running = false;
+      let workflowCount = 0;
       let conversation = new DesignConversation();
       let rpaConversation = new RpaConversation();
       let design: Awaited<ReturnType<typeof startDesign>> | undefined;
@@ -258,7 +259,7 @@ else
         },
       });
       window.on('close', (event) => {
-        if (running) event.preventDefault();
+        if (running || workflowCount > 0) event.preventDefault();
       });
       window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
       window.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -280,8 +281,9 @@ else
             'runs:task',
             'runs:detail',
           ].includes(channel);
-          if (readOnly) return action(value);
-          if (running || mutationPending) throw new Error('请等待当前操作结束');
+          if (readOnly || channel === 'flow:run') return action(value);
+          if (running || workflowCount > 0 || mutationPending)
+            throw new Error('请等待当前操作结束');
           mutationPending = true;
           return action(value).finally(() => {
             mutationPending = false;
@@ -348,8 +350,7 @@ else
           : { values: [] };
         const { bindings, credentials } = readDesktopBindings(active.workflow, configuration);
         const resolvedInputs = resolveInputs(active.manifest.inputs ?? [], inputs);
-        if (running) throw new Error('已有流程正在运行');
-        running = true;
+        workflowCount++;
         try {
           if (active.workflow.steps.some((step) => step.op === 'subscription.process')) {
             const appId = credentials.get('lark-app-id')?.value.trim();
@@ -369,7 +370,7 @@ else
             credentials,
           });
         } finally {
-          running = false;
+          workflowCount--;
         }
       }
 
@@ -425,11 +426,13 @@ else
               if (occurrence === undefined || !(await credentialsReady(current))) continue;
               await savePreferences(id, { ...latest, since: occurrence });
               try {
-                await runInstalled(
+                void runInstalled(
                   current,
                   'replay',
                   scheduledInputs(latest, current.manifest.inputs ?? []),
-                );
+                )
+                  .catch((error) => console.error('Scheduled workflow failed:', id, error))
+                  .finally(() => window.webContents.send('runs:changed'));
               } catch (error) {
                 console.error('Scheduled workflow failed:', id, error);
               }
@@ -464,7 +467,7 @@ else
         try {
           const run = store.recentRuns().find((item) => item.id === value);
           if (!run) throw new Error('未找到该执行记录');
-          return { ...run, steps: store.steps(value) };
+          return { ...run, steps: store.steps(value), callCounts: store.callCounts(value) };
         } finally {
           store.close();
         }

@@ -21,7 +21,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
   return exportFlowPackage(
     {
       ...legacy.manifest,
-      version: '1.4.1',
+      version: '1.5.0',
       inputs: [
         ...(legacy.manifest.inputs ?? []).map((input) => {
           if (input.key !== 'month') return input;
@@ -58,13 +58,21 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
             $keys($sites).(
               $site := $;
               $link := $lookup($row, $site);
-              $link ? (
-                $id := $asin($link);
-                $assert($exists($id) and $boolean($trim($row.产品名)) and
-                  $boolean($trim($row.产品线)) and $boolean($trim($row.公司)), "Invalid competitor");
+              $raw := $type($link) = "object" ? $link.link : $link;
+              $parts := $type($raw) = "string"
+                ? $split($raw, /[;；]/).$trim()[$ != ""]
+                : [];
+              $parts.(
+                $id := $asin($);
+                $valid := $exists($id) and $boolean($trim($row.产品名)) and
+                  $boolean($trim($row.产品线)) and $boolean($trim($row.公司));
                 $rate := $rates[$type(国家) = "string" and $trim(国家) = $site and
                   $type(代码) = "string" and $type(货币) = "string" and $numberValue(汇率) > 0][-1];
-                {
+                $not($valid) ? {
+                  "group": $string([$row.产品名, $row.产品线, $row.公司]),
+                  "warning": ($row.产品名 ?? "未命名产品") & "/" & $site &
+                    ($not($exists($id)) ? "：商品链接或 ASIN 无效，已跳过" : "：缺少产品名、产品线或公司，已跳过")
+                } : {
                   "identity": $site & "/" & $id,
                   "site": $site,
                   "asin": $id,
@@ -83,12 +91,12 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
               )
             )
           );
-          $unique := $map($distinct($expanded.identity), function($key) {(
+          $unique := $map($distinct($expanded[$exists(identity)].identity), function($key) {(
             $matching := $expanded[identity = $key];
             $assert($count($distinct($matching.group)) = 1, "Conflicting competitor bindings");
             $matching[0]
           )});
-          {"records": [mode = "preview" and $not($scope) ? $unique[[0..1]] : $unique]}
+          {"records": [mode = "preview" and $not($scope) ? $unique[[0..1]] : $unique, $expanded[$exists(warning)]]}
         )`,
         },
         {
@@ -141,8 +149,8 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
             $row := $points[month = $month][0];
             $product := $payload.data.asin ?? $payload.asin;
             $parent := $asin($product.parent);
-            $sales := $numberValue($row.parentUnitSales);
-            $amount := $numberValue($row.parentSalesRevenue);
+            $sales := $numberValue($row.childUnitSales);
+            $amount := $numberValue($row.childSalesRevenue);
             $price := $numberValue($row.price);
             $rate := $numberValue($item.rate);
             $error := $exchange.error ?? ($exchange.response.error or $result.isError ? "接口拒绝请求" :
@@ -150,34 +158,34 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
                 ($not($exists($row)) ? "缺少 " & $month & " 月度数据" :
                   ($not($exists($parent)) ? "响应缺少可识别的父 ASIN" :
                     ($not($exists($sales)) or $not($exists($amount)) or $not($exists($price)) or
-                     $sales < 0 or $amount < 0 or $price < 0 ? $month & " 的父体销量、父体销额或单价缺失或无效")))));
+                     $sales < 0 or $amount < 0 or $price < 0 ? $month & " 的子体销量、子体销额或单价缺失或无效")))));
             {
               "group": $item.group,
-              "parentKey": $exists($parent) ? $item.site & "/" & $parent,
+              "childKey": $item.identity,
               "warning": $exists($error) ? $item.identity & "：" & $error,
               "fields": $not($exists($error)) ? {
-                "月份": $month, "商品链接": $substringBefore($item.url, "/dp/") & "/dp/" & $parent, "平台": "amazon-" & $item.site,
+                "月份": $month, "商品链接": $substringBefore($item.url, "/dp/") & "/dp/" & $item.asin, "平台": "amazon-" & $item.site,
                 "产品名": $item.product, "销量": $sales, "币种": $item.currency, "单价": $price,
                 "销额（原币）": $amount, "汇率": $rate, "销额（CNY）": $amount * $rate
               }
             }
           )});
-          $missingRate := $map(sources.candidates[$not($exists(rate))], function($item) {
+          $missingRate := $map(sources.candidates[$exists(identity) and $not($exists(rate))], function($item) {
             {"group": $item.group, "warning": $item.identity & "：缺少站点汇率"}
           });
-          $rows := [$items, $missingRate];
+          $rows := [$items, $missingRate, sources.candidates[$exists(warning)]];
           $valid := $rows[$exists(fields)];
-          $parents := $map($distinct($valid.parentKey), function($key) {(
-            $matches := $valid[parentKey = $key];
+          $parents := $map($distinct($valid.childKey), function($key) {(
+            $matches := $valid[childKey = $key];
             $count($distinct($matches.group)) = 1
               ? $matches[0]
               : $map($distinct($matches.group), function($group) {
-                {"group": $group, "warning": $key & "：父 ASIN 对应多个汇总组，已跳过"}
+                {"group": $group, "warning": $key & "：子 ASIN 对应多个汇总组，已跳过"}
               })
           )});
           $normalized := $reduce([$parents], function($all, $item) { $append($all, $item) }, []);
           $output := [$normalized, $rows[$exists(warning)]];
-          $assert($exists($output.fields), "没有可写入的竞品月销量。请检查父 ASIN、销量字段和汇总组冲突");
+          $assert($exists($output.fields), "没有可写入的竞品月销量。请检查子 ASIN、子体销量字段和汇总组冲突");
           {"records": $output, "warnings": [$distinct($output.warning)]}
         )`,
         },

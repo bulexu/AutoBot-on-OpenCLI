@@ -1,3 +1,4 @@
+import { countCall, callStatsEnv } from '../runtime/call-stats.mjs';
 import { execFile } from 'node:child_process';
 import { createRequire } from 'node:module';
 
@@ -70,12 +71,14 @@ function parseResult(stdout: string, failed: boolean): unknown {
 export function runOpenCli(command: Command, input: unknown): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const payload = JSON.stringify(input);
+    if (!command.args.some((arg) => /subscription-(?:draft|process)\.mjs$/.test(arg)))
+      countCall('opencli');
     const child = execFile(
       command.executable,
       command.args,
       {
         cwd: command.cwd,
-        env: command.env,
+        env: { ...command.env, ...callStatsEnv() },
         timeout: command.timeoutMs,
         maxBuffer: 1024 * 1024,
         windowsHide: true,
