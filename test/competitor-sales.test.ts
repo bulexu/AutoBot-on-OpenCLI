@@ -350,18 +350,18 @@ test('the October package previews, writes numeric values, and replays without d
     assert.equal(singleVariant.warnings, undefined);
     assert.equal(
       singleVariant.writes[0].records?.find((row) => row.平台 === 'amazon-法国')?.销量,
-      3,
+      30,
     );
-    assert.equal(singleVariant.writes[1].records?.[0]?.销量, 7);
+    assert.equal(singleVariant.writes[1].records?.[0]?.销量, 34);
     frenchVariations = 2;
     const multiVariant = await run('preview', true);
     assert.equal(multiVariant.warnings, undefined);
-    assert.equal(multiVariant.writes[1].records?.[0]?.销量, 7);
+    assert.equal(multiVariant.writes[1].records?.[0]?.销量, 34);
     includeMissingSite = false;
     sharedParent = true;
     const deduplicated = await run('preview', true);
-    assert.equal(deduplicated.writes[0].count, 2);
-    assert.equal(deduplicated.writes[1].records?.[0]?.销量, 8);
+    assert.equal(deduplicated.writes[0].count, 1);
+    assert.equal(deduplicated.writes[1].records?.[0]?.销量, 4);
     sharedParent = false;
     const genericRunId = store.start('generic-test', 'replay');
     await executeOpenCliCommand(

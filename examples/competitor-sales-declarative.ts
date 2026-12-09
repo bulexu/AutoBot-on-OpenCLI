@@ -21,7 +21,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
   return exportFlowPackage(
     {
       ...legacy.manifest,
-      version: '1.5.0',
+      version: '1.4.4',
       inputs: [
         ...(legacy.manifest.inputs ?? []).map((input) => {
           if (input.key !== 'month') return input;
@@ -140,6 +140,15 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
           $month := inputs.month;
           $asin := ${asinExpression};
           $numberValue := ${numberExpression};
+          $bindings := $map(sources.sales, function($exchange) {(
+            $result := $exchange.response.result;
+            $payload := $result.structuredContent ??
+              ($type($result.content[0].text) = "string" ? $parseJSON($result.content[0].text) : $result);
+            $product := $payload.data.asin ?? $payload.asin;
+            $parent := $asin($product.parent);
+            {"parentKey": $exists($parent) ? $exchange.input.site & "/" & $parent,
+             "group": $exchange.input.group}
+          )});
           $items := $map(sources.sales, function($exchange) {(
             $item := $exchange.input;
             $result := $exchange.response.result;
@@ -149,8 +158,11 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
             $row := $points[month = $month][0];
             $product := $payload.data.asin ?? $payload.asin;
             $parent := $asin($product.parent);
-            $sales := $numberValue($row.childUnitSales);
-            $amount := $numberValue($row.childSalesRevenue);
+            $parentKey := $item.site & "/" & $parent;
+            $conflict := $count($distinct($bindings[parentKey = $parentKey].group)) > 1;
+            $sales := $numberValue($conflict ? $row.childUnitSales : $row.parentUnitSales);
+            $amount := $numberValue($conflict ? $row.childSalesRevenue : $row.parentSalesRevenue);
+            $selectedAsin := $conflict ? $item.asin : $parent;
             $price := $numberValue($row.price);
             $rate := $numberValue($item.rate);
             $error := $exchange.error ?? ($exchange.response.error or $result.isError ? "接口拒绝请求" :
@@ -158,13 +170,13 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
                 ($not($exists($row)) ? "缺少 " & $month & " 月度数据" :
                   ($not($exists($parent)) ? "响应缺少可识别的父 ASIN" :
                     ($not($exists($sales)) or $not($exists($amount)) or $not($exists($price)) or
-                     $sales < 0 or $amount < 0 or $price < 0 ? $month & " 的子体销量、子体销额或单价缺失或无效")))));
+                     $sales < 0 or $amount < 0 or $price < 0 ? $month & ($conflict ? " 父 ASIN 跨产品组冲突，回退子体后销量、销额或单价缺失或无效" : " 的父体销量、父体销额或单价缺失或无效"))))));
             {
               "group": $item.group,
-              "childKey": $item.identity,
+              "childKey": $item.site & "/" & $selectedAsin,
               "warning": $exists($error) ? $item.identity & "：" & $error,
               "fields": $not($exists($error)) ? {
-                "月份": $month, "商品链接": $substringBefore($item.url, "/dp/") & "/dp/" & $item.asin, "平台": "amazon-" & $item.site,
+                "月份": $month, "商品链接": $substringBefore($item.url, "/dp/") & "/dp/" & $selectedAsin, "平台": "amazon-" & $item.site,
                 "产品名": $item.product, "销量": $sales, "币种": $item.currency, "单价": $price,
                 "销额（原币）": $amount, "汇率": $rate, "销额（CNY）": $amount * $rate
               }
