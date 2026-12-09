@@ -265,6 +265,7 @@ else
       window.webContents.on('will-navigate', (event) => event.preventDefault());
 
       let mutationPending = false;
+      let selectionQueue: Promise<unknown> = Promise.resolve();
       function handle(channel: string, action: (value: unknown) => Promise<unknown>) {
         ipcMain.handle(channel, (event, value: unknown) => {
           if (
@@ -282,6 +283,11 @@ else
             'runs:detail',
           ].includes(channel);
           if (readOnly || channel === 'flow:run') return action(value);
+          if (channel === 'flow:select') {
+            const selection = selectionQueue.then(() => action(value));
+            selectionQueue = selection.catch(() => undefined);
+            return selection;
+          }
           if (running || workflowCount > 0 || mutationPending)
             throw new Error('请等待当前操作结束');
           mutationPending = true;

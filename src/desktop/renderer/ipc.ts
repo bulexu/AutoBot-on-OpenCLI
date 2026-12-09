@@ -72,7 +72,7 @@ export interface RunRecord {
   id: string;
   task_id: string;
   mode: 'preview' | 'replay';
-  status: 'running' | 'succeeded' | 'incomplete';
+  status: 'queued' | 'running' | 'succeeded' | 'incomplete';
   started_at: string | null;
   finished_at: string | null;
   failure_code?: string | null;

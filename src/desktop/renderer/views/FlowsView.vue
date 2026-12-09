@@ -219,11 +219,14 @@ function saveCredentials() {
 }
 
 async function run(mode: 'preview' | 'replay') {
-  feedback.value = '流程已提交，最多同时运行 4 个，超出后排队。';
+  const submittedFlowId = flow.value.id;
+  const submittedInputs = readInputs();
+  feedback.value = '流程已加入队列，每次执行一个，可切换其他流程继续加入队列。';
   try {
     result.value = undefined;
     try {
-      const response = await api.run({ mode, inputs: readInputs() });
+      const response = await api.run({ mode, inputs: submittedInputs });
+      if (flow.value.id !== submittedFlowId) return;
       result.value = response.result as typeof result.value;
       feedback.value = response.result?.warnings?.length
         ? '部分完成。查看调试详情了解跳过的记录。'
@@ -234,7 +237,8 @@ async function run(mode: 'preview' | 'replay') {
       await refreshHistory();
     }
   } catch (error) {
-    feedback.value = error instanceof Error ? error.message : String(error);
+    if (flow.value.id === submittedFlowId)
+      feedback.value = error instanceof Error ? error.message : String(error);
   }
 }
 

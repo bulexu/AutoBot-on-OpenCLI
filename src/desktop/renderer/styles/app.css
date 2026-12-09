@@ -1261,3 +1261,10 @@
   background: var(--color-accent-brand);
   color: white;
 }
+
+.run-state[data-state='queued'] {
+  color: #854d0e;
+  background: #fef3c7;
+  border-radius: 999px;
+  padding: 0.16rem 0.45rem;
+}

@@ -166,6 +166,7 @@ const technical = computed(() => {
 const note = computed(() => {
   const record = shown.value;
   if (!record) return '';
+  if (record.status === 'queued') return '任务正在排队，前一个任务结束后自动执行。';
   if (record.status === 'running') return '该执行仍在进行中，结束后才会写入最终状态。';
   if (record.status === 'incomplete' && !record.failure_message)
     return '该执行在本次升级之前完成，没有记录失败原因。';

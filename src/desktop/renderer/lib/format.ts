@@ -31,6 +31,7 @@ export function formatElapsed(startedAt: string) {
 }
 
 export const statusLabels: Record<string, string> = {
+  queued: '排队中',
   running: '运行中',
   succeeded: '成功',
   incomplete: '未完成',

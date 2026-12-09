@@ -65,7 +65,9 @@ const visible = computed(() => {
  */
 const tiles = computed(() => {
   const records = runs.value;
-  const completed = records.filter((record) => record.status !== 'running');
+  const completed = records.filter(
+    (record) => record.status === 'succeeded' || record.status === 'incomplete',
+  );
   const succeeded = records.filter((record) => record.status === 'succeeded').length;
   const incomplete = records.filter((record) => runStatus(record) === 'incomplete').length;
   const partial = records.filter((record) => runStatus(record) === 'partial').length;
@@ -90,6 +92,11 @@ const tiles = computed(() => {
     },
     { label: '部分完成', value: String(partial), unit: '次', state: 'partial' },
     { label: '未完成', value: String(incomplete), unit: '次' },
+    {
+      label: '排队中',
+      value: String(records.filter((record) => record.status === 'queued').length),
+      unit: '次',
+    },
     { label: '运行中', value: String(running), unit: '次' },
     {
       label: '平均耗时',
@@ -195,6 +202,7 @@ onUnmounted(() => {
               <SelectItem value="succeeded">成功</SelectItem>
               <SelectItem value="partial">部分完成</SelectItem>
               <SelectItem value="incomplete">未完成</SelectItem>
+              <SelectItem value="queued">排队中</SelectItem>
               <SelectItem value="running">运行中</SelectItem>
             </SelectContent>
           </Select>

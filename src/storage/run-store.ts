@@ -75,6 +75,23 @@ export class RunStore {
     return id;
   }
 
+  enqueue(taskId: string, mode: ExecutionOptions['mode']) {
+    const id = randomUUID();
+    this.db
+      .prepare('INSERT INTO runs (id, task_id, mode, status) VALUES (?, ?, ?, ?)')
+      .run(id, taskId, mode, 'queued');
+    this.db.prepare('INSERT INTO run_call_counts (run_id) VALUES (?)').run(id);
+    return id;
+  }
+
+  begin(runId: string) {
+    this.db
+      .prepare(
+        "UPDATE runs SET status = 'running', started_at = ? WHERE id = ? AND status = 'queued'",
+      )
+      .run(new Date().toISOString(), runId);
+  }
+
   callCounts(runId: string) {
     const row = this.db
       .prepare('SELECT api, opencli, larkcli FROM run_call_counts WHERE run_id = ?')
@@ -137,7 +154,7 @@ export class RunStore {
           `
         UPDATE runs SET has_result = 0 WHERE sequence IN (
           SELECT sequence FROM runs
-          WHERE task_id = (SELECT task_id FROM runs WHERE id = ?) AND status <> 'running'
+          WHERE task_id = (SELECT task_id FROM runs WHERE id = ?) AND status IN ('succeeded', 'incomplete')
           ORDER BY sequence DESC LIMIT -1 OFFSET 10
         ) AND has_result = 1
       `,

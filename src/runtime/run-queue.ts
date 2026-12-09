@@ -4,7 +4,7 @@ export class RunQueue {
 
   private readonly limit: number;
 
-  constructor(limit = 4) {
+  constructor(limit = 1) {
     this.limit = limit;
     if (!Number.isInteger(limit) || limit < 1) throw new Error('Invalid concurrency limit');
   }

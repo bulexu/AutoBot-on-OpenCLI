@@ -47,7 +47,7 @@ const commandModule = new URL('../integrations/opencli-command.ts', import.meta.
 
 export class OpenCliRunner {
   private options: RunnerOptions;
-  private readonly queue = new RunQueue(4);
+  private readonly queue = new RunQueue(1);
   private pluginReady?: Promise<void>;
 
   constructor(options: RunnerOptions) {
@@ -112,10 +112,30 @@ export class OpenCliRunner {
   }
 
   async run(request: RunRequest) {
-    return this.queue.run(() => this.execute(request));
+    const snapshot = structuredClone(request);
+    validateFlow(snapshot.manifest, snapshot.workflow);
+    const store = new RunStore(this.options.database);
+    const runId = store.enqueue(snapshot.taskId, snapshot.mode);
+    store.close();
+    return this.queue.run(async () => {
+      const current = new RunStore(this.options.database);
+      try {
+        current.begin(runId);
+        return await this.execute(snapshot, runId);
+      } catch (error) {
+        if (!current.failure(runId))
+          current.finish(runId, 'incomplete', {
+            code: 'WORKFLOW_FAILED',
+            message: error instanceof Error ? error.message : '运行失败',
+          });
+        throw error;
+      } finally {
+        current.close();
+      }
+    });
   }
 
-  private async execute(request: RunRequest) {
+  private async execute(request: RunRequest, runId: string) {
     const bindings = validateServiceBindings(request.bindings);
     const { manifest, workflow } = validateFlow(request.manifest, request.workflow);
     const { profileDirectory, database } = this.options;
@@ -160,7 +180,6 @@ cli({
 
     const store = new RunStore(database);
     try {
-      const runId = store.start(request.taskId, request.mode);
       return await withCallStats(database, runId, async () => {
         let result: unknown;
         try {
