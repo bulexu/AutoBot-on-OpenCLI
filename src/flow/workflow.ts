@@ -110,7 +110,7 @@ type SubscriptionConfig = {
   fields: Record<
     'title' | 'method' | 'attachment' | 'link' | 'status' | 'feedback' | 'creator',
     string
-  >;
+  > & { promotion?: string; column?: string };
   methods: { attachment: string; document: string };
   review: {
     pending: string[];
@@ -363,7 +363,11 @@ export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
         );
         if (new Set(tableIds).size !== tableIds.length)
           throw new Error('Table bindings must be distinct');
-        assertEndpoint(manifest as Manifest, new URL('https://mcp.sellersprite.com/mcp'), 'POST');
+        assertEndpoint(
+          manifest as Manifest,
+          new URL('https://mcp.sellersprite.com/v2/mcp'),
+          'POST',
+        );
         break;
       }
       case 'http.read': {

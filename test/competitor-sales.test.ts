@@ -292,7 +292,7 @@ test('the October package previews, writes numeric values, and replays without d
       design,
     );
     const confirmation = await chat.send(
-      "curl https://mcp.sellersprite.com/mcp -H 'secret-key: {{secret.sellersprite-secret-key}}' -d '{}'",
+      "curl https://mcp.sellersprite.com/v2/mcp -H 'secret-key: {{secret.sellersprite-secret-key}}' -d '{}'",
       design,
     );
     assert.equal(confirmation.confirmPost, true);

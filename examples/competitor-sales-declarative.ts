@@ -21,7 +21,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
   return exportFlowPackage(
     {
       ...legacy.manifest,
-      version: '1.4.4',
+      version: '1.4.5',
       inputs: [
         ...(legacy.manifest.inputs ?? []).map((input) => {
           if (input.key !== 'month') return input;
@@ -110,7 +110,7 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
           id: 'sales',
           op: 'http.read',
           from: 'requests',
-          url: 'https://mcp.sellersprite.com/mcp',
+          url: 'https://mcp.sellersprite.com/v2/mcp',
           method: 'POST',
           readOnly: true,
           headers: {

@@ -23,7 +23,10 @@ export function bindingFields(workflow: Workflow) {
       step.op === 'subscription.process'
     ) {
       for (const item of feishu) credentials.set(item.name, item);
-      if (step.op === 'subscription.process' && step.config?.review.aiInstructions) {
+      if (
+        step.op === 'subscription.process' &&
+        (step.config?.review.aiInstructions || step.config?.fields.promotion)
+      ) {
         credentials.set('llm_ak', {
           name: 'llm_ak',
           label: 'llm_ak · 模型 API Key',

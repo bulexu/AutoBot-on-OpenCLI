@@ -25,7 +25,7 @@ export async function readMonthlySales(
 ) {
   return retryRead(async () => {
     await beforeRequest?.();
-    const response = await fetchRead(fetch, 'https://mcp.sellersprite.com/mcp', {
+    const response = await fetchRead(fetch, 'https://mcp.sellersprite.com/v2/mcp', {
       method: 'POST',
       redirect: 'error',
       headers: {

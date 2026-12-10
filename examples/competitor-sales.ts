@@ -28,7 +28,7 @@ if (command === 'pack') {
         max: 10000,
       },
     ],
-    endpoints: [{ method: 'POST', origin: 'https://mcp.sellersprite.com', path: '/mcp' }],
+    endpoints: [{ method: 'POST', origin: 'https://mcp.sellersprite.com', path: '/v2/mcp' }],
   };
   const workflow = {
     steps: [

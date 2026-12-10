@@ -237,7 +237,7 @@ cli({
                       : [`--cover=${parameters.coverPath}`]),
                     ...(mode === 'preview' ? ['--preview'] : []),
                   ],
-                  combined ? 1_800_000 : 600_000,
+                  0,
                   combined ? subscriptionProcessWorker : subscriptionDraftWorker,
                 );
                 const response = await runOpenCli(
