@@ -81,7 +81,10 @@ async function main() {
         ? (article) => generatePromotion({ ...article, instructions: values.promotionPrompt })
         : undefined,
       useLlm: llmReady,
-      onLlmFailure: () => warnings.add('LLM 调用失败，相关投稿使用违禁词表匹配，未检查错别字'),
+      onLlmFailure: (error, article) =>
+        warnings.add(
+          `「${article.title}」AI 审核失败：${error.message}；已降级为违禁词匹配，未检查错别字`,
+        ),
       beforePass: async (article, author) => {
         const presentation = config?.draftPresentation;
         mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -116,7 +119,9 @@ async function main() {
             throw new Error('上次保存结果待核对，请先检查订阅号未发送列表，避免重复创建草稿');
           }
           if (receipt.checksum !== checksum) {
-            throw new Error('这条投稿已有草稿，内容已变化，请先人工核对原草稿');
+            throw new Error(
+              `本地记录显示已有草稿（ID：${receipt.draftId}），但投稿或排版配置已变化。请先核对订阅号账号 ${account} 的草稿；草稿链接：${receipt.draftUrl ?? '未记录'}`,
+            );
           }
           return receipt;
         }

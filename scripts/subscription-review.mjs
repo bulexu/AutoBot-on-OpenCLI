@@ -507,7 +507,7 @@ export async function runReview(
                 typos = result.typos;
               } catch (error) {
                 if (!onLlmFailure) throw error;
-                onLlmFailure();
+                onLlmFailure(error, { title, recordId: id });
               }
             }
             if (!hits) {
@@ -577,7 +577,11 @@ export async function runReview(
             });
             Object.assign(row, { draftId: draft.draftId, draftUrl: draft.draftUrl });
           } catch (error) {
-            report.set(row.recordId, { recordId: row.recordId, error: error.message });
+            report.set(row.recordId, {
+              recordId: row.recordId,
+              title: row.title,
+              error: error.message,
+            });
           }
         }
       }
@@ -601,6 +605,7 @@ export async function runReview(
         } catch (error) {
           report.set(row.recordId, {
             recordId: row.recordId,
+            title: row.title,
             error: error.message,
             ...(row.draftId ? { draftId: row.draftId, draftUrl: row.draftUrl } : {}),
           });
