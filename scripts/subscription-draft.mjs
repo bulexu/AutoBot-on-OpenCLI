@@ -162,7 +162,7 @@ export async function runDraft(values, { beforeSave } = {}) {
           admin,
           `(() => {
       if (location.pathname === '/subscriptions/admin/no-auth')
-        throw new Error('当前 Chrome 登录账号没有此订阅号的管理员权限');
+        throw new Error('飞书后台已跳转到 no-auth：请在 OpenCLI 浏览器扩展连接的 Chrome 中登录具备订阅号管理权限的账号，并确认流程的订阅号后台地址正确。');
       const cards = [...document.querySelectorAll('[class*="articleCard--"]')]
         .filter(card => [...card.querySelectorAll('[class*="title--"]')]
           .some(label => label.textContent.trim() === '图文'));

@@ -24,3 +24,25 @@ test('AI review parses JSON wrapped in Markdown fences', async (t) => {
     { hits: [], typos: [] },
   );
 });
+
+test('AI review exposes a plain-text gateway error without leaking its key', async (t) => {
+  const { completeChat } = await import('../src/integrations/llm-chat.mjs');
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async () => new Response('unsupported model fixture-secret', { status: 400 }),
+  );
+  await assert.rejects(
+    completeChat({
+      endpoint: 'https://model.example/v1/chat/completions',
+      model: 'fixture',
+      apiKey: 'fixture-secret',
+      messages: [],
+    }),
+    (error) => {
+      assert.match(error.message, /HTTP 400.*unsupported model/);
+      assert.doesNotMatch(error.message, /fixture-secret/);
+      return true;
+    },
+  );
+});

@@ -225,10 +225,11 @@ cli({
                           `--author=${parameters.author}`,
                         ]),
                     ...(combined
-                      ? ['editor', 'reviewer', 'contact', 'promotionPrompt'].flatMap((key) =>
-                          typeof parameters[key] === 'string'
-                            ? [`--${key}=${parameters[key]}`]
-                            : [],
+                      ? ['editor', 'reviewer', 'contact', 'promotionPrompt', 'coverPrompt'].flatMap(
+                          (key) =>
+                            typeof parameters[key] === 'string'
+                              ? [`--${key}=${parameters[key]}`]
+                              : [],
                         )
                       : []),
                     `--url=${parameters.adminUrl}`,

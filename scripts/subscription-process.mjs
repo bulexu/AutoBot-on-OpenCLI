@@ -18,6 +18,7 @@ const { values } = parseArgs({
     reviewer: { type: 'string' },
     contact: { type: 'string' },
     promotionPrompt: { type: 'string' },
+    coverPrompt: { type: 'string' },
     preview: { type: 'boolean' },
   },
 });
@@ -73,12 +74,20 @@ async function main() {
     warnings.add('LLM 配置缺失或无效，使用违禁词表匹配，未检查错别字');
   if (config?.fields?.promotion && !llmReady)
     throw new Error('生成宣传稿需要配置有效的 llm_url、llm_model 和 llm_ak');
+  const promotions = new Map();
   const review = await runReview(
     { apply: !preview, record: recordIds },
     {
       config,
       generatePromotion: config?.fields?.promotion
-        ? (article) => generatePromotion({ ...article, instructions: values.promotionPrompt })
+        ? async (article) => {
+            const text = await generatePromotion({
+              ...article,
+              instructions: values.promotionPrompt,
+            });
+            promotions.set(article.recordId, text);
+            return text;
+          }
         : undefined,
       useLlm: llmReady,
       onLlmFailure: (error, article) =>
@@ -104,6 +113,7 @@ async function main() {
               article,
               author,
               presentation,
+              coverPrompt: values.coverPrompt?.trim() || presentation?.imagePrompt,
               ...(footer?.some(
                 (line, index) =>
                   line !== presentation.footer[index].replaceAll('{{author}}', () => author),
@@ -138,9 +148,13 @@ async function main() {
                 size: presentation.imageSize,
                 quality: presentation.imageQuality,
                 prompt:
-                  presentation.imagePrompt +
+                  (values.coverPrompt?.trim() || presentation.imagePrompt) +
                   '\n' +
-                  JSON.stringify({ title: article.title, column: article.column }),
+                  JSON.stringify({
+                    title: article.title,
+                    column: article.column,
+                    summary: promotions.get(article.recordId) ?? article.markdown.slice(0, 2000),
+                  }),
               });
             } catch {
               warnings.add('封面生成失败，相关投稿使用占位封面');
