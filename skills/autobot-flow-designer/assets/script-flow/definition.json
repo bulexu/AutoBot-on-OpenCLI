@@ -1,0 +1,16 @@
+{
+  "manifest": {
+    "id": "example-portable-flow",
+    "version": "1.0.0",
+    "schemaVersion": 1,
+    "endpoints": [],
+    "inputs": [{"key":"title","label":"标题","type":"string","default":"示例"}]
+  },
+  "workflow": {
+    "steps": [{
+      "id": "main", "op": "script.run", "entry": "scripts/worker.mjs",
+      "sourceDirectory": ".", "files": {}, "argv": {"title":"title"},
+      "env": {}, "credentials": [], "config": {"resultLabel":"已生成本地预览"}
+    }]
+  }
+}

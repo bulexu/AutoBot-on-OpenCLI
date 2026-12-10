@@ -1,5 +1,5 @@
 import { dirname, resolve } from 'node:path';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { exportFlowPackage, importFlowPackage } from '../src/flow/package.ts';
 
 const [definitionPath, outputPath] = process.argv.slice(2);
@@ -10,11 +10,19 @@ if (!definitionPath || !outputPath?.endsWith('.flow') || process.argv.length !==
   try {
     const { manifest, workflow } = JSON.parse(await readFile(definitionPath, 'utf8'));
     for (const step of workflow.steps ?? []) {
-      const cover = step.op === 'subscription.process' ? step.config?.cover : undefined;
-      if (cover?.assetFile !== undefined) {
-        const { assetFile, ...actions } = cover;
-        const asset = await readFile(resolve(dirname(definitionPath), assetFile));
-        step.config.cover = { ...actions, pngBase64: asset.toString('base64') };
+      if (step.op === 'script.run' && step.sourceDirectory) {
+        const source = resolve(dirname(definitionPath), step.sourceDirectory);
+        step.files = Object.fromEntries(
+          await Promise.all(
+            (await readdir(source))
+              .filter((name) => name.endsWith('.mjs'))
+              .map(async (name) => [
+                'scripts/' + name,
+                (await readFile(resolve(source, name), 'utf8')).replaceAll('../../src/', '../src/'),
+              ]),
+          ),
+        );
+        delete step.sourceDirectory;
       }
     }
     const bytes = exportFlowPackage(manifest, workflow);

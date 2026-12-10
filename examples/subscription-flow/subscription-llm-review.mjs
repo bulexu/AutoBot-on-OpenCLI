@@ -1,4 +1,4 @@
-import { completeChat } from '../src/integrations/llm-chat.mjs';
+import { completeChat } from '../../src/integrations/llm-chat.mjs';
 
 export async function reviewArticle({ title, markdown, instructions }) {
   const content = await completeChat({

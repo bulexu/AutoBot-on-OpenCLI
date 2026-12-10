@@ -10,6 +10,7 @@ type Command = {
   executable: string;
   args: string[];
   timeoutMs: number;
+  kind?: 'script';
   cwd?: string;
   env?: NodeJS.ProcessEnv;
 };
@@ -71,8 +72,7 @@ function parseResult(stdout: string, failed: boolean): unknown {
 export function runOpenCli(command: Command, input: unknown): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const payload = JSON.stringify(input);
-    if (!command.args.some((arg) => /subscription-(?:draft|process)\.mjs$/.test(arg)))
-      countCall('opencli');
+    if (command.kind !== 'script') countCall('opencli');
     const child = execFile(
       command.executable,
       command.args,

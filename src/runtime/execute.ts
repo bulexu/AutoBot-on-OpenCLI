@@ -39,10 +39,10 @@ export type StepOutcome = {
 };
 
 export type ExecutionOptions = {
-  subscriptionDraft?: (
-    op: 'subscription.draft' | 'subscription.process',
+  script?: (
+    step: import('../flow/workflow.ts').ScriptStep,
     parameters: Record<string, InputValue>,
-    mode: ExecutionOptions['mode'],
+    mode: 'preview' | 'replay',
   ) => Promise<RecordData>;
   browser?: (step: BrowserStep) => Promise<RecordData>;
   competitorMonthly?: (
@@ -237,10 +237,10 @@ export async function executeFlow(
     if (seq < resumeIndex) continue;
     const startedAt = Date.now();
     try {
-      if (step.op === 'subscription.draft' || step.op === 'subscription.process') {
-        if (!options.subscriptionDraft) throw new Error('订阅号草稿执行环境未配置');
-        const record = await options.subscriptionDraft(step.op, parameters, options.mode);
-        const rows = step.op === 'subscription.process' ? recordList(record.report) : [record];
+      if (step.op === 'script.run') {
+        if (!options.script) throw new Error('Script execution is unavailable');
+        const record = await options.script(step, parameters, options.mode);
+        const rows = record.report === undefined ? [record] : recordList(record.report);
         options.savePage?.(step.id, 1, rows);
         for (const row of rows) {
           if (row.error) {
@@ -248,7 +248,7 @@ export async function executeFlow(
               typeof row.title === 'string' && row.title.trim() ? `「${row.title}」` : '';
             options.onWarning?.(`${title}${row.recordId}：${row.error}`.replace(/[\r\n]+/g, ' '));
           }
-          if (step.op === 'subscription.draft' || row.draftUrl) {
+          if (row.draftUrl) {
             browserResults.push({
               stepId: step.id,
               title: row.title,
@@ -260,14 +260,14 @@ export async function executeFlow(
           for (const warning of record.warnings)
             if (typeof warning === 'string') options.onWarning?.(warning);
         if (Array.isArray(record.outsideView) && record.outsideView.length) {
-          options.onWarning?.(`投稿不在指定视图中：${record.outsideView.join('、')}`);
+          options.onWarning?.(`记录不在指定视图中：${record.outsideView.join('、')}`);
         }
-        if (step.op === 'subscription.process' && Array.isArray(record.stages)) {
+        if (Array.isArray(record.stages)) {
           for (const [index, stage] of record.stages.entries()) {
             options.onStep?.({
               seq: index,
               stepId: String(stage.id),
-              op: `subscription.${stage.id}`,
+              op: `${step.op}.${stage.id}`,
               status: stage.failed ? 'failed' : 'succeeded',
               rows: Number(stage.rows),
               durationMs: Math.round(Number(stage.durationMs)),

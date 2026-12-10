@@ -6,8 +6,6 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "subscription:draft": "node scripts/subscription-draft.mjs",
-    "subscription:review": "node --env-file=.env scripts/subscription-review.mjs",
     "test": "node --test",
     "typecheck": "tsc && vue-tsc --noEmit -p tsconfig.renderer.json",
     "lint": "eslint src test examples",

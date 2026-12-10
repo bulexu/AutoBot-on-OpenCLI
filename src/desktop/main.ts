@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, safeStorage } from 'electron';
 import { DesignConversation, RpaConversation } from '../design/conversation.ts';
 import { parseModelConfig, publicModelConfig } from '../design/model-config.ts';
 import { createDesignGuide, createProposer, createRpaProposer } from '../design/model.ts';
@@ -10,7 +10,6 @@ import { startDesign } from '../design/session.ts';
 import { importFlowPackage } from '../flow/package.ts';
 import { resolveInputs } from '../flow/inputs.ts';
 import { at } from '../flow/workflow.ts';
-import { ensureLarkDocumentAuthorization } from '../integrations/lark-user-auth.ts';
 import { bundledOpenCliEntry } from '../integrations/opencli.ts';
 import { OpenCliRunner } from '../runtime/opencli-runner.ts';
 import { RunStore } from '../storage/run-store.ts';
@@ -358,19 +357,10 @@ else
         const resolvedInputs = resolveInputs(active.manifest.inputs ?? [], inputs);
         workflowCount++;
         try {
-          if (active.workflow.steps.some((step) => step.op === 'subscription.process')) {
-            const appId = credentials.get('lark-app-id')?.value.trim();
-            const appSecret = credentials.get('lark-app-secret')?.value.trim();
-            if (!appId || !appSecret) throw new Error('请先保存飞书 App ID 和 App Secret');
-            await ensureLarkDocumentAuthorization(
-              appId,
-              appSecret,
-              interactive ? (url) => shell.openExternal(url) : undefined,
-            );
-          }
           return await runner.run({
             ...active,
             taskId: active.manifest.id,
+            interactive,
             mode,
             bindings: { ...bindings, inputs: resolvedInputs },
             credentials,

@@ -1,6 +1,6 @@
+import { runScriptWorker } from './script-worker.ts';
 import { RunQueue } from './run-queue.ts';
 import { withCallStats } from './call-stats.mjs';
-import { homedir } from 'node:os';
 import { executeFlow } from './execute.ts';
 import { parseOpenCliDoctor } from './opencli-doctor.ts';
 import { tagStepFailure } from './failure.ts';
@@ -27,6 +27,7 @@ type RunnerOptions = {
 
 type RunRequest = {
   taskId: string;
+  interactive?: boolean;
   manifest: unknown;
   workflow: unknown;
   mode: ExecutionOptions['mode'];
@@ -36,12 +37,6 @@ type RunRequest = {
 
 const electronBootstrap = fileURLToPath(
   new URL('../integrations/opencli-electron.mjs', import.meta.url),
-);
-const subscriptionDraftWorker = fileURLToPath(
-  new URL('../../scripts/subscription-draft.mjs', import.meta.url),
-);
-const subscriptionProcessWorker = fileURLToPath(
-  new URL('../../scripts/subscription-process.mjs', import.meta.url),
 );
 const commandModule = new URL('../integrations/opencli-command.ts', import.meta.url).href;
 
@@ -183,106 +178,40 @@ cli({
       return await withCallStats(database, runId, async () => {
         let result: unknown;
         try {
-          if (
-            workflow.steps[0]?.op === 'subscription.draft' ||
-            workflow.steps[0]?.op === 'subscription.process'
-          ) {
+          if (workflow.steps[0]?.op === 'script.run') {
             result = await executeFlow(manifest, workflow, {
               mode: request.mode,
               inputs: bindings.inputs,
               savePage: (step, page, rows) => store.savePage(runId, step, page, rows),
               onStep: (step) => store.saveStep(runId, step),
-              subscriptionDraft: async (operation, parameters, mode) => {
-                const combined = operation === 'subscription.process';
-                const appId = request.credentials?.get('lark-app-id');
-                const appSecret = request.credentials?.get('lark-app-secret');
-                if (
-                  combined &&
-                  [appId, appSecret].some(
-                    (item) => !item?.value || item.origin !== 'https://open.feishu.cn',
-                  )
-                )
-                  throw new Error('请在流程凭证页保存飞书 App ID 和 App Secret');
-
-                const paths = combined
-                  ? parameters.coverPath === undefined
-                    ? []
-                    : [parameters.coverPath]
-                  : [parameters.articlePath, parameters.coverPath];
-                for (const value of paths) {
-                  if (typeof value !== 'string' || !isAbsolute(value))
-                    throw new Error('投稿缓存和封面必须使用本机文件的绝对路径');
-                }
-                const command = this.command(
-                  [
-                    ...(combined
-                      ? parameters.recordId
-                        ? [`--record=${parameters.recordId}`]
-                        : []
-                      : [
-                          '--flow-worker',
-                          `--article=${parameters.articlePath}`,
-                          `--author=${parameters.author}`,
-                        ]),
-                    ...(combined
-                      ? ['editor', 'reviewer', 'contact', 'promotionPrompt', 'coverPrompt'].flatMap(
-                          (key) =>
-                            typeof parameters[key] === 'string'
-                              ? [`--${key}=${parameters[key]}`]
-                              : [],
-                        )
-                      : []),
-                    `--url=${parameters.adminUrl}`,
-                    ...(parameters.coverPath === undefined
-                      ? []
-                      : [`--cover=${parameters.coverPath}`]),
-                    ...(mode === 'preview' ? ['--preview'] : []),
-                  ],
-                  0,
-                  combined ? subscriptionProcessWorker : subscriptionDraftWorker,
-                );
-                const response = await runOpenCli(
-                  {
-                    ...command,
-                    env: {
-                      ...command.env,
-                      ...(combined && appId && appSecret
-                        ? {
-                            SUBSCRIPTION_APP_ID: appId.value,
-                            SUBSCRIPTION_APP_SECRET: appSecret.value,
-                          }
-                        : {}),
-                      ...(combined
-                        ? {
-                            AUTOBOT_LLM_URL: request.credentials?.get('llm_url')?.value ?? '',
-                            AUTOBOT_LLM_MODEL: request.credentials?.get('llm_model')?.value ?? '',
-                            AUTOBOT_IMAGE_URL: request.credentials?.get('image_url')?.value ?? '',
-                            AUTOBOT_IMAGE_MODEL:
-                              request.credentials?.get('image_model')?.value ?? '',
-                            AUTOBOT_IMAGE_AK: request.credentials?.get('image_ak')?.value ?? '',
-                            AUTOBOT_LLM_AK: request.credentials?.get('llm_ak')?.value ?? '',
-                          }
-                        : {}),
-                      AUTOBOT_LARK_HOME: homedir(),
-                      AUTOBOT_SUBSCRIPTION_RECEIPTS: join(
-                        profileDirectory,
-                        'subscription-receipts',
-                      ),
-                      AUTOBOT_OPENCLI_ENTRY: this.options.openCliEntry,
-                      AUTOBOT_OPENCLI_PREFIX: JSON.stringify([
-                        ...(this.options.nodeArgs ?? []),
-                        ...(this.options.electronAsNode ? [electronBootstrap] : []),
-                      ]),
-                    },
+              script: (step, parameters, mode) =>
+                runScriptWorker(
+                  step,
+                  parameters,
+                  mode,
+                  request.credentials,
+                  profileDirectory,
+                  async (entry, args, env, input) => {
+                    const command = this.command(args, 0, entry);
+                    return (await runOpenCli(
+                      {
+                        ...command,
+                        kind: 'script',
+                        env: {
+                          ...command.env,
+                          ...env,
+                          AUTOBOT_FLOW_INTERACTIVE: request.interactive ? '1' : '0',
+                          AUTOBOT_OPENCLI_ENTRY: this.options.openCliEntry,
+                          AUTOBOT_OPENCLI_PREFIX: JSON.stringify([
+                            ...(this.options.nodeArgs ?? []),
+                            ...(this.options.electronAsNode ? [electronBootstrap] : []),
+                          ]),
+                        },
+                      },
+                      input,
+                    )) as Record<string, unknown>;
                   },
-                  combined && workflow.steps[0]?.op === 'subscription.process'
-                    ? (workflow.steps[0].config ?? null)
-                    : null,
-                );
-                if (!response || typeof response !== 'object' || Array.isArray(response))
-                  throw new Error('订阅号草稿返回格式无效');
-                return response as Record<string, unknown>;
-              },
+                ),
             });
           } else if (
             workflow.steps.some((step) => step.op === 'browser.open' || step.op === 'browser.title')

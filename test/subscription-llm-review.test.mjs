@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reviewArticle } from '../scripts/subscription-llm-review.mjs';
+import { reviewArticle } from '../examples/subscription-flow/subscription-llm-review.mjs';
 
 test('AI review parses JSON wrapped in Markdown fences', async (t) => {
   const keys = ['AUTOBOT_LLM_URL', 'AUTOBOT_LLM_MODEL', 'AUTOBOT_LLM_AK'];

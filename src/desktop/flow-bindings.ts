@@ -10,6 +10,9 @@ export function bindingFields(workflow: Workflow) {
   const credentials = new Map<string, { name: string; label: string; origin: string }>();
   const targets = new Set<string>();
   for (const step of workflow.steps) {
+    if (step.op === 'script.run') {
+      for (const item of step.credentials) credentials.set(item.name, item);
+    }
     if (step.op === 'competitor.monthly') {
       for (const item of feishu) credentials.set(item.name, item);
       credentials.set('sellersprite-secret-key', {
@@ -17,45 +20,8 @@ export function bindingFields(workflow: Workflow) {
         label: '卖家精灵 Secret Key',
         origin: 'https://mcp.sellersprite.com',
       });
-    } else if (
-      step.op === 'bitable.upsert' ||
-      step.op === 'bitable.read' ||
-      step.op === 'subscription.process'
-    ) {
+    } else if (step.op === 'bitable.upsert' || step.op === 'bitable.read') {
       for (const item of feishu) credentials.set(item.name, item);
-      if (
-        step.op === 'subscription.process' &&
-        (step.config?.review.aiInstructions || step.config?.fields.promotion)
-      ) {
-        credentials.set('llm_ak', {
-          name: 'llm_ak',
-          label: 'llm_ak · 模型 API Key',
-          origin: 'https://llm.local',
-        });
-        credentials.set('llm_url', {
-          name: 'llm_url',
-          label: 'llm_url · 模型接口 HTTP(S) 地址',
-          origin: 'https://llm.local',
-        });
-        credentials.set('llm_model', {
-          name: 'llm_model',
-          label: 'llm_model · 模型名称',
-          origin: 'https://llm.local',
-        });
-      }
-      if (step.op === 'subscription.process' && step.config?.draftPresentation) {
-        for (const [name, label] of [
-          ['image_url', '生图接口 HTTP(S) 地址'],
-          ['image_model', '生图模型'],
-          ['image_ak', '生图 API Key'],
-        ]) {
-          credentials.set(name, {
-            name,
-            label: `${name} · ${label}`,
-            origin: 'https://image.local',
-          });
-        }
-      }
       if (step.op === 'bitable.upsert' && !step.baseToken) targets.add(step.target);
     } else if (step.op === 'http.read') {
       for (const [header, value] of Object.entries(step.headers ?? {})) {

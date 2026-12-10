@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { generatePromotion } from '../scripts/subscription-promotion.mjs';
+import { generatePromotion } from '../examples/subscription-flow/subscription-promotion.mjs';
 
 test('promotion uses configurable instructions and retries an invalid length', async () => {
   let calls = 0;

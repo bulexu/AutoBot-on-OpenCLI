@@ -94,41 +94,19 @@ export type CompetitorStep = {
 export type BrowserStep =
   | { id: string; op: 'browser.open'; url: string }
   | { id: string; op: 'browser.title'; url: string };
-type SubscriptionConfig = {
-  draftPresentation?: {
-    authorTemplate: string;
-    footer: string[];
-    imagePrompt: string;
-    imageSize: string;
-    imageQuality?: string;
-  };
-  cover?: { sourceLabel: string; nextLabel: string; confirmLabel: string; pngBase64: string };
-
-  wiki: string;
-  submissions: { table: string; view: string };
-  dictionary: { table: string; view: string; field: string };
-  fields: Record<
-    'title' | 'method' | 'attachment' | 'link' | 'status' | 'feedback' | 'creator',
-    string
-  > & { promotion?: string; column?: string };
-  methods: { attachment: string; document: string };
-  review: {
-    pending: string[];
-    pass: string;
-    reject: string;
-    aiInstructions?: string;
-    passFeedback: string;
-    rejectFeedback: string;
-  };
-  stages: string[];
+export type ScriptStep = {
+  id: string;
+  op: 'script.run';
+  entry: string;
+  files: Record<string, string>;
+  argv: Record<string, string>;
+  env: Record<string, { credential?: string; value?: string }>;
+  credentials: { name: string; label: string; origin: string }[];
+  config?: RecordData;
 };
 
-type SubscriptionDraftStep =
-  | { id: string; op: 'subscription.draft' }
-  | { id: string; op: 'subscription.process'; config?: SubscriptionConfig };
-
 type Step =
-  | SubscriptionDraftStep
+  | ScriptStep
   | BrowserStep
   | ReadStep
   | MapStep
@@ -211,81 +189,6 @@ function validatePagination(page: RecordData, method: string) {
     string(page.totalPath, 'pagination total path');
     if (page.hasMorePath !== undefined) throw new Error('Choose one pagination stop signal');
   }
-}
-
-function validateSubscriptionConfig(value: unknown) {
-  const config = object(value, '投稿流程配置');
-  if (config.cover !== undefined) {
-    const cover = object(config.cover, '封面配置');
-    for (const key of ['sourceLabel', 'nextLabel', 'confirmLabel']) {
-      if (string(cover[key], key).length > 80) throw new Error('封面控件名称过长');
-    }
-    const png = string(cover.pngBase64, '内嵌 PNG 封面');
-    if (
-      png.length > 350_000 ||
-      !png.startsWith('iVBORw0KGgo') ||
-      png.length % 4 !== 0 ||
-      !/^[A-Za-z0-9+/]+={0,2}$/.test(png)
-    )
-      throw new Error('内嵌封面必须是 256 KiB 以内的 PNG');
-  }
-
-  const token = (value: unknown, label: string, prefix = '') => {
-    if (!new RegExp(`^${prefix}[A-Za-z0-9]+$`).test(string(value, label)))
-      throw new Error(`无效的${label}`);
-  };
-  token(config.wiki, '知识库节点');
-  for (const key of ['submissions', 'dictionary']) {
-    const table = object(config[key], key);
-    token(table.table, '表 ID', 'tbl');
-    token(table.view, '视图 ID', 'vew');
-    if (key === 'dictionary') string(table.field, '违禁词字段');
-  }
-  const fields = object(config.fields, '投稿字段');
-  const required = ['title', 'method', 'attachment', 'link', 'status', 'feedback', 'creator'];
-  if (config.draftPresentation !== undefined) {
-    required.push('column');
-    const presentation = object(config.draftPresentation, '草稿内容配置');
-    for (const key of ['authorTemplate', 'imagePrompt', 'imageSize'])
-      string(presentation[key], key);
-    if (presentation.imageQuality !== undefined) string(presentation.imageQuality, '生图质量');
-    if (!Array.isArray(presentation.footer) || !presentation.footer.length)
-      throw new Error('草稿片尾必须至少有一行');
-    for (const line of presentation.footer) string(line, '片尾');
-  }
-
-  if (fields.promotion !== undefined) required.push('promotion');
-  const names = required.map((key) => string(fields[key], key));
-  if (Object.keys(fields).length !== required.length || new Set(names).size !== names.length)
-    throw new Error('投稿字段必须完整且互不重复');
-  const methods = object(config.methods, '投稿方式');
-  if (string(methods.attachment, '附件投稿方式') === string(methods.document, '文档投稿方式'))
-    throw new Error('投稿方式必须不同');
-  const review = object(config.review, '审核规则');
-  const pass = string(review.pass, '通过状态');
-  const reject = string(review.reject, '拒绝状态');
-  if (
-    !Array.isArray(review.pending) ||
-    !review.pending.length ||
-    review.pending.some(
-      (status) => typeof status !== 'string' || status === pass || status === reject,
-    ) ||
-    pass === reject
-  )
-    throw new Error('审核状态配置无效');
-  if (review.documentAccessDenied !== undefined)
-    string(review.documentAccessDenied, '文档无权限提示');
-  string(review.passFeedback, '通过评语');
-  string(review.rejectFeedback, '拒绝评语');
-  const stages = config.stages;
-  const reads = ['read-posts', 'read-words'];
-  if (
-    !Array.isArray(stages) ||
-    stages.length !== 6 ||
-    !reads.every((stage) => stages.slice(0, 2).includes(stage)) ||
-    stages.slice(2).join(',') !== 'parse-posts,review-words,save-drafts,write-review'
-  )
-    throw new Error('投稿阶段必须先读取、解析和审核，再保存草稿和回写');
 }
 
 export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
@@ -457,41 +360,46 @@ export function validateFlow(manifestValue: unknown, workflowValue: unknown) {
         outputs.add(id);
         break;
       }
-      case 'subscription.draft':
-      case 'subscription.process':
-        if (workflow.steps.length !== 1) throw new Error('订阅号草稿必须是唯一的步骤');
-        const required = ['adminUrl'];
-        if (step.op === 'subscription.draft') required.push('articlePath', 'author', 'coverPath');
-        for (const key of required) {
-          const input = inputs.find((entry) => entry.key === key);
-          if (!input || input.type !== 'string' || !input.required)
-            throw new Error(`订阅号草稿缺少必填参数：${key}`);
-          if ((key === 'articlePath' || key === 'coverPath') && input.default !== undefined)
-            throw new Error('草稿本地文件路径必须由用户填写');
+      case 'script.run': {
+        if (workflow.steps.length !== 1) throw new Error('Script must be the only step');
+        const files = object(step.files, 'script files');
+        for (const [path, content] of Object.entries(files)) {
+          if (
+            !/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(path) ||
+            path.split('/').includes('..') ||
+            ['src', 'node_modules', 'package.json'].includes(path.split('/')[0])
+          )
+            throw new Error('Invalid script path');
+          string(content, 'script source');
         }
-        if (step.op === 'subscription.process') {
-          if (step.config !== undefined) {
-            validateSubscriptionConfig(step.config);
-            const review = object(object(step.config, '投稿配置').review, '审核规则');
-            if (review.aiInstructions !== undefined) {
-              string(review.aiInstructions, 'AI 审核指令');
-            }
-          }
-          const cover = inputs.find((entry) => entry.key === 'coverPath');
-          if (cover && (cover.type !== 'string' || cover.default !== undefined))
-            throw new Error('自定义封面路径必须由用户填写');
-
-          const record = inputs.find((entry) => entry.key === 'recordId');
-          if (record && (record.type !== 'string' || record.default !== undefined))
-            throw new Error('投稿记录 ID 必须是用户填写的字符串');
-          assertEndpoint(
-            manifest as Manifest,
-            new URL('https://open.feishu.cn/open-apis/wiki/v2/spaces/get_node'),
-            'GET',
-          );
+        if (!(string(step.entry, 'entry') in files)) throw new Error('Missing script entry');
+        object(step.argv, 'argv');
+        object(step.env, 'env');
+        if (!Array.isArray(step.credentials)) throw new Error('Invalid script credentials');
+        for (const item of step.credentials) {
+          const credential = object(item, 'credential');
+          string(credential.name, 'name');
+          string(credential.label, 'label');
+          new URL(string(credential.origin, 'origin'));
         }
-        assertEndpoint(manifest as Manifest, new URL('https://oa.feishu.cn/subscriptions/'), 'GET');
+        const names = new Set(step.credentials.map((item) => object(item, 'credential').name));
+        if (names.size !== step.credentials.length) throw new Error('Duplicate script credential');
+        for (const [flag, key] of Object.entries(object(step.argv, 'argv'))) {
+          if (!/^[a-zA-Z][a-zA-Z0-9-]*$/.test(flag) || !inputs.some((input) => input.key === key))
+            throw new Error('Invalid script argument binding');
+        }
+        for (const [name, raw] of Object.entries(object(step.env, 'env'))) {
+          if (!/^[A-Z_][A-Z0-9_]*$/.test(name)) throw new Error('Invalid script environment name');
+          const binding = object(raw, 'environment binding');
+          if ((binding.credential === undefined) === (binding.value === undefined))
+            throw new Error('Invalid environment binding');
+          if (binding.credential !== undefined && !names.has(binding.credential))
+            throw new Error('Undeclared script credential');
+          if (binding.value !== undefined && typeof binding.value !== 'string')
+            throw new Error('Invalid environment value');
+        }
         break;
+      }
       case 'browser.open':
       case 'browser.title':
         assertEndpoint(manifest as Manifest, new URL(string(step.url, 'Browser URL')), 'GET');

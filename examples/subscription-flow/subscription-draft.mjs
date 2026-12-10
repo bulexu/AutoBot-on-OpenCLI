@@ -1,4 +1,4 @@
-import { countCall, useWorkerCallStats } from '../src/runtime/call-stats.mjs';
+import { countCall, useWorkerCallStats } from '../../src/runtime/call-stats.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';

@@ -1,3 +1,4 @@
+import { validateSubscriptionConfig } from './configuration.mjs';
 import { generatePromotion } from './subscription-promotion.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -5,7 +6,7 @@ import { isAbsolute, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-import { generateImage } from '../src/integrations/image-generation.mjs';
+import { generateImage } from '../../src/integrations/image-generation.mjs';
 import { runDraft } from './subscription-draft.mjs';
 import { runReview } from './subscription-review.mjs';
 
@@ -28,6 +29,7 @@ async function main() {
   let body = '';
   for await (const chunk of process.stdin.setEncoding('utf8')) body += chunk;
   const config = body ? JSON.parse(body) : undefined;
+  validateSubscriptionConfig(config);
   const coverData =
     !values.cover && config?.cover?.pngBase64
       ? Buffer.from(config.cover.pngBase64, 'base64')

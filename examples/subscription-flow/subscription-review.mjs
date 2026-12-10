@@ -1,4 +1,4 @@
-import { countCall, useWorkerCallStats } from '../src/runtime/call-stats.mjs';
+import { countCall, useWorkerCallStats } from '../../src/runtime/call-stats.mjs';
 import { reviewArticle } from './subscription-llm-review.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,16 +10,11 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 
 import mammoth from 'mammoth';
 import MarkdownIt from 'markdown-it';
-import { tenantToken } from '../src/integrations/feishu-fields.ts';
+import { tenantToken } from '../../src/integrations/feishu-fields.ts';
 
 useWorkerCallStats();
 
 const markdownParser = new MarkdownIt();
-function defaultConfig() {
-  return JSON.parse(
-    readFileSync(new URL('../examples/subscription-process.json', import.meta.url), 'utf8'),
-  ).workflow.steps[0].config;
-}
 const packagePath = createRequire(import.meta.url).resolve('@larksuite/cli/package.json');
 const larkBinary = join(
   dirname(packagePath),
@@ -292,7 +287,7 @@ function normalized(text) {
 
 export async function runReview(
   options,
-  { beforePass, generatePromotion, config = defaultConfig(), useLlm = true, onLlmFailure } = {},
+  { beforePass, generatePromotion, config, useLlm = true, onLlmFailure } = {},
 ) {
   const stages = Object.fromEntries(
     config.stages.map((id) => [id, { id, rows: 0, failed: 0, durationMs: 0 }]),
@@ -381,6 +376,15 @@ export async function runReview(
       .map((value) => value.trim()),
   );
   pending.add('');
+  const manualConfirmed = config.review.manualConfirmed ?? '人工已确认';
+  const draftSaved = beforePass
+    ? statusOption(
+        stateField,
+        'SUBSCRIPTION_DRAFT_SAVED_STATUS',
+        config.review.draftSaved ?? '已保存草稿',
+      )
+    : undefined;
+  if (beforePass) pending.add(manualConfirmed);
   if (pending.has(pass) || pending.has(reject)) throw new Error('待审核状态与审核结果重叠');
   const path = `${tablePath(config.submissions.table)}/records`;
   const requested = new Set(options.record ?? []);
@@ -491,9 +495,12 @@ export async function runReview(
       for (const { id, record, title, markdown, article } of parsed) {
         try {
           const { hits, status, feedback, author } = await measure('review-words', async () => {
-            let hits;
+            const manual =
+              Boolean(beforePass) &&
+              cellText(record.fields[columns.status]).trim() === manualConfirmed;
+            let hits = manual ? [] : undefined;
             let typos = [];
-            if (config.review.aiInstructions && useLlm) {
+            if (!manual && config.review.aiInstructions && useLlm) {
               try {
                 const result = await reviewArticle({
                   title,
@@ -531,7 +538,9 @@ export async function runReview(
             const status = hits.length ? reject : pass;
             let feedback = hits.length
               ? `${hits.join('；')}。${config.review.rejectFeedback}`
-              : config.review.passFeedback;
+              : manual
+                ? '人工已确认，跳过 AI 和违禁词审查。'
+                : config.review.passFeedback;
             if (typos.length)
               feedback +=
                 ' 错别字建议：' +
@@ -575,7 +584,12 @@ export async function runReview(
               }
               return beforePass(article, row.author);
             });
-            Object.assign(row, { draftId: draft.draftId, draftUrl: draft.draftUrl });
+            if (!draft?.draftId) throw new Error('草稿未返回保存凭证，未更新审核状态');
+            Object.assign(row, {
+              draftId: draft.draftId,
+              draftUrl: draft.draftUrl,
+              status: draftSaved,
+            });
           } catch (error) {
             report.set(row.recordId, {
               recordId: row.recordId,

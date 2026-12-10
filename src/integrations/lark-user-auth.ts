@@ -2,9 +2,6 @@ import { execFile } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
-const profile = 'autobot-subscription';
-const scopes = ['offline_access', 'wiki:node:read', 'docx:document:readonly'];
-
 type AuthResult = {
   ok?: boolean;
   appId?: string;
@@ -15,14 +12,14 @@ type AuthResult = {
   device_code?: string;
 };
 
-function cli(args: string[], input?: string, timeout = 30_000): Promise<AuthResult> {
+function cli(args: string[], input?: string, timeout = 30_000, home?: string): Promise<AuthResult> {
   const pkg = createRequire(import.meta.url).resolve('@larksuite/cli/package.json');
   const executable = join(
     dirname(pkg),
     'bin',
     process.platform === 'win32' ? 'lark-cli.exe' : 'lark-cli',
   );
-  const env = { ...process.env };
+  const env: NodeJS.ProcessEnv = { ...process.env, ...(home ? { HOME: home, USERPROFILE: home } : {}) };
   for (const key of Object.keys(env)) {
     if (key.startsWith('LARKSUITE_CLI_')) delete env[key];
   }
@@ -52,10 +49,14 @@ function cli(args: string[], input?: string, timeout = 30_000): Promise<AuthResu
 export async function ensureLarkDocumentAuthorization(
   appId: string,
   appSecret: string,
-  openAuthorization?: (url: string) => Promise<void>,
+  openAuthorization: ((url: string) => Promise<void>) | undefined,
+  options: { profile: string; scopes: string[]; home?: string },
 ) {
+  const { profile, scopes } = options;
+  const runCli = (args: string[], input?: string, timeout?: number) =>
+    cli(args, input, timeout, options.home);
   const statusArgs = ['--profile', profile, 'auth', 'status', '--json'];
-  const status = await cli(statusArgs);
+  const status = await runCli(statusArgs);
   const user = status.identities?.user;
   if (status.appId && status.appId !== appId)
     throw new Error('本机飞书用户授权配置与流程的 App ID 不一致');
@@ -65,7 +66,7 @@ export async function ensureLarkDocumentAuthorization(
     scopes.every((scope) => user?.scope?.split(/\s+/).includes(scope))
   ) {
     // A real user API call lets the bundled CLI refresh and persist the credentials.
-    const check = await cli([
+    const check = await runCli([
       '--profile',
       profile,
       'api',
@@ -76,7 +77,7 @@ export async function ensureLarkDocumentAuthorization(
     ]);
     if (check.ok !== false && (check.code === undefined || check.code === 0)) return;
 
-    const current = await cli(statusArgs);
+    const current = await runCli(statusArgs);
     const tokenStatus = current.identities?.user?.tokenStatus;
     const rejected =
       ['token_missing', 'token_expired', 'token_invalid'].includes(check.error?.subtype ?? '') ||
@@ -86,7 +87,7 @@ export async function ensureLarkDocumentAuthorization(
   }
   if (!openAuthorization) throw new Error('飞书文档需要用户授权，请在客户端手动运行一次流程');
   if (!status.appId) {
-    const result = await cli(
+    const result = await runCli(
       [
         'config',
         'init',
@@ -104,7 +105,7 @@ export async function ensureLarkDocumentAuthorization(
   }
 
   const login = ['--profile', profile, 'auth', 'login'];
-  const pending = await cli([...login, '--scope', scopes.join(' '), '--no-wait', '--json']);
+  const pending = await runCli([...login, '--scope', scopes.join(' '), '--no-wait', '--json']);
   const url = URL.parse(pending.verification_url ?? '');
   if (
     !pending.device_code ||
@@ -115,13 +116,13 @@ export async function ensureLarkDocumentAuthorization(
   )
     throw new Error(pending.error?.message ?? '飞书未返回有效的用户授权链接');
   await openAuthorization(pending.verification_url!);
-  const result = await cli(
+  const result = await runCli(
     [...login, '--device-code', pending.device_code, '--json'],
     undefined,
     610_000,
   );
   if (result.ok === false) throw new Error(result.error?.message ?? '飞书用户授权未完成');
-  const authorized = await cli(statusArgs);
+  const authorized = await runCli(statusArgs);
   if (
     authorized.appId !== appId ||
     !['valid', 'needs_refresh'].includes(authorized.identities?.user?.tokenStatus ?? '')

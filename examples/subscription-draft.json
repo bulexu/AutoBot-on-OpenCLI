@@ -1,9 +1,15 @@
 {
   "manifest": {
     "id": "subscription-draft",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "schemaVersion": 1,
-    "endpoints": [{ "method": "GET", "origin": "https://oa.feishu.cn", "path": "/subscriptions/" }],
+    "endpoints": [
+      {
+        "method": "GET",
+        "origin": "https://oa.feishu.cn",
+        "path": "/subscriptions/"
+      }
+    ],
     "inputs": [
       {
         "key": "adminUrl",
@@ -18,7 +24,12 @@
         "type": "string",
         "required": true
       },
-      { "key": "author", "label": "作者", "type": "string", "required": true },
+      {
+        "key": "author",
+        "label": "作者",
+        "type": "string",
+        "required": true
+      },
       {
         "key": "coverPath",
         "label": "PNG 或 JPG 封面的绝对路径",
@@ -27,5 +38,23 @@
       }
     ]
   },
-  "workflow": { "steps": [{ "id": "save-draft", "op": "subscription.draft" }] }
+  "workflow": {
+    "steps": [
+      {
+        "id": "draft",
+        "op": "script.run",
+        "entry": "scripts/subscription-draft.mjs",
+        "sourceDirectory": "subscription-flow",
+        "files": {},
+        "argv": {
+          "url": "adminUrl",
+          "article": "articlePath",
+          "cover": "coverPath",
+          "author": "author"
+        },
+        "env": {},
+        "credentials": []
+      }
+    ]
+  }
 }
