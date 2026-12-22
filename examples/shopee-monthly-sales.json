@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "shopee-monthly-sales",
-    "version": "1.1.3",
+    "version": "1.1.4",
     "schemaVersion": 1,
     "endpoints": [
       {
@@ -104,7 +104,7 @@
         "id": "summaryRows",
         "op": "records.transform",
         "sources": ["monthly"],
-        "expression": "(\n  $rows := sources.monthly[$exists(fields)];\n  $keys := $distinct($rows.fields.$string([月份,产品名]));\n  {\"records\": [$map($keys, function($key) {(\n    $pair := $parseJSON($key);\n    $matched := $rows[fields.月份 = $pair[0] and fields.产品名 = $pair[1]];\n    $fields := $matched.fields;\n    $sales := $sum($fields.销量);\n    $amount := $sum($fields.销额);\n    {\n      \"月份\": $pair[0], \"产品名\": $pair[1],\n      \"产品线\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[1] })), \"、\"),\n      \"公司\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[2] })), \"、\"),\n      \"国内线上销量\": $sales, \"国内线上客单价\": $sales > 0 ? $amount / $sales : 0,\n      \"国内线上销额预估\": $amount\n    }\n  )})]}\n)"
+        "expression": "(\n  $rows := sources.monthly[$exists(fields)];\n  $keys := $distinct($rows.fields.$string([月份,产品名]));\n  {\"records\": [$map($keys, function($key) {(\n    $pair := $parseJSON($key);\n    $matched := $rows[fields.月份 = $pair[0] and fields.产品名 = $pair[1]];\n    $fields := $matched.fields;\n    $sales := $sum($fields.销量);\n    $amount := $sum($fields.销额);\n    {\n      \"月份\": $pair[0], \"产品名\": $pair[1],\n      \"产品线\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[1] })), \"、\"),\n      \"公司\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[2] })), \"、\"),\n      \"销量\": $sales, \"客单价\": $sales > 0 ? $amount / $sales : 0,\n      \"销额预估\": $amount\n    }\n  )})]}\n)"
       },
       {
         "id": "detail",

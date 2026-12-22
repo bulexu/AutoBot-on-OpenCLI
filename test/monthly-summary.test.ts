@@ -40,13 +40,12 @@ for (const name of [
     assert.equal(result.records.length, 3);
     const october = result.records.find((row) => row.月份 === '2026-10' && row.产品名 === 'A')!;
     const amazon = name === 'competitor-sales-declarative';
-    const ixspy = name === 'ixspy-monthly-sales';
-    assert.equal(october[amazon || ixspy ? '销量' : '国内线上销量'], 5);
-    assert.equal(october[amazon ? '预估销额' : ixspy ? '销额预估' : '国内线上销额预估'], 80);
-    assert.equal(october[amazon || ixspy ? '客单价' : '国内线上客单价'], 16);
+    assert.equal(october['销量'], 5);
+    assert.equal(october[amazon ? '预估销额' : '销额预估'], 80);
+    assert.equal(october['客单价'], 16);
     assert.equal(october.产品线, '产品线一、产品线二');
     const november = result.records.find((row) => row.月份 === '2026-11')!;
-    assert.equal(november[amazon || ixspy ? '客单价' : '国内线上客单价'], 0);
+    assert.equal(november['客单价'], 0);
     const writer = workflow.steps.find(
       (step) => step.op === 'bitable.upsert' && /summary/i.test(step.id),
     );
