@@ -1,0 +1,3366 @@
+{
+  "sources": [
+    {
+      "month": "2026-08",
+      "runId": "b473dd71-db07-404e-b258-3541d5810739",
+      "startedAt": "2026-12-21T01:43:31.769Z",
+      "rows": 123,
+      "warnings": 116
+    },
+    {
+      "month": "2026-09",
+      "runId": "fa7855d4-0dda-4512-8bc2-16a20523795b",
+      "startedAt": "2026-12-21T01:38:22.130Z",
+      "rows": 122,
+      "warnings": 122
+    },
+    {
+      "month": "2026-10",
+      "runId": "f86f5494-09cf-4a8c-ae4d-c4e92ce2e075",
+      "startedAt": "2026-12-21T01:25:42.559Z",
+      "rows": 113,
+      "warnings": 132
+    },
+    {
+      "month": "2026-11",
+      "runId": "73ee8758-20f5-45ad-b36f-4816942595f4",
+      "startedAt": "2026-12-21T01:19:18.328Z",
+      "rows": 114,
+      "warnings": 129
+    }
+  ],
+  "totals": [
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "products": 28,
+      "excel": 10443624.57,
+      "flow": 8079252.777050001,
+      "diff": -2364371.7929499997,
+      "allExcel": 12735807.95,
+      "allFlow": 8079252.777050001,
+      "uncovered": 15
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "products": 13,
+      "excel": 1139704.84,
+      "flow": 690110.1558000001,
+      "diff": -449594.6842,
+      "allExcel": 1999763.1400000001,
+      "allFlow": 694320.0387500001,
+      "uncovered": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "products": 27,
+      "excel": 5831823.6,
+      "flow": 3993359.2855,
+      "diff": -1838464.3144999996,
+      "allExcel": 7792112.899999999,
+      "allFlow": 3994881.9293500003,
+      "uncovered": 15
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "products": 13,
+      "excel": 1247388.02,
+      "flow": 308776.078,
+      "diff": -938611.9419999999,
+      "allExcel": 1951734.02,
+      "allFlow": 340463.1113,
+      "uncovered": 6
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "products": 24,
+      "excel": 6693430.7,
+      "flow": 4793538.1871,
+      "diff": -1899892.5129,
+      "allExcel": 8194850.2,
+      "allFlow": 4839093.5112,
+      "uncovered": 13
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "products": 14,
+      "excel": 831771.6,
+      "flow": 374168.62015000003,
+      "diff": -457602.97985000006,
+      "allExcel": 1789237.4000000001,
+      "allFlow": 374168.62015000003,
+      "uncovered": 7
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "products": 25,
+      "excel": 16407046.22,
+      "flow": 11434124.77545,
+      "diff": -4972921.44455,
+      "allExcel": 19440854.95,
+      "allFlow": 11437486.33495,
+      "uncovered": 12
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "products": 13,
+      "excel": 2172411.19,
+      "flow": 845683.0759,
+      "diff": -1326728.1141000001,
+      "allExcel": 3859811.22,
+      "allFlow": 845683.0759,
+      "uncovered": 7
+    }
+  ],
+  "details": [
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "T500",
+      "excelRow": 738,
+      "excel": 9506,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "VE200",
+      "excelRow": 742,
+      "excel": 54540,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "X2max",
+      "excelRow": 744,
+      "excel": 2432471.36,
+      "flow": 1036787.2983,
+      "diff": -1395684.0617,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "XXpro",
+      "excelRow": 745,
+      "excel": 1020076.46,
+      "flow": 1101176.5947000002,
+      "diff": 81100.13470000029,
+      "records": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "T2",
+      "excelRow": 746,
+      "excel": 341506.98,
+      "flow": 219582.61000000002,
+      "diff": -121924.36999999997,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "T3",
+      "excelRow": 747,
+      "excel": 8939.55,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "R200",
+      "excelRow": 748,
+      "excel": 265596.7,
+      "flow": 266148.67825,
+      "diff": 551.9782499999856,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "T2H",
+      "excelRow": 749,
+      "excel": 51330.9,
+      "flow": 50754.795000000006,
+      "diff": -576.1049999999959,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 751,
+      "excel": 57769,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 752,
+      "excel": 130928,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 753,
+      "excel": 193014,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CC600",
+      "excelRow": 756,
+      "excel": 38073,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 757,
+      "excel": 402469,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 758,
+      "excel": 224342,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "G/G+",
+      "excelRow": 759,
+      "excel": 11298.2,
+      "flow": 2421.9832,
+      "diff": -8876.2168,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "G3/G3+",
+      "excelRow": 760,
+      "excel": 6246.57,
+      "flow": 2404.1745,
+      "diff": -3842.3954999999996,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "bsc100S/MAX",
+      "excelRow": 762,
+      "excel": 156725.19,
+      "flow": 129966.6875,
+      "diff": -26758.502500000002,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "bsc200",
+      "excelRow": 763,
+      "excel": 54923.9,
+      "flow": 48797.91344999999,
+      "diff": -6125.986550000009,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "bsc200S",
+      "excelRow": 764,
+      "excel": 91770.77,
+      "flow": 105025.60315,
+      "diff": 13254.833149999991,
+      "records": 6
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 765,
+      "excel": 430324.28,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "bsc300T",
+      "excelRow": 766,
+      "excel": 282816.9,
+      "flow": 202411.27399999998,
+      "diff": -80405.62600000005,
+      "records": 5
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "bsc500",
+      "excelRow": 767,
+      "excel": 794165.7,
+      "flow": 614687.7672,
+      "diff": -179477.93279999995,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "Binavi",
+      "excelRow": 769,
+      "excel": 198522.3,
+      "flow": 200813.57919999998,
+      "diff": 2291.27919999999,
+      "records": 2
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "Binavi air",
+      "excelRow": 770,
+      "excel": 477524.52,
+      "flow": 493692.04495,
+      "diff": 16167.524949999992,
+      "records": 2
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "IGS800",
+      "excelRow": 771,
+      "excel": 253613.23,
+      "flow": 283984.55995,
+      "diff": 30371.329950000014,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "BC107",
+      "excelRow": 772,
+      "excel": 397.92,
+      "flow": 391.3897,
+      "diff": -6.530300000000011,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CS300",
+      "excelRow": 773,
+      "excel": 0,
+      "flow": 0.0,
+      "diff": 0.0,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CS600",
+      "excelRow": 774,
+      "excel": 66603.95,
+      "flow": 34392.81755,
+      "diff": -32211.132449999997,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CS500",
+      "excelRow": 775,
+      "excel": 0,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "G1",
+      "excelRow": 777,
+      "excel": 12524,
+      "flow": 10166.223600000001,
+      "diff": -2357.776399999999,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "M1",
+      "excelRow": 778,
+      "excel": 25826.82,
+      "flow": 70100.60005000001,
+      "diff": 44273.78005000001,
+      "records": 5
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "M2",
+      "excelRow": 779,
+      "excel": 9313.96,
+      "flow": 2934.3515500000003,
+      "diff": -6379.608449999999,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "M3",
+      "excelRow": 780,
+      "excel": 47546.7,
+      "flow": 29429.881,
+      "diff": -18116.818999999996,
+      "records": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "540",
+      "excelRow": 784,
+      "excel": 3398127.14,
+      "flow": 3019111.25425,
+      "diff": -379015.8857499999,
+      "records": 7
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "1050",
+      "excelRow": 788,
+      "excel": 6480.93,
+      "flow": 0.0,
+      "diff": -6480.93,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 790,
+      "excel": 346232,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 793,
+      "excel": 284787,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "AXO",
+      "excelRow": 795,
+      "excel": 31825.79,
+      "flow": 29942.584100000004,
+      "diff": -1883.2058999999972,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "Xcadey",
+      "excelRow": 796,
+      "excel": 52291.2,
+      "flow": 21161.556000000004,
+      "diff": -31129.643999999993,
+      "records": 2
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "PP5碳柄",
+      "excelRow": 797,
+      "excel": 343663.68,
+      "flow": 94266.53730000001,
+      "diff": -249397.14269999997,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "盘爪功率计",
+      "excelRow": 799,
+      "excel": 10432.8,
+      "flow": 8700.018600000001,
+      "diff": -1732.781399999998,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "功率计",
+      "excelRow": 801,
+      "excel": 1412.25,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 802,
+      "excel": 109847.3,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "VE200",
+      "excelRow": 742,
+      "excel": 46987.42,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "X2max",
+      "excelRow": 744,
+      "excel": 72481.28,
+      "flow": 66931.1201,
+      "diff": -5550.159899999999,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 757,
+      "excel": 219738.2,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 758,
+      "excel": 287338.64,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "G/G+",
+      "excelRow": 759,
+      "excel": 30567.43,
+      "flow": 21604.631100000002,
+      "diff": -8962.798899999998,
+      "records": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "G3/G3+",
+      "excelRow": 760,
+      "excel": 56104.41,
+      "flow": 66676.04060000001,
+      "diff": 10571.630600000004,
+      "records": 6
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "bsc100S/MAX",
+      "excelRow": 762,
+      "excel": 101889.12,
+      "flow": 104715.42379999999,
+      "diff": 2826.303799999994,
+      "records": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "bsc200",
+      "excelRow": 763,
+      "excel": 563634.05,
+      "flow": 87826.349,
+      "diff": -475807.70100000006,
+      "records": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "BC107",
+      "excelRow": 772,
+      "excel": 69338.4,
+      "flow": 3940.4092,
+      "diff": -65397.99079999999,
+      "records": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "CS300",
+      "excelRow": 773,
+      "excel": 382.87,
+      "flow": 0.0,
+      "diff": -382.87,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "CS600",
+      "excelRow": 774,
+      "excel": 42296.69,
+      "flow": 41508.397450000004,
+      "diff": -788.2925499999983,
+      "records": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "CS500",
+      "excelRow": 775,
+      "excel": 7116.06,
+      "flow": 1930.7710500000003,
+      "diff": -5185.28895,
+      "records": 2
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "G1",
+      "excelRow": 777,
+      "excel": null,
+      "flow": 0.0,
+      "diff": null,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "M1",
+      "excelRow": 778,
+      "excel": 16115.26,
+      "flow": 19165.57565,
+      "diff": 3050.3156499999986,
+      "records": 6
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "M2",
+      "excelRow": 779,
+      "excel": 12879.4,
+      "flow": 18835.0435,
+      "diff": 5955.6435,
+      "records": 2
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "M3",
+      "excelRow": 780,
+      "excel": 15921.9,
+      "flow": 177.6853,
+      "diff": -15744.2147,
+      "records": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 793,
+      "excel": 305994.04,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "PP5铝柄",
+      "excelRow": 798,
+      "excel": 150977.97,
+      "flow": 256798.70905,
+      "diff": 105820.73905,
+      "records": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "盘爪功率计",
+      "excelRow": 799,
+      "excel": null,
+      "flow": 4209.88295,
+      "diff": null,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "T500",
+      "excelRow": 805,
+      "excel": 4680,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "VE200",
+      "excelRow": 809,
+      "excel": 75543,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "VE300",
+      "excelRow": 810,
+      "excel": 32184,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "X2max",
+      "excelRow": 812,
+      "excel": 1608398.2,
+      "flow": 500474.9503,
+      "diff": -1107923.2497,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "XXpro",
+      "excelRow": 813,
+      "excel": 1267864.15,
+      "flow": 1192499.9430500001,
+      "diff": -75364.20694999979,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "T2",
+      "excelRow": 814,
+      "excel": 147686.18,
+      "flow": 26978.8415,
+      "diff": -120707.3385,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "R200",
+      "excelRow": 816,
+      "excel": 434840.22,
+      "flow": 426516.3565,
+      "diff": -8323.863499999978,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "T2H",
+      "excelRow": 817,
+      "excel": 38022.18,
+      "flow": 37398.270000000004,
+      "diff": -623.9099999999962,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 819,
+      "excel": 38650,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 820,
+      "excel": 75470,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 821,
+      "excel": 92450,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CC600",
+      "excelRow": 824,
+      "excel": 3184,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 825,
+      "excel": 368766,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 826,
+      "excel": 244888,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "G/G+",
+      "excelRow": 827,
+      "excel": 17329.52,
+      "flow": 14088.22155,
+      "diff": -3241.2984500000002,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "G3/G3+",
+      "excelRow": 828,
+      "excel": 7061.34,
+      "flow": 5342.610000000001,
+      "diff": -1718.7299999999996,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "bsc100S/MAX",
+      "excelRow": 830,
+      "excel": 71341.81,
+      "flow": 46084.89859999999,
+      "diff": -25256.911400000005,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "bsc200",
+      "excelRow": 831,
+      "excel": 44310.95,
+      "flow": 34112.29705000001,
+      "diff": -10198.652949999989,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "bsc200S",
+      "excelRow": 832,
+      "excel": 78067.51,
+      "flow": 71391.12825,
+      "diff": -6676.3817500000005,
+      "records": 6
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 833,
+      "excel": 361778.62,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "bsc300T",
+      "excelRow": 834,
+      "excel": 325602.99,
+      "flow": 141634.3318,
+      "diff": -183968.65819999998,
+      "records": 5
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "bsc500",
+      "excelRow": 835,
+      "excel": 236438.02,
+      "flow": 51109.630000000005,
+      "diff": -185328.38999999998,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "Binavi",
+      "excelRow": 837,
+      "excel": 20103.73,
+      "flow": 19502.1333,
+      "diff": -601.5966999999982,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "Binavi air",
+      "excelRow": 838,
+      "excel": 74233.7,
+      "flow": 69185.72830000002,
+      "diff": -5047.97169999998,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "IGS800",
+      "excelRow": 839,
+      "excel": 156969.82,
+      "flow": 155678.7011,
+      "diff": -1291.1189000000013,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "BC107",
+      "excelRow": 840,
+      "excel": 405.14,
+      "flow": 217.05190000000002,
+      "diff": -188.08809999999997,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CS300",
+      "excelRow": 841,
+      "excel": null,
+      "flow": 0.0,
+      "diff": null,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CS600",
+      "excelRow": 842,
+      "excel": 54173.6,
+      "flow": 52819.733850000004,
+      "diff": -1353.8661499999944,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CS500",
+      "excelRow": 843,
+      "excel": null,
+      "flow": 0.0,
+      "diff": null,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "G1",
+      "excelRow": 845,
+      "excel": 5916,
+      "flow": 4146.7491,
+      "diff": -1769.2509,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "M1",
+      "excelRow": 846,
+      "excel": 19134.34,
+      "flow": 7825.3838,
+      "diff": -11308.9562,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "M2",
+      "excelRow": 847,
+      "excel": 4581.13,
+      "flow": 1231.94695,
+      "diff": -3349.18305,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "M3",
+      "excelRow": 848,
+      "excel": 21924.68,
+      "flow": 9359.7439,
+      "diff": -12564.9361,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "540",
+      "excelRow": 852,
+      "excel": 1056058.5,
+      "flow": 1011336.8583500001,
+      "diff": -44721.64164999989,
+      "records": 7
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "1050",
+      "excelRow": 856,
+      "excel": 9772.24,
+      "flow": 4805.938800000001,
+      "diff": -4966.301199999999,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 858,
+      "excel": 203780,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "TEO-P515",
+      "excelRow": 859,
+      "excel": 17580,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 861,
+      "excel": 273132,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "AXO",
+      "excelRow": 863,
+      "excel": 18417.41,
+      "flow": 16468.360999999997,
+      "diff": -1949.0490000000027,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "Xcadey",
+      "excelRow": 864,
+      "excel": 78814.64,
+      "flow": 33180.62085,
+      "diff": -45634.01915,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "PP5碳柄",
+      "excelRow": 865,
+      "excel": 23272.08,
+      "flow": 51205.1007,
+      "diff": 27933.0207,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "盘爪功率计",
+      "excelRow": 867,
+      "excel": 11083.52,
+      "flow": 8763.755000000001,
+      "diff": -2319.7649999999994,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "功率计(带曲柄)",
+      "excelRow": 868,
+      "excel": 3048.56,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 870,
+      "excel": 165155.12,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "VE200",
+      "excelRow": 809,
+      "excel": 31083,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "VE300",
+      "excelRow": 810,
+      "excel": 1936,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "X2max",
+      "excelRow": 812,
+      "excel": 11264.97,
+      "flow": 9705.8754,
+      "diff": -1559.0945999999985,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CC600",
+      "excelRow": 824,
+      "excel": 52259,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 825,
+      "excel": 101857,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 826,
+      "excel": 260783,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "G/G+",
+      "excelRow": 827,
+      "excel": 41991.79,
+      "flow": 6609.90655,
+      "diff": -35381.88345,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "G3/G3+",
+      "excelRow": 828,
+      "excel": 51354.76,
+      "flow": 38820.08715,
+      "diff": -12534.672850000003,
+      "records": 6
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "bsc100S/MAX",
+      "excelRow": 830,
+      "excel": 63317.36,
+      "flow": 60835.92515,
+      "diff": -2481.434849999998,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "bsc200",
+      "excelRow": 831,
+      "excel": 863088.82,
+      "flow": 67645.00795,
+      "diff": -795443.81205,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "BC107",
+      "excelRow": 840,
+      "excel": 54192.1,
+      "flow": 4060.7852999999996,
+      "diff": -50131.3147,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CS300",
+      "excelRow": 841,
+      "excel": 384.03,
+      "flow": 0.0,
+      "diff": -384.03,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CS600",
+      "excelRow": 842,
+      "excel": null,
+      "flow": 31687.033300000003,
+      "diff": null,
+      "records": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CS500",
+      "excelRow": 843,
+      "excel": 8500.74,
+      "flow": 1087.2010500000001,
+      "diff": -7413.53895,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "G1",
+      "excelRow": 845,
+      "excel": null,
+      "flow": 0.0,
+      "diff": null,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "M1",
+      "excelRow": 846,
+      "excel": 6520.49,
+      "flow": 5933.04205,
+      "diff": -587.4479499999998,
+      "records": 5
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "M2",
+      "excelRow": 847,
+      "excel": 9963.37,
+      "flow": 10041.0271,
+      "diff": 77.65709999999854,
+      "records": 2
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "M3",
+      "excelRow": 848,
+      "excel": 20631.98,
+      "flow": 4445.4800000000005,
+      "diff": -16186.5,
+      "records": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 861,
+      "excel": 256428,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "PP5铝柄",
+      "excelRow": 866,
+      "excel": 110990.24,
+      "flow": 96394.87779999999,
+      "diff": -14595.362200000018,
+      "records": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "盘爪功率计",
+      "excelRow": 867,
+      "excel": 5187.37,
+      "flow": 3196.8625,
+      "diff": -1990.5074999999997,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "T500",
+      "excelRow": 872,
+      "excel": 4692.95,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "VE200",
+      "excelRow": 876,
+      "excel": 154781,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "VE300",
+      "excelRow": 877,
+      "excel": 54997,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "X2max",
+      "excelRow": 879,
+      "excel": 1734198.39,
+      "flow": 399244.4079,
+      "diff": -1334953.9821,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "XXpro",
+      "excelRow": 880,
+      "excel": 2319859.31,
+      "flow": 2284646.8573499997,
+      "diff": -35212.45265000034,
+      "records": 4
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "T2",
+      "excelRow": 881,
+      "excel": 148620.08,
+      "flow": 35822.60175,
+      "diff": -112797.47824999999,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "R200",
+      "excelRow": 883,
+      "excel": 601887.01,
+      "flow": 571290.1077,
+      "diff": -30596.902299999958,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "T2H",
+      "excelRow": 884,
+      "excel": 48827.53,
+      "flow": 53362.497500000005,
+      "diff": 4534.967500000006,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 886,
+      "excel": 43871.93,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 887,
+      "excel": 68045.24,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 888,
+      "excel": 95744.43,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 892,
+      "excel": 271359,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 893,
+      "excel": 139912,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "G/G+",
+      "excelRow": 894,
+      "excel": 8331.5,
+      "flow": 0.0,
+      "diff": -8331.5,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "G3/G3+",
+      "excelRow": 895,
+      "excel": 912.64,
+      "flow": 1068.522,
+      "diff": 155.88199999999995,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "bsc100S/MAX",
+      "excelRow": 897,
+      "excel": 78875.76,
+      "flow": 52112.2732,
+      "diff": -26763.48679999999,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "bsc200",
+      "excelRow": 898,
+      "excel": 21718.17,
+      "flow": 10798.43245,
+      "diff": -10919.737549999998,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "bsc200S",
+      "excelRow": 899,
+      "excel": 28893.97,
+      "flow": 32403.19745,
+      "diff": 3509.2274499999985,
+      "records": 6
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 900,
+      "excel": 224883.38,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "bsc300T",
+      "excelRow": 901,
+      "excel": 211186.27,
+      "flow": 8563.641450000001,
+      "diff": -202622.62855,
+      "records": 5
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "bsc500",
+      "excelRow": 902,
+      "excel": 62494.75,
+      "flow": 31473.195,
+      "diff": -31021.555,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "Binavi",
+      "excelRow": 904,
+      "excel": 54328.44,
+      "flow": 82940.40495,
+      "diff": 28611.964949999994,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "Binavi air",
+      "excelRow": 905,
+      "excel": 60354.56,
+      "flow": 70892.08295000001,
+      "diff": 10537.522950000013,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "IGS800",
+      "excelRow": 906,
+      "excel": 54488.72,
+      "flow": 69653.64185000001,
+      "diff": 15164.921850000013,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "BC107",
+      "excelRow": 907,
+      "excel": 184.53,
+      "flow": 0.0,
+      "diff": -184.53,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "CS600",
+      "excelRow": 909,
+      "excel": 60670.65,
+      "flow": 34881.3517,
+      "diff": -25789.298300000002,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "G1",
+      "excelRow": 912,
+      "excel": 4174.14,
+      "flow": 2646.8013000000005,
+      "diff": -1527.3386999999998,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "M1",
+      "excelRow": 913,
+      "excel": 6560.92,
+      "flow": 4118.4962,
+      "diff": -2442.4238000000005,
+      "records": 4
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "M2",
+      "excelRow": 914,
+      "excel": 4786.66,
+      "flow": 1321.7269000000001,
+      "diff": -3464.9330999999997,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "M3",
+      "excelRow": 915,
+      "excel": 24352.42,
+      "flow": 10525.075600000002,
+      "diff": -13827.344399999996,
+      "records": 4
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "540",
+      "excelRow": 919,
+      "excel": 1076188.62,
+      "flow": 956142.4080000002,
+      "diff": -120046.21199999994,
+      "records": 6
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 925,
+      "excel": 179434.7,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "TEO-P515",
+      "excelRow": 926,
+      "excel": 10900.53,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 928,
+      "excel": 180812,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "AXO",
+      "excelRow": 930,
+      "excel": 15445.8,
+      "flow": 15499.7284,
+      "diff": 53.92840000000069,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "Xcadey",
+      "excelRow": 931,
+      "excel": null,
+      "flow": 39102.0136,
+      "diff": null,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "PP5碳柄",
+      "excelRow": 932,
+      "excel": 66089.86,
+      "flow": 64130.73550000001,
+      "diff": -1959.1244999999908,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "盘爪功率计",
+      "excelRow": 934,
+      "excel": null,
+      "flow": 6453.3105000000005,
+      "diff": null,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 937,
+      "excel": 71985.34,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "VE200",
+      "excelRow": 876,
+      "excel": 227295,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "VE300",
+      "excelRow": 877,
+      "excel": 8360,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "X2max",
+      "excelRow": 879,
+      "excel": 67875.56,
+      "flow": 34028.4087,
+      "diff": -33847.1513,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CC600",
+      "excelRow": 891,
+      "excel": 6006,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 892,
+      "excel": 123084,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 893,
+      "excel": 285178,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "G/G+",
+      "excelRow": 894,
+      "excel": 30898.35,
+      "flow": 8974.1119,
+      "diff": -21924.2381,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "G3/G3+",
+      "excelRow": 895,
+      "excel": 26241.48,
+      "flow": 11995.900150000001,
+      "diff": -14245.579849999998,
+      "records": 6
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "bsc100S/MAX",
+      "excelRow": 897,
+      "excel": 16104.27,
+      "flow": 16889.6104,
+      "diff": 785.340400000001,
+      "records": 4
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "bsc200",
+      "excelRow": 898,
+      "excel": 521528.21,
+      "flow": 163077.6134,
+      "diff": -358450.59660000005,
+      "records": 4
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "bsc200S",
+      "excelRow": 899,
+      "excel": 2339.8,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "BC107",
+      "excelRow": 907,
+      "excel": 38965.51,
+      "flow": 4920.155500000001,
+      "diff": -34045.3545,
+      "records": 4
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CS300",
+      "excelRow": 908,
+      "excel": 1005.63,
+      "flow": 585.2769000000001,
+      "diff": -420.3530999999999,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CS600",
+      "excelRow": 909,
+      "excel": 11612.42,
+      "flow": 13371.45485,
+      "diff": 1759.03485,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CS500",
+      "excelRow": 910,
+      "excel": 2021.18,
+      "flow": 322.23035000000004,
+      "diff": -1698.94965,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "M1",
+      "excelRow": 913,
+      "excel": 6019.95,
+      "flow": 9123.20955,
+      "diff": 3103.2595499999998,
+      "records": 6
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "M2",
+      "excelRow": 914,
+      "excel": 8701.86,
+      "flow": 10237.056700000001,
+      "diff": 1535.1967000000004,
+      "records": 2
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "M3",
+      "excelRow": 915,
+      "excel": 18377.99,
+      "flow": 9253.159500000002,
+      "diff": -9124.8305,
+      "records": 1
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 928,
+      "excel": 305203,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "PP5铝柄",
+      "excelRow": 933,
+      "excel": 81279.48,
+      "flow": 91390.43225,
+      "diff": 10110.952250000002,
+      "records": 3
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "盘爪功率计",
+      "excelRow": 934,
+      "excel": 1139.71,
+      "flow": 0.0,
+      "diff": -1139.71,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "VE200 KEY",
+      "excelRow": 943,
+      "excel": 509455,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "VE300",
+      "excelRow": 945,
+      "excel": 211281,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "X2max",
+      "excelRow": 947,
+      "excel": 6899482.47,
+      "flow": 2781330.9647500003,
+      "diff": -4118151.5052499995,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "XXpro",
+      "excelRow": 948,
+      "excel": 3477637.49,
+      "flow": 3610577.0791999996,
+      "diff": 132939.58919999935,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "T2",
+      "excelRow": 949,
+      "excel": 1058303.62,
+      "flow": 559125.8283,
+      "diff": -499177.79170000006,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "R200",
+      "excelRow": 951,
+      "excel": 259223.37,
+      "flow": 512881.18700000003,
+      "diff": 253657.81700000004,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "T2H",
+      "excelRow": 952,
+      "excel": 82972.43,
+      "flow": 111887.50950000001,
+      "diff": 28915.07950000002,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 954,
+      "excel": 60886.26,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 955,
+      "excel": 115090.53,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 956,
+      "excel": 212821.35,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 960,
+      "excel": 359561,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 961,
+      "excel": 257054,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "G3/G3+",
+      "excelRow": 963,
+      "excel": 1204.24,
+      "flow": 689.25025,
+      "diff": -514.98975,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "bsc100S/MAX",
+      "excelRow": 965,
+      "excel": 189530.81,
+      "flow": 117231.1907,
+      "diff": -72299.61929999999,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "bsc200",
+      "excelRow": 966,
+      "excel": 14391.84,
+      "flow": 6100.617899999999,
+      "diff": -8291.2221,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "bsc200S",
+      "excelRow": 967,
+      "excel": 229482.06,
+      "flow": 194580.9359,
+      "diff": -34901.124099999986,
+      "records": 6
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 968,
+      "excel": 237768.83,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "bsc300T",
+      "excelRow": 969,
+      "excel": 252083.38,
+      "flow": 26728.314600000005,
+      "diff": -225355.0654,
+      "records": 5
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "bsc500",
+      "excelRow": 970,
+      "excel": 220611.78,
+      "flow": 228734.94280000002,
+      "diff": 8123.16280000002,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "Binavi",
+      "excelRow": 972,
+      "excel": 337903.26,
+      "flow": 288556.91020000004,
+      "diff": -49346.34979999997,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "Binavi air",
+      "excelRow": 973,
+      "excel": 804627.57,
+      "flow": 656070.7673,
+      "diff": -148556.8027,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "IGS800",
+      "excelRow": 974,
+      "excel": 194082.1,
+      "flow": 132028.14495,
+      "diff": -62053.95505000002,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "BC107",
+      "excelRow": 975,
+      "excel": 545.58,
+      "flow": 181.50145,
+      "diff": -364.07855000000006,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "CS600",
+      "excelRow": 977,
+      "excel": 97326.37,
+      "flow": 42940.9266,
+      "diff": -54385.4434,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "CS500",
+      "excelRow": 978,
+      "excel": null,
+      "flow": 0.0,
+      "diff": null,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "G1",
+      "excelRow": 980,
+      "excel": 941.76,
+      "flow": 2024.5680000000002,
+      "diff": 1082.8080000000002,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "M1",
+      "excelRow": 981,
+      "excel": 12431.68,
+      "flow": 8635.545750000001,
+      "diff": -3796.134249999999,
+      "records": 4
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "M2",
+      "excelRow": 982,
+      "excel": 2995.21,
+      "flow": 1299.6334000000002,
+      "diff": -1695.5765999999999,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "M3",
+      "excelRow": 983,
+      "excel": 42761.75,
+      "flow": 26502.492250000003,
+      "diff": -16259.257749999997,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "540",
+      "excelRow": 987,
+      "excel": 1775010.51,
+      "flow": 1725387.0621,
+      "diff": -49623.44790000003,
+      "records": 7
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 993,
+      "excel": 611907.13,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "TEO-P515",
+      "excelRow": 994,
+      "excel": 46167.35,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 996,
+      "excel": 323235,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "AXO",
+      "excelRow": 998,
+      "excel": 27177.64,
+      "flow": 18308.6826,
+      "diff": -8868.9574,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "Xcadey",
+      "excelRow": 999,
+      "excel": 53832.98,
+      "flow": 42337.5732,
+      "diff": -11495.406800000004,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "PP5碳柄",
+      "excelRow": 1000,
+      "excel": 346622.48,
+      "flow": 318035.86555000005,
+      "diff": -28586.614449999935,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "盘爪功率计",
+      "excelRow": 1002,
+      "excel": 25863.84,
+      "flow": 21947.2812,
+      "diff": -3916.558799999999,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 1005,
+      "excel": 88581.28,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "VE200 KEY",
+      "excelRow": 943,
+      "excel": 757997.31,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "VE300",
+      "excelRow": 945,
+      "excel": 22110.43,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "X2max",
+      "excelRow": 947,
+      "excel": 726315.56,
+      "flow": 170161.1912,
+      "diff": -556154.3688,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CC600",
+      "excelRow": 959,
+      "excel": 4843.36,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 960,
+      "excel": 171040.71,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 961,
+      "excel": 408927.43,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "G/G+",
+      "excelRow": 962,
+      "excel": 34733.41,
+      "flow": 21282.668550000002,
+      "diff": -13450.741450000001,
+      "records": 4
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "G3/G3+",
+      "excelRow": 963,
+      "excel": 64275.06,
+      "flow": 35133.619300000006,
+      "diff": -29141.440699999992,
+      "records": 6
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "bsc100S/MAX",
+      "excelRow": 965,
+      "excel": 70997.47,
+      "flow": 57041.4,
+      "diff": -13956.07,
+      "records": 4
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "bsc200",
+      "excelRow": 966,
+      "excel": 739541.53,
+      "flow": 164557.744,
+      "diff": -574983.7860000001,
+      "records": 4
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "bsc200S",
+      "excelRow": 967,
+      "excel": 987.44,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "BC107",
+      "excelRow": 975,
+      "excel": 85118.01,
+      "flow": 9169.8737,
+      "diff": -75948.1363,
+      "records": 4
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CS300",
+      "excelRow": 976,
+      "excel": 577.44,
+      "flow": 0.0,
+      "diff": -577.44,
+      "records": 3
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CS600",
+      "excelRow": 977,
+      "excel": 16715.41,
+      "flow": 14575.34975,
+      "diff": -2140.0602500000005,
+      "records": 4
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CS500",
+      "excelRow": 978,
+      "excel": 9114.2,
+      "flow": 4013.3846999999996,
+      "diff": -5100.815300000001,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "M1",
+      "excelRow": 981,
+      "excel": 8134.63,
+      "flow": 5900.3035,
+      "diff": -2234.3265,
+      "records": 6
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "M2",
+      "excelRow": 982,
+      "excel": 13352.05,
+      "flow": 24667.058000000005,
+      "diff": 11315.008000000005,
+      "records": 2
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "M3",
+      "excelRow": 983,
+      "excel": 2895.48,
+      "flow": 577.6446000000001,
+      "diff": -2317.8354,
+      "records": 1
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 996,
+      "excel": 321493.35,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "PP5铝柄",
+      "excelRow": 1001,
+      "excel": 400640.94,
+      "flow": 338602.8386,
+      "diff": -62038.101399999985,
+      "records": 3
+    }
+  ],
+  "missing": [
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "T500",
+      "excelRow": 738,
+      "excel": 9506,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "VE200",
+      "excelRow": 742,
+      "excel": 54540,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "T3",
+      "excelRow": 747,
+      "excel": 8939.55,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 751,
+      "excel": 57769,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 752,
+      "excel": 130928,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 753,
+      "excel": 193014,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CC600",
+      "excelRow": 756,
+      "excel": 38073,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 757,
+      "excel": 402469,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 758,
+      "excel": 224342,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 765,
+      "excel": 430324.28,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "CS500",
+      "excelRow": 775,
+      "excel": 0,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 790,
+      "excel": 346232,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 793,
+      "excel": 284787,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "功率计",
+      "excelRow": 801,
+      "excel": 1412.25,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 802,
+      "excel": 109847.3,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "VE200",
+      "excelRow": 742,
+      "excel": 46987.42,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 757,
+      "excel": 219738.2,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 758,
+      "excel": 287338.64,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-08",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 793,
+      "excel": 305994.04,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "T500",
+      "excelRow": 805,
+      "excel": 4680,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "VE200",
+      "excelRow": 809,
+      "excel": 75543,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "VE300",
+      "excelRow": 810,
+      "excel": 32184,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 819,
+      "excel": 38650,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 820,
+      "excel": 75470,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 821,
+      "excel": 92450,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CC600",
+      "excelRow": 824,
+      "excel": 3184,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 825,
+      "excel": 368766,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 826,
+      "excel": 244888,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 833,
+      "excel": 361778.62,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 858,
+      "excel": 203780,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "TEO-P515",
+      "excelRow": 859,
+      "excel": 17580,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 861,
+      "excel": 273132,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "功率计(带曲柄)",
+      "excelRow": 868,
+      "excel": 3048.56,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 870,
+      "excel": 165155.12,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "VE200",
+      "excelRow": 809,
+      "excel": 31083,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "VE300",
+      "excelRow": 810,
+      "excel": 1936,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CC600",
+      "excelRow": 824,
+      "excel": 52259,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 825,
+      "excel": 101857,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 826,
+      "excel": 260783,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-09",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 861,
+      "excel": 256428,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "T500",
+      "excelRow": 872,
+      "excel": 4692.95,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "VE200",
+      "excelRow": 876,
+      "excel": 154781,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "VE300",
+      "excelRow": 877,
+      "excel": 54997,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 886,
+      "excel": 43871.93,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 887,
+      "excel": 68045.24,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 888,
+      "excel": 95744.43,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 892,
+      "excel": 271359,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 893,
+      "excel": 139912,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 900,
+      "excel": 224883.38,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 925,
+      "excel": 179434.7,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "TEO-P515",
+      "excelRow": 926,
+      "excel": 10900.53,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 928,
+      "excel": 180812,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 937,
+      "excel": 71985.34,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "VE200",
+      "excelRow": 876,
+      "excel": 227295,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "VE300",
+      "excelRow": 877,
+      "excel": 8360,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CC600",
+      "excelRow": 891,
+      "excel": 6006,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 892,
+      "excel": 123084,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 893,
+      "excel": 285178,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "bsc200S",
+      "excelRow": 899,
+      "excel": 2339.8,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-10",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 928,
+      "excel": 305203,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "VE200 KEY",
+      "excelRow": 943,
+      "excel": 509455,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "VE300",
+      "excelRow": 945,
+      "excel": 211281,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "C506SE",
+      "excelRow": 954,
+      "excel": 60886.26,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "C506",
+      "excelRow": 955,
+      "excel": 115090.53,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "C606V2",
+      "excelRow": 956,
+      "excel": 212821.35,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "CC700",
+      "excelRow": 960,
+      "excel": 359561,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "CC700PRO",
+      "excelRow": 961,
+      "excel": 257054,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "bsc300",
+      "excelRow": 968,
+      "excel": 237768.83,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "PES-P515",
+      "excelRow": 993,
+      "excel": 611907.13,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "TEO-P515",
+      "excelRow": 994,
+      "excel": 46167.35,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "PM500",
+      "excelRow": 996,
+      "excel": 323235,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "pop",
+      "product": "AS2",
+      "excelRow": 1005,
+      "excel": 88581.28,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "VE200 KEY",
+      "excelRow": 943,
+      "excel": 757997.31,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "VE300",
+      "excelRow": 945,
+      "excel": 22110.43,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CC600",
+      "excelRow": 959,
+      "excel": 4843.36,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CC700",
+      "excelRow": 960,
+      "excel": 171040.71,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "CC700PRO",
+      "excelRow": 961,
+      "excel": 408927.43,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "bsc200S",
+      "excelRow": 967,
+      "excel": 987.44,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    },
+    {
+      "month": "2026-11",
+      "kind": "托管",
+      "product": "PM500",
+      "excelRow": 996,
+      "excel": 321493.35,
+      "flow": null,
+      "diff": null,
+      "records": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "month": "2026-11",
+  "repairRunId": "7f80fc01-e519-4440-b9d7-0a8c97d0bdd0",
+  "verifiedDetails": 146,
+  "verifiedSummaries": 33,
+  "qty": 14295,
+  "amount": 18168003.309949998,
+  "summaryFields": [
+    "销量",
+    "客单价",
+    "销额预估"
+  ],
+  "source": "persisted detail rows after extraction"
+}

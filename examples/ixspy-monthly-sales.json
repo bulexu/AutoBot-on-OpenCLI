@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "ixspy-aliexpress-monthly-sales",
-    "version": "1.2.5",
+    "version": "1.3.1",
     "schemaVersion": 1,
     "inputs": [
       {
@@ -23,131 +23,193 @@
     "endpoints": [
       {
         "method": "POST",
-        "origin": "https://open.ixspy.com",
-        "path": "/api/v1/aliexpress/product-trend-data"
+        "origin": "https://meta.magene.cn",
+        "path": "/mcp"
       },
       {
         "method": "POST",
-        "origin": "https://meta.magene.cn",
-        "path": "/mcp"
+        "origin": "https://ixspy.com",
+        "path": "/goods-chart"
       }
     ]
   },
   "workflow": {
     "steps": [
       {
-        "id": "fxRequest",
-        "op": "records.transform",
-        "sources": [],
-        "expression": "{\"records\":[{}]}"
-      },
-      {
-        "id": "fxCall",
-        "op": "http.read",
-        "url": "https://meta.magene.cn/mcp",
-        "method": "POST",
-        "readOnly": true,
-        "mcpSession": true,
-        "from": "fxRequest",
-        "recordsPath": "$",
-        "responseMode": "exchange",
-        "body": {
-          "jsonrpc": "2.0",
-          "id": 1,
-          "method": "tools/call",
-          "params": {
-            "name": "today_fxrate",
-            "arguments": {
-              "fromcoin": "USD",
-              "tocoin": "CNY"
-            }
-          }
-        }
-      },
-      {
-        "id": "fx",
-        "op": "records.transform",
-        "sources": ["fxCall"],
-        "expression": "(\n$r := sources.fxCall[0].response.result;\n$d := $r.structuredContent ?? $parseJSON($r.content[0].text);\n$assert($not($r.isError) and $d.code=0 and $d.data.fromcoin=\"USD\" and $d.data.tocoin=\"CNY\",\"汇率查询失败\");\n$rate := $number($d.data.money);\n$assert($rate>0,\"汇率无效\");\n{\"records\":[{\"rate\":$rate,\"date\":$d.data.date}]}\n)"
-      },
-      {
-        "id": "products",
-        "op": "bitable.read",
-        "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
-        "table": "tblNN4aRZJANz4Ad",
-        "view": "vew5FToYu9"
-      },
-      {
-        "id": "candidates",
-        "op": "records.transform",
-        "sources": ["products"],
-        "expression": "(\n$m := inputs.month;\n$start := $m & \"-01\";\n$baseline := $fromMillis($toMillis($start & \"T00:00:00Z\") - 86400000,\"[Y0001]-[M01]-[D01]\");\n$y := $number($substring($m,0,4)); $n := $number($substring($m,5,2));\n$days := $n=2 ? ($y%400=0 or ($y%4=0 and $y%100!=0) ? 29:28) : ($n in [4,6,9,11] ? 30:31);\n$end := $m & \"-\" & $string($days);\n$today := $fromMillis($millis()+28800000,\"[Y0001]-[M01]-[D01]\");\n$assert($start <= $today,\"月份不能晚于当前月份\");\n$end := $end > $today ? $today : $end;\n$rows := sources.products[监控状态=\"监控中\"].(\n $p := $; $group := $string([产品名,产品线,公司]);\n $assert($boolean(产品名) and $boolean(产品线) and $boolean(公司),\"竞品缺少产品分组字段\");\n $ids := $split(产品ID ?? \"\",/[,，、;；\\s]+/)[$!=\"\"];\n $count($ids)=0 ? {\"group\":$group,\"warning\":$group & \"：缺少产品 ID\"} :\n $ids.($id := $; \n $contains($id,/^[1-9][0-9]{0,15}$/) ? {\"idText\":$id,\"product_id\":$number($id),\"product\":$p.产品名,\"group\":$group,\"start_date\":$baseline,\"end_date\":$end} : {\"group\":$group,\"warning\":$group & \"：产品 ID 无效 \" & $id})\n);\n$valid := $rows[$exists(product_id)];\n$unique := $map($distinct($valid.idText),function($id){(\n $matches := $valid[idText=$id];\n $count($distinct($matches.group))=1 ? $matches[0] : $map($distinct($matches.group),function($g){{\"group\":$g,\"warning\":$id & \"：同一商品归属多个产品组，已跳过\"}})\n)});\n{\"records\":$reduce([$unique,$rows[$exists(warning)]],function($a,$b){$append($a,$b)},[])}\n)"
-      },
-      {
-        "id": "requests",
-        "op": "records.transform",
-        "sources": ["candidates"],
-        "expression": "{\"records\":[sources.candidates[$exists(product_id)]]}"
-      },
-      {
-        "id": "trends",
-        "op": "http.read",
-        "url": "https://open.ixspy.com/api/v1/aliexpress/product-trend-data",
-        "method": "POST",
-        "readOnly": true,
-        "headers": {
-          "authorization": "{{secret.ixspy-authorization}}"
+        "id": "ixspy-web",
+        "op": "script.run",
+        "entry": "scripts/worker.mjs",
+        "sourceDirectory": "ixspy-flow",
+        "argv": {
+          "month": "month",
+          "requestIntervalMs": "requestIntervalMs"
         },
-        "from": "requests",
-        "bind": {
-          "body": {
-            "product_id": "product_id",
-            "start_date": "start_date",
-            "end_date": "end_date"
+        "credentials": [
+          {
+            "name": "lark-app-id",
+            "label": "飞书 App ID",
+            "origin": "https://open.feishu.cn"
+          },
+          {
+            "name": "lark-app-secret",
+            "label": "飞书 App Secret",
+            "origin": "https://open.feishu.cn"
+          }
+        ],
+        "env": {
+          "IXSPY_LARK_APP_ID": {
+            "credential": "lark-app-id"
+          },
+          "IXSPY_LARK_APP_SECRET": {
+            "credential": "lark-app-secret"
           }
         },
-        "recordsPath": "$",
-        "responseMode": "exchange",
-        "intervalParameter": "requestIntervalMs",
-        "stopWhen": {
-          "path": "error.code",
-          "value": 5024,
-          "message": "ixspy 积分已耗尽（5024），已停止本次后续请求，请补充套餐或个人积分后重跑"
+        "config": {
+          "manifest": {
+            "id": "ixspy-aliexpress-monthly-sales",
+            "version": "1.3.1",
+            "schemaVersion": 1,
+            "inputs": [
+              {
+                "key": "month",
+                "label": "抓取月份",
+                "type": "month",
+                "required": true,
+                "defaultSource": "previousMonth"
+              },
+              {
+                "key": "requestIntervalMs",
+                "label": "请求间隔（毫秒）",
+                "type": "number",
+                "default": 1000,
+                "min": 0,
+                "max": 10000
+              }
+            ],
+            "endpoints": [
+              {
+                "method": "POST",
+                "origin": "https://meta.magene.cn",
+                "path": "/mcp"
+              },
+              {
+                "method": "POST",
+                "origin": "https://ixspy.com",
+                "path": "/goods-chart"
+              }
+            ]
+          },
+          "workflow": {
+            "steps": [
+              {
+                "id": "fxRequest",
+                "op": "records.transform",
+                "sources": [],
+                "expression": "{\"records\":[{}]}"
+              },
+              {
+                "id": "fxCall",
+                "op": "http.read",
+                "url": "https://meta.magene.cn/mcp",
+                "method": "POST",
+                "readOnly": true,
+                "mcpSession": true,
+                "from": "fxRequest",
+                "recordsPath": "$",
+                "responseMode": "exchange",
+                "body": {
+                  "jsonrpc": "2.0",
+                  "id": 1,
+                  "method": "tools/call",
+                  "params": {
+                    "name": "today_fxrate",
+                    "arguments": {
+                      "fromcoin": "USD",
+                      "tocoin": "CNY"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "fx",
+                "op": "records.transform",
+                "sources": ["fxCall"],
+                "expression": "(\n$r := sources.fxCall[0].response.result;\n$d := $r.structuredContent ?? $parseJSON($r.content[0].text);\n$assert($not($r.isError) and $d.code=0 and $d.data.fromcoin=\"USD\" and $d.data.tocoin=\"CNY\",\"汇率查询失败\");\n$rate := $number($d.data.money);\n$assert($rate>0,\"汇率无效\");\n{\"records\":[{\"rate\":$rate,\"date\":$d.data.date}]}\n)"
+              },
+              {
+                "id": "products",
+                "op": "bitable.read",
+                "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
+                "table": "tblNN4aRZJANz4Ad",
+                "view": "vew5FToYu9"
+              },
+              {
+                "id": "candidates",
+                "op": "records.transform",
+                "sources": ["products"],
+                "expression": "(\n$m := inputs.month;\n$start := $m & \"-01\";\n$baseline := $fromMillis($toMillis($start & \"T00:00:00Z\") - 86400000,\"[Y0001]-[M01]-[D01]\");\n$y := $number($substring($m,0,4)); $n := $number($substring($m,5,2));\n$days := $n=2 ? ($y%400=0 or ($y%4=0 and $y%100!=0) ? 29:28) : ($n in [4,6,9,11] ? 30:31);\n$end := $m & \"-\" & $string($days);\n$today := $fromMillis($millis()+28800000,\"[Y0001]-[M01]-[D01]\");\n$assert($start <= $today,\"月份不能晚于当前月份\");\n$end := $end > $today ? $today : $end;\n$rows := sources.products[监控状态=\"监控中\"].(\n $p := $; $group := $string([产品名,产品线,公司]);\n $assert($boolean(产品名) and $boolean(产品线) and $boolean(公司),\"竞品缺少产品分组字段\");\n $ids := $split($type(产品ID)=\"string\" ? 产品ID : \"\",/[,，、;；\\s]+/)[$!=\"\"];\n $count($ids)=0 ? {\"group\":$group,\"warning\":$group & \"：缺少产品 ID\"} :\n $ids.($id := $; \n $contains($id,/^[1-9][0-9]{0,15}$/) ? {\"idText\":$id,\"product_id\":$number($id),\"product\":$p.产品名,\"group\":$group,\"start_date\":$baseline,\"end_date\":$end} : {\"group\":$group,\"warning\":$group & \"：产品 ID 无效 \" & $id})\n);\n$valid := $rows[$exists(product_id)];\n$unique := $map($distinct($valid.idText),function($id){(\n $matches := $valid[idText=$id];\n $count($distinct($matches.group))=1 ? $matches[0] : $map($distinct($matches.group),function($g){{\"group\":$g,\"warning\":$id & \"：同一商品归属多个产品组，已跳过\"}})\n)});\n{\"records\":$reduce([$unique,$rows[$exists(warning)]],function($a,$b){$append($a,$b)},[])}\n)"
+              },
+              {
+                "id": "requests",
+                "op": "records.transform",
+                "sources": ["candidates"],
+                "expression": "{\"records\":[sources.candidates[$exists(product_id)]]}"
+              },
+              {
+                "id": "trends",
+                "op": "http.read",
+                "url": "https://ixspy.com/goods-chart",
+                "method": "POST",
+                "readOnly": true,
+                "from": "requests",
+                "bind": {
+                  "body": {
+                    "id": "idText"
+                  }
+                },
+                "recordsPath": "$",
+                "responseMode": "exchange",
+                "intervalParameter": "requestIntervalMs",
+                "previewInputLimit": "source"
+              },
+              {
+                "id": "monthly",
+                "op": "records.transform",
+                "sources": ["trends", "candidates", "fx"],
+                "expression": "(\n $rows := $map(sources.trends,function($x){(\n  $i := $x.input; $daily := $x.response.data.daily[date <= $i.end_date];\n  $last := $daily[-1];\n  $priceValid := $exists($last.price) and $contains($string($last.price),/^[0-9]+(\\.[0-9]+)?$/);\n  $error := $x.error ?? ($count($daily)=0 ? \"目标月未返回 order.inc 数据，已跳过\" : ($not($priceValid) ? \"月末样本价格缺失或无效，已跳过\"));\n  $exists($error) ? {\"group\":$i.group,\"warning\":$i.idText & \"：\" & $error} : (\n   $sales := $sum([$daily.inc[$>=0]]); $price := $number($last.price);$rate := sources.fx[0].rate;\n   {\"group\":$i.group,\"fields\":{\"月份\":inputs.month,\"产品ID\":$i.idText,\"平台\":\"aliexpress\",\"产品名\":$i.product,\"销量\":$sales,\"单价\":$price,\"汇率\":$rate,\"销额\":$sales*$price*$rate},\n    \"notice\":$last.date!=$i.end_date ? $i.idText & \"：月末数据未覆盖，最新日期 \" & $last.date}\n  )\n )});\n $all := [$rows,sources.candidates[$exists(warning)]];\n {\"records\":$all,\"warnings\":[$all[$not($exists(fields))].warning,$not($exists($all.fields)) ? \"本次没有有效月度数据\"]}\n)"
+              },
+              {
+                "id": "detailRows",
+                "op": "records.transform",
+                "sources": ["monthly"],
+                "expression": "{\"records\":[sources.monthly.fields]}"
+              },
+              {
+                "id": "summaryRows",
+                "op": "records.transform",
+                "sources": ["monthly"],
+                "expression": "(\n  $rows := sources.monthly[$exists(fields)];\n  $keys := $distinct($rows.fields.$string([月份,产品名]));\n  {\"records\": [$map($keys, function($key) {(\n    $pair := $parseJSON($key);\n    $matched := $rows[fields.月份 = $pair[0] and fields.产品名 = $pair[1]];\n    $fields := $matched.fields;\n    $sales := $sum($fields.销量);\n    $amount := $sum($fields.销额);\n    {\n      \"月份\": $pair[0], \"产品名\": $pair[1],\n      \"产品线\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[1] })), \"、\"),\n      \"公司\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[2] })), \"、\"),\n      \"销量\": $sales, \"客单价\": $sales > 0 ? $amount / $sales : 0,\n      \"销额预估\": $amount\n    }\n  )})]}\n)"
+              },
+              {
+                "id": "detail",
+                "op": "bitable.upsert",
+                "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
+                "target": "tblvTQ5sWgzSts58",
+                "from": "detailRows",
+                "keyExpression": "$string([月份,平台,产品ID])"
+              },
+              {
+                "id": "summary",
+                "op": "bitable.upsert",
+                "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
+                "target": "tbl4WGE6eqw0ZpX8",
+                "from": "summaryRows",
+                "keyExpression": "$string([月份,产品名])"
+              }
+            ]
+          },
+          "authenticationProbeId": "1005006304312199"
         }
-      },
-      {
-        "id": "monthly",
-        "op": "records.transform",
-        "sources": ["trends", "candidates", "fx"],
-        "expression": "(\n$m := inputs.month;\n$rate := sources.fx[0].rate;\n$rows := $map(sources.trends,function($x){(\n $item := $x.input; $data := $x.response.data; $points := $data.trend_data^(date);\n $period := $points[date <= $item.end_date and $substring(date,0,7)=$m];\n $before := $period[0];\n $last := $period[-1];\n $empty := $count($period)=0;\n $valid := $type($before.total_sales) in [\"string\",\"number\"] and $type($last.total_sales) in [\"string\",\"number\"] and\n   $contains($string($before.total_sales),/^[0-9]+$/) and $contains($string($last.total_sales),/^[0-9]+$/) and\n   $contains($string($last.price),/^[0-9]+(\\.[0-9]+)?$/);\n $error := $x.error ?? ($x.response.error.code!=0 ? ($x.response.error.code=5024 ? \"ixspy 积分不足（5024）：套餐积分和个人积分均已耗尽\" : \"ixspy 业务错误 \" & $string($x.response.error.code)) :\n   ($not($empty) and $not($valid) ? \"缺少周期内有效销量或价格\"));\n $exists($error) ? {\"group\":$item.group,\"warning\":$item.idText & \"：\" & $error} : (\n $difference := $empty ? 0 : $number($last.total_sales)-$number($before.total_sales);\n $sales := $max([0,$difference]); $price := $empty ? 0 : $number($last.price);\n {\"group\":$item.group,\"fields\":{\"月份\":$m,\"产品ID\":$item.idText,\"平台\":\"aliexpress\",\"产品名\":$item.product,\n   \"销量\":$sales,\"单价\":$price,\"汇率\":$rate,\"销额\":$sales*$price*$rate},\n  \"warning\":$empty ? $item.idText & \"：目标月未返回数据，销量、单价和销额记为 0\" :\n    $difference < 0 ? $item.idText & \"：首末销量差值为负，销量和销额记为 0\" :\n    ($before.date != $m & \"-01\" or $last.date!=$item.end_date\n    ? $item.idText & \"：\" & $join([\n        $before.date != $m & \"-01\" ? \"按月内 \" & $before.date & \" 至 \" & $last.date & \" 首末差额估算\",\n        $last.date!=$item.end_date ? \"月末边界缺失，最新数据为 \" & $last.date\n      ], \"；\"))}\n\n )\n)});\n$all := [$rows,sources.candidates[$exists(warning)]];\n\n{\"records\":$all,\"warnings\":[$all.warning, $not($exists($all.fields)) ? \"本次没有可写入的有效月度数据，详见商品告警\"]}\n)"
-      },
-      {
-        "id": "detailRows",
-        "op": "records.transform",
-        "sources": ["monthly"],
-        "expression": "{\"records\":[sources.monthly.fields]}"
-      },
-      {
-        "id": "summaryRows",
-        "op": "records.transform",
-        "sources": ["monthly"],
-        "expression": "(\n  $rows := sources.monthly[$exists(fields)];\n  $keys := $distinct($rows.fields.$string([月份,产品名]));\n  {\"records\": [$map($keys, function($key) {(\n    $pair := $parseJSON($key);\n    $matched := $rows[fields.月份 = $pair[0] and fields.产品名 = $pair[1]];\n    $fields := $matched.fields;\n    $sales := $sum($fields.销量);\n    $amount := $sum($fields.销额);\n    {\n      \"月份\": $pair[0], \"产品名\": $pair[1],\n      \"产品线\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[1] })), \"、\"),\n      \"公司\": $join($distinct($map($matched.group, function($g) { $parseJSON($g)[2] })), \"、\"),\n      \"国内线上销量\": $sales, \"国内线上客单价\": $sales > 0 ? $amount / $sales : 0,\n      \"国内线上销额预估\": $amount\n    }\n  )})]}\n)"
-      },
-      {
-        "id": "detail",
-        "op": "bitable.upsert",
-        "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
-        "target": "tblvTQ5sWgzSts58",
-        "from": "detailRows",
-        "keyExpression": "$string([月份,平台,产品ID])"
-      },
-      {
-        "id": "summary",
-        "op": "bitable.upsert",
-        "baseToken": "TgBkbwnVDarynAsEzi7cpFRTn8f",
-        "target": "tbl4WGE6eqw0ZpX8",
-        "from": "summaryRows",
-        "keyExpression": "$string([月份,产品名])"
       }
     ]
   }

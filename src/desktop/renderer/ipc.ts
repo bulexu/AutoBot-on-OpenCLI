@@ -80,6 +80,7 @@ export interface RunRecord {
   failed_step?: string | null;
   steps?: RunStep[];
   callCounts?: { api: number; opencli: number; larkcli: number };
+  parameters?: { key: string; label: string; value: string | number | boolean | null }[];
 }
 
 export interface ModelConfig {

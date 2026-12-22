@@ -1,0 +1,8014 @@
+{
+  "metrics": {
+    "runId": "e0d2738b-c5b2-4b3b-abcb-4fc4b6da7e1d",
+    "requests": 39,
+    "responses": 39,
+    "valid": 38,
+    "codes": {
+      "0": 39
+    },
+    "manual": 4139.0,
+    "old": 1831,
+    "new": 4105,
+    "same": 24,
+    "different": 14
+  },
+  "rows": [
+    {
+      "id": "1005011896992912",
+      "products": [
+        "bsc200",
+        "bsc200S"
+      ],
+      "kind": "托管",
+      "rows": [
+        2,
+        5
+      ],
+      "qty": 82.0,
+      "priceMin": 481.61,
+      "priceMax": 481.61,
+      "amountMin": 39492.02,
+      "amountMax": 39492.02,
+      "duplicate": true,
+      "priceConflict": false,
+      "productConflict": true,
+      "qtyConflict": false,
+      "flowQty": null,
+      "flowPriceUsd": null,
+      "flowPriceCny": null,
+      "flowAmount": null,
+      "firstDate": null,
+      "lastDate": null,
+      "firstSales": null,
+      "lastSales": null,
+      "code": null,
+      "warning": "1005011896992912：同一商品归属多个产品组，已跳过；1005011896992912：同一商品归属多个产品组，已跳过",
+      "diffQty": null,
+      "newQty": null,
+      "newAmount": null,
+      "newDiff": null
+    },
+    {
+      "id": "1005006573660476",
+      "products": [
+        "bsc200"
+      ],
+      "kind": "托管",
+      "rows": [
+        3,
+        32,
+        34
+      ],
+      "qty": 133.0,
+      "priceMin": 0.0,
+      "priceMax": 316.05,
+      "amountMin": 0.0,
+      "amountMax": 42034.65,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 120,
+      "flowPriceUsd": 35.99,
+      "flowPriceCny": 240.80549100000002,
+      "flowAmount": 28896.65892,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "894",
+      "lastSales": "1014",
+      "code": 0,
+      "warning": null,
+      "diffQty": -13.0,
+      "newQty": 133,
+      "newAmount": 32046.755650000003,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005006304312199",
+      "products": [
+        "bsc200"
+      ],
+      "kind": "托管",
+      "rows": [
+        4,
+        36
+      ],
+      "qty": 1262.0,
+      "priceMin": 253.7,
+      "priceMax": 268.71,
+      "amountMin": 320169.4,
+      "amountMax": 339112.02,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 30.87,
+      "flowPriceCny": 206.54808300000002,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "24984",
+      "lastSales": "24442",
+      "code": 0,
+      "warning": "1005006304312199：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -1262.0,
+      "newQty": 1262,
+      "newAmount": 260823.40830000004,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005006068532849",
+      "products": [
+        "bsc100S/MAX"
+      ],
+      "kind": "托管",
+      "rows": [
+        6,
+        37
+      ],
+      "qty": 756.0,
+      "priceMin": 186.64,
+      "priceMax": 186.64,
+      "amountMin": 141099.84,
+      "amountMax": 141099.84,
+      "duplicate": true,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 487,
+      "flowPriceUsd": 23.29,
+      "flowPriceCny": 155.831061,
+      "flowAmount": 75889.726707,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "14590",
+      "lastSales": "15077",
+      "code": 0,
+      "warning": null,
+      "diffQty": -269.0,
+      "newQty": 756,
+      "newAmount": 117880.47179999998,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005007756833960",
+      "products": [
+        "X2max"
+      ],
+      "kind": "托管",
+      "rows": [
+        7
+      ],
+      "qty": 35.0,
+      "priceMin": 1464.48,
+      "priceMax": 1464.48,
+      "amountMin": 51256.8,
+      "amountMax": 51256.8,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 215,
+      "flowPriceCny": 1438.5435,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-22",
+      "firstSales": "888",
+      "lastSales": "782",
+      "code": 0,
+      "warning": "1005007756833960：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -35.0,
+      "newQty": 35,
+      "newAmount": 50379.875,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005005777716390",
+      "products": [
+        "G/G+"
+      ],
+      "kind": "托管",
+      "rows": [
+        8,
+        39
+      ],
+      "qty": 70.0,
+      "priceMin": 123.13,
+      "priceMax": 179.14,
+      "amountMin": 8619.1,
+      "amountMax": 12539.8,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 29.89,
+      "flowPriceCny": 199.991001,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "3624",
+      "lastSales": "3207",
+      "code": 0,
+      "warning": "1005005777716390：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -70.0,
+      "newQty": 70,
+      "newAmount": 14007.948500000002,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005009888436676",
+      "products": [
+        "G3/G3+"
+      ],
+      "kind": "托管",
+      "rows": [
+        9,
+        42
+      ],
+      "qty": 44.0,
+      "priceMin": 181.66,
+      "priceMax": 216.45,
+      "amountMin": 7993.04,
+      "amountMax": 9523.8,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 44,
+      "flowPriceUsd": 21.36,
+      "flowPriceCny": 142.917624,
+      "flowAmount": 6288.375456,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "1095",
+      "lastSales": "1139",
+      "code": 0,
+      "warning": null,
+      "diffQty": 0.0,
+      "newQty": 44,
+      "newAmount": 6292.2288,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005011748504223",
+      "products": [
+        "G3/G3+"
+      ],
+      "kind": "托管",
+      "rows": [
+        10,
+        43
+      ],
+      "qty": 30.0,
+      "priceMin": 180.16,
+      "priceMax": 249.74,
+      "amountMin": 5404.8,
+      "amountMax": 7492.2,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 27,
+      "flowPriceUsd": 31.27,
+      "flowPriceCny": 209.224443,
+      "flowAmount": 5649.059961,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "44",
+      "lastSales": "71",
+      "code": 0,
+      "warning": "1005011748504223：月末边界缺失，最新数据为 2026-06-29",
+      "diffQty": -3.0,
+      "newQty": 27,
+      "newAmount": 5652.52155,
+      "newDiff": -3.0
+    },
+    {
+      "id": "1005009794263760",
+      "products": [
+        "G3/G3+"
+      ],
+      "kind": "托管",
+      "rows": [
+        11,
+        44
+      ],
+      "qty": 41.0,
+      "priceMin": 177.64,
+      "priceMax": 226.0,
+      "amountMin": 7283.24,
+      "amountMax": 9266.0,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 38,
+      "flowPriceUsd": 41.47,
+      "flowPriceCny": 277.471623,
+      "flowAmount": 10543.921674,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "258",
+      "lastSales": "296",
+      "code": 0,
+      "warning": "1005009794263760：月末边界缺失，最新数据为 2026-06-29",
+      "diffQty": -3.0,
+      "newQty": 41,
+      "newAmount": 11383.30765,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005009826216122",
+      "products": [
+        "G3/G3+"
+      ],
+      "kind": "托管",
+      "rows": [
+        12,
+        45
+      ],
+      "qty": 509.0,
+      "priceMin": 157.24,
+      "priceMax": 189.98,
+      "amountMin": 80035.16,
+      "amountMax": 96699.82,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 477,
+      "flowPriceUsd": 32.04,
+      "flowPriceCny": 214.37643599999998,
+      "flowAmount": 102257.559972,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "1778",
+      "lastSales": "2255",
+      "code": 0,
+      "warning": null,
+      "diffQty": -32.0,
+      "newQty": 509,
+      "newAmount": 109184.4702,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005007307495994",
+      "products": [
+        "BC107"
+      ],
+      "kind": "托管",
+      "rows": [
+        13,
+        46
+      ],
+      "qty": 7.0,
+      "priceMin": 181.53,
+      "priceMax": 241.56,
+      "amountMin": 1270.71,
+      "amountMax": 1690.92,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 32.01,
+      "flowPriceCny": 214.17570899999998,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "276",
+      "lastSales": "242",
+      "code": 0,
+      "warning": "1005007307495994：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -7.0,
+      "newQty": 6,
+      "newAmount": 1285.8417000000002,
+      "newDiff": -1.0
+    },
+    {
+      "id": "1005005310601960",
+      "products": [
+        "BC107"
+      ],
+      "kind": "托管",
+      "rows": [
+        14,
+        47
+      ],
+      "qty": 19.0,
+      "priceMin": 188.76,
+      "priceMax": 195.17,
+      "amountMin": 3586.44,
+      "amountMax": 3708.23,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 26.8,
+      "flowPriceCny": 179.31612,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "232",
+      "lastSales": "232",
+      "code": 0,
+      "warning": null,
+      "diffQty": -19.0,
+      "newQty": 19,
+      "newAmount": 3409.094,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005005310762179",
+      "products": [
+        "BC107"
+      ],
+      "kind": "托管",
+      "rows": [
+        15
+      ],
+      "qty": 2.0,
+      "priceMin": 212.02,
+      "priceMax": 212.02,
+      "amountMin": 424.04,
+      "amountMax": 424.04,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 31.33,
+      "flowPriceCny": 209.62589699999998,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "864",
+      "lastSales": "753",
+      "code": 0,
+      "warning": "1005005310762179：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -2.0,
+      "newQty": 2,
+      "newAmount": 419.5087,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005005336081868",
+      "products": [
+        "BC107"
+      ],
+      "kind": "托管",
+      "rows": [
+        16,
+        48
+      ],
+      "qty": 20.0,
+      "priceMin": 0.0,
+      "priceMax": 190.8,
+      "amountMin": 0.0,
+      "amountMax": 3816.0,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 25.1,
+      "flowPriceCny": 167.94159000000002,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "1957",
+      "lastSales": "1824",
+      "code": 0,
+      "warning": "1005005336081868：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -20.0,
+      "newQty": 20,
+      "newAmount": 3360.8900000000003,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005010720553348",
+      "products": [
+        "CS600"
+      ],
+      "kind": "托管",
+      "rows": [
+        17,
+        50
+      ],
+      "qty": 0.0,
+      "priceMin": 554.33,
+      "priceMax": 645.54,
+      "amountMin": 0.0,
+      "amountMax": 0.0,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": null,
+      "flowPriceUsd": null,
+      "flowPriceCny": null,
+      "flowAmount": null,
+      "firstDate": null,
+      "lastDate": null,
+      "firstSales": null,
+      "lastSales": null,
+      "code": 0,
+      "warning": "1005010720553348：目标月未返回趋势数据，已跳过",
+      "diffQty": null,
+      "newQty": null,
+      "newAmount": null,
+      "newDiff": null
+    },
+    {
+      "id": "1005010720214769",
+      "products": [
+        "CS600"
+      ],
+      "kind": "托管",
+      "rows": [
+        18,
+        51
+      ],
+      "qty": 1.0,
+      "priceMin": 614.98,
+      "priceMax": 747.73,
+      "amountMin": 614.98,
+      "amountMax": 747.73,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 142.52,
+      "flowPriceCny": 953.587068,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "162",
+      "lastSales": "158",
+      "code": 0,
+      "warning": "1005010720214769：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -1.0,
+      "newQty": 1,
+      "newAmount": 954.1714000000001,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005010657350921",
+      "products": [
+        "CS600"
+      ],
+      "kind": "托管",
+      "rows": [
+        19,
+        52
+      ],
+      "qty": 45.0,
+      "priceMin": 740.7,
+      "priceMax": 834.02,
+      "amountMin": 33331.5,
+      "amountMax": 37530.9,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 18,
+      "flowPriceUsd": 84.02,
+      "flowPriceCny": 562.169418,
+      "flowAmount": 10119.049524,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-07",
+      "firstSales": "919",
+      "lastSales": "937",
+      "code": 0,
+      "warning": "1005010657350921：月末边界缺失，最新数据为 2026-06-07",
+      "diffQty": -27.0,
+      "newQty": 45,
+      "newAmount": 25313.1255,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005007512384221",
+      "products": [
+        "CS500"
+      ],
+      "kind": "托管",
+      "rows": [
+        20,
+        53
+      ],
+      "qty": 2.0,
+      "priceMin": 334.33,
+      "priceMax": 452.55,
+      "amountMin": 668.66,
+      "amountMax": 905.1,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 58.38,
+      "flowPriceCny": 390.61474200000004,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "102",
+      "lastSales": "68",
+      "code": 0,
+      "warning": "1005007512384221：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -2.0,
+      "newQty": 2,
+      "newAmount": 781.7082,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005007512381212",
+      "products": [
+        "CS500"
+      ],
+      "kind": "托管",
+      "rows": [
+        21,
+        54
+      ],
+      "qty": 8.0,
+      "priceMin": 313.87,
+      "priceMax": 334.33,
+      "amountMin": 2510.96,
+      "amountMax": 2674.64,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 69.61,
+      "flowPriceCny": 465.753549,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "99",
+      "lastSales": "78",
+      "code": 0,
+      "warning": "1005007512381212：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -8.0,
+      "newQty": 8,
+      "newAmount": 3728.3116,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005006141055543",
+      "products": [
+        "M1"
+      ],
+      "kind": "托管",
+      "rows": [
+        22,
+        55
+      ],
+      "qty": 26.0,
+      "priceMin": 134.11,
+      "priceMax": 237.94,
+      "amountMin": 3486.86,
+      "amountMax": 6186.44,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 24,
+      "flowPriceUsd": 34.75,
+      "flowPriceCny": 232.508775,
+      "flowAmount": 5580.2106,
+      "firstDate": "2026-06-03",
+      "lastDate": "2026-06-30",
+      "firstSales": "184",
+      "lastSales": "208",
+      "code": 0,
+      "warning": "1005006141055543：按月内 2026-06-03 至 2026-06-30 首末差额估算",
+      "diffQty": -2.0,
+      "newQty": 26,
+      "newAmount": 6048.9325,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005012088200569",
+      "products": [
+        "M1"
+      ],
+      "kind": "托管",
+      "rows": [
+        23,
+        56
+      ],
+      "qty": 15.0,
+      "priceMin": 127.29,
+      "priceMax": 135.41,
+      "amountMin": 1909.35,
+      "amountMax": 2031.15,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 14,
+      "flowPriceUsd": 30.75,
+      "flowPriceCny": 205.745175,
+      "flowAmount": 2880.4324500000002,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "25",
+      "lastSales": "39",
+      "code": 0,
+      "warning": "1005012088200569：月末边界缺失，最新数据为 2026-06-29",
+      "diffQty": -1.0,
+      "newQty": 14,
+      "newAmount": 2882.1975,
+      "newDiff": -1.0
+    },
+    {
+      "id": "1005012198627416",
+      "products": [
+        "M1"
+      ],
+      "kind": "托管",
+      "rows": [
+        24,
+        57
+      ],
+      "qty": 1.0,
+      "priceMin": 173.0,
+      "priceMax": 236.58,
+      "amountMin": 173.0,
+      "amountMax": 236.58,
+      "duplicate": true,
+      "priceConflict": true,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 1,
+      "flowPriceUsd": 31.25,
+      "flowPriceCny": 209.090625,
+      "flowAmount": 209.090625,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-10",
+      "firstSales": "18",
+      "lastSales": "19",
+      "code": 0,
+      "warning": "1005012198627416：月末边界缺失，最新数据为 2026-06-10",
+      "diffQty": 0.0,
+      "newQty": 1,
+      "newAmount": 209.21875,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005008003445535",
+      "products": [
+        "M2"
+      ],
+      "kind": "托管",
+      "rows": [
+        25,
+        58
+      ],
+      "qty": 7.0,
+      "priceMin": 167.34,
+      "priceMax": 167.34,
+      "amountMin": 1171.38,
+      "amountMax": 1171.38,
+      "duplicate": true,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 2,
+      "flowPriceUsd": 46.17,
+      "flowPriceCny": 308.918853,
+      "flowAmount": 617.837706,
+      "firstDate": "2026-06-07",
+      "lastDate": "2026-06-30",
+      "firstSales": "12",
+      "lastSales": "14",
+      "code": 0,
+      "warning": "1005008003445535：按月内 2026-06-07 至 2026-06-30 首末差额估算",
+      "diffQty": -5.0,
+      "newQty": 7,
+      "newAmount": 2163.75705,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005008690711369",
+      "products": [
+        "M3"
+      ],
+      "kind": "托管",
+      "rows": [
+        26
+      ],
+      "qty": 160.0,
+      "priceMin": 181.25,
+      "priceMax": 181.25,
+      "amountMin": 29000.0,
+      "amountMax": 29000.0,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 70,
+      "flowPriceUsd": 33.12,
+      "flowPriceCny": 221.60260799999998,
+      "flowAmount": 15512.182559999997,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "1929",
+      "lastSales": "1999",
+      "code": 0,
+      "warning": null,
+      "diffQty": -90.0,
+      "newQty": 160,
+      "newAmount": 35478.144,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005011636747237",
+      "products": [
+        "PP5铝柄"
+      ],
+      "kind": "托管",
+      "rows": [
+        27
+      ],
+      "qty": 42.0,
+      "priceMin": 580.53,
+      "priceMax": 580.53,
+      "amountMin": 24382.26,
+      "amountMax": 24382.26,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 35,
+      "flowPriceUsd": 96.94,
+      "flowPriceCny": 648.615846,
+      "flowAmount": 22701.55461,
+      "firstDate": "2026-06-06",
+      "lastDate": "2026-06-30",
+      "firstSales": "303",
+      "lastSales": "338",
+      "code": 0,
+      "warning": "1005011636747237：按月内 2026-06-06 至 2026-06-30 首末差额估算",
+      "diffQty": -7.0,
+      "newQty": 36,
+      "newAmount": 23364.4788,
+      "newDiff": -6.0
+    },
+    {
+      "id": "1005011637456829",
+      "products": [
+        "PP5铝柄"
+      ],
+      "kind": "托管",
+      "rows": [
+        28
+      ],
+      "qty": 337.0,
+      "priceMin": 592.67,
+      "priceMax": 592.67,
+      "amountMin": 199729.79,
+      "amountMax": 199729.79,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 275,
+      "flowPriceUsd": 94.69,
+      "flowPriceCny": 633.561321,
+      "flowAmount": 174229.363275,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "822",
+      "lastSales": "1097",
+      "code": 0,
+      "warning": null,
+      "diffQty": -62.0,
+      "newQty": 337,
+      "newAmount": 213640.99835,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005012378760415",
+      "products": [
+        "PP5铝柄"
+      ],
+      "kind": "托管",
+      "rows": [
+        29
+      ],
+      "qty": 115.0,
+      "priceMin": 430.59,
+      "priceMax": 430.59,
+      "amountMin": 49517.85,
+      "amountMax": 49517.85,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 110,
+      "flowPriceUsd": 63.94,
+      "flowPriceCny": 427.816146,
+      "flowAmount": 47059.77606,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "10",
+      "lastSales": "120",
+      "code": 0,
+      "warning": "1005012378760415：月末边界缺失，最新数据为 2026-06-29",
+      "diffQty": -5.0,
+      "newQty": 110,
+      "newAmount": 47088.613,
+      "newDiff": -5.0
+    },
+    {
+      "id": "1005011707901920",
+      "products": [
+        "盘爪"
+      ],
+      "kind": "托管",
+      "rows": [
+        30
+      ],
+      "qty": 9.0,
+      "priceMin": 633.46,
+      "priceMax": 633.46,
+      "amountMin": 5701.14,
+      "amountMax": 5701.14,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 7,
+      "flowPriceUsd": 92.03,
+      "flowPriceCny": 615.7635270000001,
+      "flowAmount": 4310.3446890000005,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-26",
+      "firstSales": "15",
+      "lastSales": "22",
+      "code": 0,
+      "warning": "1005011707901920：月末边界缺失，最新数据为 2026-06-26",
+      "diffQty": -2.0,
+      "newQty": 8,
+      "newAmount": 4929.1268,
+      "newDiff": -1.0
+    },
+    {
+      "id": "1005005230795209",
+      "products": [
+        "bsc200"
+      ],
+      "kind": "托管",
+      "rows": [
+        31,
+        33
+      ],
+      "qty": 10.0,
+      "priceMin": 321.37,
+      "priceMax": 321.37,
+      "amountMin": 3213.7,
+      "amountMax": 3213.7,
+      "duplicate": true,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 47.22,
+      "flowPriceCny": 315.944298,
+      "flowAmount": 0,
+      "firstDate": "2026-06-02",
+      "lastDate": "2026-06-29",
+      "firstSales": "146",
+      "lastSales": "102",
+      "code": 0,
+      "warning": "1005005230795209：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -10.0,
+      "newQty": 9,
+      "newAmount": 2845.2411,
+      "newDiff": -1.0
+    },
+    {
+      "id": "1005006304186851",
+      "products": [
+        "bsc200"
+      ],
+      "kind": "托管",
+      "rows": [
+        35
+      ],
+      "qty": 254.0,
+      "priceMin": 318.1,
+      "priceMax": 318.1,
+      "amountMin": 80797.4,
+      "amountMax": 80797.4,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 33.54,
+      "flowPriceCny": 224.41278599999998,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "2794",
+      "lastSales": "2508",
+      "code": 0,
+      "warning": "1005006304186851：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -254.0,
+      "newQty": 254,
+      "newAmount": 57035.7762,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005010694815165",
+      "products": [
+        "G/G+"
+      ],
+      "kind": "托管",
+      "rows": [
+        38
+      ],
+      "qty": 2.0,
+      "priceMin": 174.57,
+      "priceMax": 174.57,
+      "amountMin": 349.14,
+      "amountMax": 349.14,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 23.81,
+      "flowPriceCny": 159.310329,
+      "flowAmount": 0,
+      "firstDate": "2026-06-03",
+      "lastDate": "2026-06-03",
+      "firstSales": "41",
+      "lastSales": "41",
+      "code": 0,
+      "warning": "1005010694815165：按月内 2026-06-03 至 2026-06-03 首末差额估算；月末边界缺失，最新数据为 2026-06-03",
+      "diffQty": -2.0,
+      "newQty": 0,
+      "newAmount": 0,
+      "newDiff": -2.0
+    },
+    {
+      "id": "1005006327951638",
+      "products": [
+        "G/G+"
+      ],
+      "kind": "托管",
+      "rows": [
+        40
+      ],
+      "qty": 13.0,
+      "priceMin": 135.41,
+      "priceMax": 135.41,
+      "amountMin": 1760.33,
+      "amountMax": 1760.33,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 28.57,
+      "flowPriceCny": 191.15901300000002,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "1660",
+      "lastSales": "1629",
+      "code": 0,
+      "warning": "1005006327951638：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -13.0,
+      "newQty": 11,
+      "newAmount": 2104.0376499999998,
+      "newDiff": -2.0
+    },
+    {
+      "id": "4000084345338",
+      "products": [
+        "G3/G3+"
+      ],
+      "kind": "托管",
+      "rows": [
+        41
+      ],
+      "qty": 1.0,
+      "priceMin": 247.9,
+      "priceMax": 247.9,
+      "amountMin": 247.9,
+      "amountMax": 247.9,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 33.22,
+      "flowPriceCny": 222.271698,
+      "flowAmount": 0,
+      "firstDate": "2026-06-03",
+      "lastDate": "2026-06-03",
+      "firstSales": "29",
+      "lastSales": "29",
+      "code": 0,
+      "warning": "4000084345338：按月内 2026-06-03 至 2026-06-03 首末差额估算；月末边界缺失，最新数据为 2026-06-03",
+      "diffQty": -1.0,
+      "newQty": 0,
+      "newAmount": 0,
+      "newDiff": -1.0
+    },
+    {
+      "id": "1005007097522394",
+      "products": [
+        "CS300"
+      ],
+      "kind": "托管",
+      "rows": [
+        49
+      ],
+      "qty": 2.0,
+      "priceMin": 195.71,
+      "priceMax": 195.71,
+      "amountMin": 391.42,
+      "amountMax": 391.42,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 28.69,
+      "flowPriceCny": 191.96192100000002,
+      "flowAmount": 0,
+      "firstDate": "2026-06-02",
+      "lastDate": "2026-06-29",
+      "firstSales": "31",
+      "lastSales": "23",
+      "code": 0,
+      "warning": "1005007097522394：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -2.0,
+      "newQty": 1,
+      "newAmount": 192.07955,
+      "newDiff": -1.0
+    },
+    {
+      "id": "1005007821807595",
+      "products": [
+        "M1"
+      ],
+      "kind": "pop",
+      "rows": [
+        2
+      ],
+      "qty": 33.0,
+      "priceMin": 162.83,
+      "priceMax": 162.83,
+      "amountMin": 5373.39,
+      "amountMax": 5373.39,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 26.52,
+      "flowPriceCny": 177.442668,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "190",
+      "lastSales": "177",
+      "code": 0,
+      "warning": "1005007821807595：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -33.0,
+      "newQty": 33,
+      "newAmount": 5859.1962,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005009986822359",
+      "products": [
+        "R200"
+      ],
+      "kind": "pop",
+      "rows": [
+        3
+      ],
+      "qty": 59.0,
+      "priceMin": 2625.67,
+      "priceMax": 2625.67,
+      "amountMin": 154914.53,
+      "amountMax": 154914.53,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 56,
+      "flowPriceUsd": 384.9,
+      "flowPriceCny": 2575.32741,
+      "flowAmount": 144218.33495999998,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-30",
+      "firstSales": "454",
+      "lastSales": "510",
+      "code": 0,
+      "warning": null,
+      "diffQty": -3.0,
+      "newQty": 56,
+      "newAmount": 144306.70799999998,
+      "newDiff": -3.0
+    },
+    {
+      "id": "1005009152897202",
+      "products": [
+        "R200"
+      ],
+      "kind": "pop",
+      "rows": [
+        4
+      ],
+      "qty": 10.0,
+      "priceMin": 2474.57,
+      "priceMax": 2474.57,
+      "amountMin": 24745.7,
+      "amountMax": 24745.7,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 8,
+      "flowPriceUsd": 377.2,
+      "flowPriceCny": 2523.80748,
+      "flowAmount": 20190.45984,
+      "firstDate": "2026-06-02",
+      "lastDate": "2026-06-28",
+      "firstSales": "276",
+      "lastSales": "284",
+      "code": 0,
+      "warning": "1005009152897202：按月内 2026-06-02 至 2026-06-28 首末差额估算；月末边界缺失，最新数据为 2026-06-28",
+      "diffQty": -2.0,
+      "newQty": 9,
+      "newAmount": 22728.185999999998,
+      "newDiff": -1.0
+    },
+    {
+      "id": "1005009453492975",
+      "products": [
+        "T2H"
+      ],
+      "kind": "pop",
+      "rows": [
+        5
+      ],
+      "qty": 24.0,
+      "priceMin": 2449.67,
+      "priceMax": 2449.67,
+      "amountMin": 58792.08,
+      "amountMax": 58792.08,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 18,
+      "flowPriceUsd": 599,
+      "flowPriceCny": 4007.8491,
+      "flowAmount": 72141.2838,
+      "firstDate": "2026-06-02",
+      "lastDate": "2026-06-27",
+      "firstSales": "155",
+      "lastSales": "173",
+      "code": 0,
+      "warning": "1005009453492975：按月内 2026-06-02 至 2026-06-27 首末差额估算；月末边界缺失，最新数据为 2026-06-27",
+      "diffQty": -6.0,
+      "newQty": 18,
+      "newAmount": 72185.49,
+      "newDiff": -6.0
+    },
+    {
+      "id": "1005003968783405",
+      "products": [
+        "T2"
+      ],
+      "kind": "pop",
+      "rows": [
+        6
+      ],
+      "qty": 25.0,
+      "priceMin": 3247.81,
+      "priceMax": 3247.81,
+      "amountMin": 81195.25,
+      "amountMax": 81195.25,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 590,
+      "flowPriceCny": 3947.631,
+      "flowAmount": 0,
+      "firstDate": "2026-06-01",
+      "lastDate": "2026-06-29",
+      "firstSales": "411",
+      "lastSales": "403",
+      "code": 0,
+      "warning": "1005003968783405：首末销量差值为负，销量和销额记为 0",
+      "diffQty": -25.0,
+      "newQty": 25,
+      "newAmount": 98751.25,
+      "newDiff": 0.0
+    },
+    {
+      "id": "1005005638279847",
+      "products": [
+        "T2"
+      ],
+      "kind": "pop",
+      "rows": [
+        7
+      ],
+      "qty": 10.0,
+      "priceMin": 0.0,
+      "priceMax": 0.0,
+      "amountMin": 0.0,
+      "amountMax": 0.0,
+      "duplicate": false,
+      "priceConflict": false,
+      "productConflict": false,
+      "qtyConflict": false,
+      "flowQty": 0,
+      "flowPriceUsd": 590,
+      "flowPriceCny": 3947.631,
+      "flowAmount": 0,
+      "firstDate": "2026-06-02",
+      "lastDate": "2026-06-28",
+      "firstSales": "50",
+      "lastSales": "50",
+      "code": 0,
+      "warning": "1005005638279847：按月内 2026-06-02 至 2026-06-28 首末差额估算；月末边界缺失，最新数据为 2026-06-28",
+      "diffQty": -10.0,
+      "newQty": 10,
+      "newAmount": 39500.5,
+      "newDiff": 0.0
+    }
+  ],
+  "daily": [
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-02",
+      "previous": 146,
+      "current": 146,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 146,
+      "current": 150,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 150,
+      "current": 151,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 151,
+      "current": 148,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 148,
+      "current": 145,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 145,
+      "current": 141,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 141,
+      "current": 130,
+      "delta": -11,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-08",
+      "previous": 130,
+      "current": 133,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 133,
+      "current": 132,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 132,
+      "current": 131,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-13",
+      "previous": 131,
+      "current": 130,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 130,
+      "current": 130,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-16",
+      "previous": 130,
+      "current": 131,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 131,
+      "current": 123,
+      "delta": -8,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 123,
+      "current": 120,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 120,
+      "current": 116,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 116,
+      "current": 113,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 113,
+      "current": 112,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 112,
+      "current": 108,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-24",
+      "previous": 108,
+      "current": 107,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-26",
+      "previous": 107,
+      "current": 103,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005005230795209",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 103,
+      "current": 102,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 884,
+      "current": 894,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 894,
+      "current": 904,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 904,
+      "current": 913,
+      "delta": 9,
+      "counted": 9
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 913,
+      "current": 919,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 919,
+      "current": 930,
+      "delta": 11,
+      "counted": 11
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 930,
+      "current": 954,
+      "delta": 24,
+      "counted": 24
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 954,
+      "current": 963,
+      "delta": 9,
+      "counted": 9
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 963,
+      "current": 966,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 966,
+      "current": 968,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 968,
+      "current": 968,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 968,
+      "current": 970,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 970,
+      "current": 973,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 973,
+      "current": 976,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 976,
+      "current": 979,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 979,
+      "current": 981,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 981,
+      "current": 984,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 984,
+      "current": 989,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 989,
+      "current": 990,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 990,
+      "current": 992,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 992,
+      "current": 993,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 993,
+      "current": 1003,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-21",
+      "previous": 1003,
+      "current": 1006,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 1006,
+      "current": 1010,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 1010,
+      "current": 1011,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 1011,
+      "current": 1014,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 1014,
+      "current": 1014,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 1014,
+      "current": 1011,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 1011,
+      "current": 1013,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006573660476",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 1013,
+      "current": 1014,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 2777,
+      "current": 2794,
+      "delta": 17,
+      "counted": 17
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 2794,
+      "current": 2807,
+      "delta": 13,
+      "counted": 13
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 2807,
+      "current": 2793,
+      "delta": -14,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 2793,
+      "current": 2655,
+      "delta": -138,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 2655,
+      "current": 2600,
+      "delta": -55,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 2600,
+      "current": 2567,
+      "delta": -33,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 2567,
+      "current": 2564,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 2564,
+      "current": 2576,
+      "delta": 12,
+      "counted": 12
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 2576,
+      "current": 2582,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 2582,
+      "current": 2616,
+      "delta": 34,
+      "counted": 34
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 2616,
+      "current": 2781,
+      "delta": 165,
+      "counted": 165
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 2781,
+      "current": 2772,
+      "delta": -9,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 2772,
+      "current": 2763,
+      "delta": -9,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 2763,
+      "current": 2756,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 2756,
+      "current": 2751,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 2751,
+      "current": 2756,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 2756,
+      "current": 2758,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 2758,
+      "current": 2711,
+      "delta": -47,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 2711,
+      "current": 2638,
+      "delta": -73,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 2638,
+      "current": 2619,
+      "delta": -19,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 2619,
+      "current": 2607,
+      "delta": -12,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 2607,
+      "current": 2603,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 2603,
+      "current": 2590,
+      "delta": -13,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 2590,
+      "current": 2589,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 2589,
+      "current": 2573,
+      "delta": -16,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 2573,
+      "current": 2557,
+      "delta": -16,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 2557,
+      "current": 2552,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 2552,
+      "current": 2533,
+      "delta": -19,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 2533,
+      "current": 2510,
+      "delta": -23,
+      "counted": 0
+    },
+    {
+      "id": "1005006304186851",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 2510,
+      "current": 2508,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 24702,
+      "current": 24984,
+      "delta": 282,
+      "counted": 282
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 24984,
+      "current": 25255,
+      "delta": 271,
+      "counted": 271
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 25255,
+      "current": 25360,
+      "delta": 105,
+      "counted": 105
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 25360,
+      "current": 25429,
+      "delta": 69,
+      "counted": 69
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 25429,
+      "current": 25376,
+      "delta": -53,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 25376,
+      "current": 25393,
+      "delta": 17,
+      "counted": 17
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 25393,
+      "current": 25407,
+      "delta": 14,
+      "counted": 14
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 25407,
+      "current": 25519,
+      "delta": 112,
+      "counted": 112
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 25519,
+      "current": 25556,
+      "delta": 37,
+      "counted": 37
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 25556,
+      "current": 25671,
+      "delta": 115,
+      "counted": 115
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 25671,
+      "current": 25776,
+      "delta": 105,
+      "counted": 105
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 25776,
+      "current": 25759,
+      "delta": -17,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 25759,
+      "current": 25750,
+      "delta": -9,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 25750,
+      "current": 25739,
+      "delta": -11,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 25739,
+      "current": 25724,
+      "delta": -15,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 25724,
+      "current": 25775,
+      "delta": 51,
+      "counted": 51
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 25775,
+      "current": 25847,
+      "delta": 72,
+      "counted": 72
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 25847,
+      "current": 25778,
+      "delta": -69,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 25778,
+      "current": 25455,
+      "delta": -323,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 25455,
+      "current": 25244,
+      "delta": -211,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 25244,
+      "current": 25094,
+      "delta": -150,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 25094,
+      "current": 24971,
+      "delta": -123,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 24971,
+      "current": 24887,
+      "delta": -84,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 24887,
+      "current": 24785,
+      "delta": -102,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 24785,
+      "current": 24702,
+      "delta": -83,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 24702,
+      "current": 24629,
+      "delta": -73,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 24629,
+      "current": 24539,
+      "delta": -90,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 24539,
+      "current": 24433,
+      "delta": -106,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 24433,
+      "current": 24430,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006304312199",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 24430,
+      "current": 24442,
+      "delta": 12,
+      "counted": 12
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 14495,
+      "current": 14590,
+      "delta": 95,
+      "counted": 95
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 14590,
+      "current": 14748,
+      "delta": 158,
+      "counted": 158
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 14748,
+      "current": 14764,
+      "delta": 16,
+      "counted": 16
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 14764,
+      "current": 14822,
+      "delta": 58,
+      "counted": 58
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 14822,
+      "current": 14844,
+      "delta": 22,
+      "counted": 22
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 14844,
+      "current": 14851,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 14851,
+      "current": 14873,
+      "delta": 22,
+      "counted": 22
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 14873,
+      "current": 14906,
+      "delta": 33,
+      "counted": 33
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 14906,
+      "current": 14948,
+      "delta": 42,
+      "counted": 42
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 14948,
+      "current": 15047,
+      "delta": 99,
+      "counted": 99
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 15047,
+      "current": 15140,
+      "delta": 93,
+      "counted": 93
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 15140,
+      "current": 15138,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 15138,
+      "current": 15135,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 15135,
+      "current": 15127,
+      "delta": -8,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 15127,
+      "current": 15132,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 15132,
+      "current": 15172,
+      "delta": 40,
+      "counted": 40
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 15172,
+      "current": 15202,
+      "delta": 30,
+      "counted": 30
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 15202,
+      "current": 15211,
+      "delta": 9,
+      "counted": 9
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 15211,
+      "current": 15160,
+      "delta": -51,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 15160,
+      "current": 15121,
+      "delta": -39,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 15121,
+      "current": 15109,
+      "delta": -12,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 15109,
+      "current": 15098,
+      "delta": -11,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 15098,
+      "current": 15101,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 15101,
+      "current": 15087,
+      "delta": -14,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 15087,
+      "current": 15072,
+      "delta": -15,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 15072,
+      "current": 15073,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 15073,
+      "current": 15085,
+      "delta": 12,
+      "counted": 12
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 15085,
+      "current": 15069,
+      "delta": -16,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 15069,
+      "current": 15066,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006068532849",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 15066,
+      "current": 15077,
+      "delta": 11,
+      "counted": 11
+    },
+    {
+      "id": "1005007756833960",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 878,
+      "current": 888,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005007756833960",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-01",
+      "previous": 888,
+      "current": 913,
+      "delta": 25,
+      "counted": 25
+    },
+    {
+      "id": "1005007756833960",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-16",
+      "previous": 913,
+      "current": 782,
+      "delta": -131,
+      "counted": 0
+    },
+    {
+      "id": "1005010694815165",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-03",
+      "previous": 41,
+      "current": 41,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 3619,
+      "current": 3624,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 3624,
+      "current": 3646,
+      "delta": 22,
+      "counted": 22
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 3646,
+      "current": 3635,
+      "delta": -11,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 3635,
+      "current": 3640,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 3640,
+      "current": 3625,
+      "delta": -15,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 3625,
+      "current": 3569,
+      "delta": -56,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 3569,
+      "current": 3538,
+      "delta": -31,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 3538,
+      "current": 3533,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 3533,
+      "current": 3523,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 3523,
+      "current": 3523,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 3523,
+      "current": 3535,
+      "delta": 12,
+      "counted": 12
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 3535,
+      "current": 3525,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 3525,
+      "current": 3515,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 3515,
+      "current": 3508,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 3508,
+      "current": 3505,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 3505,
+      "current": 3518,
+      "delta": 13,
+      "counted": 13
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 3518,
+      "current": 3529,
+      "delta": 11,
+      "counted": 11
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 3529,
+      "current": 3516,
+      "delta": -13,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 3516,
+      "current": 3413,
+      "delta": -103,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 3413,
+      "current": 3378,
+      "delta": -35,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 3378,
+      "current": 3354,
+      "delta": -24,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 3354,
+      "current": 3331,
+      "delta": -23,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 3331,
+      "current": 3321,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 3321,
+      "current": 3319,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 3319,
+      "current": 3312,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 3312,
+      "current": 3273,
+      "delta": -39,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 3273,
+      "current": 3240,
+      "delta": -33,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 3240,
+      "current": 3211,
+      "delta": -29,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 3211,
+      "current": 3205,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005005777716390",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 3205,
+      "current": 3207,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 1660,
+      "current": 1660,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 1660,
+      "current": 1662,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 1662,
+      "current": 1665,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 1665,
+      "current": 1666,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 1666,
+      "current": 1668,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 1668,
+      "current": 1665,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-06",
+      "previous": 1665,
+      "current": 1664,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-08",
+      "previous": 1664,
+      "current": 1663,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 1663,
+      "current": 1663,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 1663,
+      "current": 1662,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-14",
+      "previous": 1662,
+      "current": 1664,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 1664,
+      "current": 1665,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 1665,
+      "current": 1661,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 1661,
+      "current": 1654,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 1654,
+      "current": 1650,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 1650,
+      "current": 1648,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-21",
+      "previous": 1648,
+      "current": 1647,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 1647,
+      "current": 1645,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 1645,
+      "current": 1642,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 1642,
+      "current": 1641,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 1641,
+      "current": 1638,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-27",
+      "previous": 1638,
+      "current": 1637,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005006327951638",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 1637,
+      "current": 1629,
+      "delta": -8,
+      "counted": 0
+    },
+    {
+      "id": "4000084345338",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-03",
+      "previous": 29,
+      "current": 29,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 1095,
+      "current": 1095,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 1095,
+      "current": 1096,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 1096,
+      "current": 1098,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-03",
+      "previous": 1098,
+      "current": 1101,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 1101,
+      "current": 1102,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 1102,
+      "current": 1103,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 1103,
+      "current": 1104,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 1104,
+      "current": 1106,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 1106,
+      "current": 1107,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-11",
+      "previous": 1107,
+      "current": 1107,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 1107,
+      "current": 1108,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 1108,
+      "current": 1111,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 1111,
+      "current": 1114,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 1114,
+      "current": 1115,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 1115,
+      "current": 1119,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 1119,
+      "current": 1121,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 1121,
+      "current": 1123,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-20",
+      "previous": 1123,
+      "current": 1125,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 1125,
+      "current": 1127,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-23",
+      "previous": 1127,
+      "current": 1129,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 1129,
+      "current": 1132,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 1132,
+      "current": 1134,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-27",
+      "previous": 1134,
+      "current": 1137,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009888436676",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 1137,
+      "current": 1139,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 44,
+      "current": 44,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 44,
+      "current": 46,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 46,
+      "current": 49,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 49,
+      "current": 50,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 50,
+      "current": 52,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-05",
+      "previous": 52,
+      "current": 54,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-08",
+      "previous": 54,
+      "current": 56,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 56,
+      "current": 56,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-14",
+      "previous": 56,
+      "current": 58,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 58,
+      "current": 59,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-17",
+      "previous": 59,
+      "current": 61,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-19",
+      "previous": 61,
+      "current": 62,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 62,
+      "current": 65,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-22",
+      "previous": 65,
+      "current": 66,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 66,
+      "current": 68,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011748504223",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-27",
+      "previous": 68,
+      "current": 71,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 256,
+      "current": 258,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 258,
+      "current": 262,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 262,
+      "current": 268,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 268,
+      "current": 270,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-04",
+      "previous": 270,
+      "current": 275,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-06",
+      "previous": 275,
+      "current": 276,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 276,
+      "current": 282,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 282,
+      "current": 283,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 283,
+      "current": 282,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-11",
+      "previous": 282,
+      "current": 283,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 283,
+      "current": 284,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 284,
+      "current": 284,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 284,
+      "current": 285,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 285,
+      "current": 287,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-17",
+      "previous": 287,
+      "current": 289,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 289,
+      "current": 290,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 290,
+      "current": 291,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 291,
+      "current": 292,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 292,
+      "current": 294,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 294,
+      "current": 294,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-24",
+      "previous": 294,
+      "current": 295,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009794263760",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 295,
+      "current": 296,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 1746,
+      "current": 1778,
+      "delta": 32,
+      "counted": 32
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 1778,
+      "current": 1853,
+      "delta": 75,
+      "counted": 75
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 1853,
+      "current": 1914,
+      "delta": 61,
+      "counted": 61
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 1914,
+      "current": 1956,
+      "delta": 42,
+      "counted": 42
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 1956,
+      "current": 2000,
+      "delta": 44,
+      "counted": 44
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 2000,
+      "current": 2009,
+      "delta": 9,
+      "counted": 9
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 2009,
+      "current": 2039,
+      "delta": 30,
+      "counted": 30
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 2039,
+      "current": 2111,
+      "delta": 72,
+      "counted": 72
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 2111,
+      "current": 2135,
+      "delta": 24,
+      "counted": 24
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 2135,
+      "current": 2172,
+      "delta": 37,
+      "counted": 37
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 2172,
+      "current": 2210,
+      "delta": 38,
+      "counted": 38
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 2210,
+      "current": 2212,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 2212,
+      "current": 2214,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 2214,
+      "current": 2216,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 2216,
+      "current": 2217,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 2217,
+      "current": 2219,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 2219,
+      "current": 2222,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 2222,
+      "current": 2225,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 2225,
+      "current": 2231,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 2231,
+      "current": 2234,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 2234,
+      "current": 2236,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 2236,
+      "current": 2237,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 2237,
+      "current": 2238,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 2238,
+      "current": 2239,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 2239,
+      "current": 2241,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 2241,
+      "current": 2245,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 2245,
+      "current": 2248,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 2248,
+      "current": 2251,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 2251,
+      "current": 2254,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009826216122",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 2254,
+      "current": 2255,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 276,
+      "current": 276,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 276,
+      "current": 273,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 273,
+      "current": 275,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 275,
+      "current": 272,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 272,
+      "current": 271,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-05",
+      "previous": 271,
+      "current": 267,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 267,
+      "current": 266,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-08",
+      "previous": 266,
+      "current": 267,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 267,
+      "current": 267,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 267,
+      "current": 265,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-12",
+      "previous": 265,
+      "current": 266,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 266,
+      "current": 265,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-15",
+      "previous": 265,
+      "current": 265,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 265,
+      "current": 266,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 266,
+      "current": 262,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-19",
+      "previous": 262,
+      "current": 257,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 257,
+      "current": 251,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 251,
+      "current": 251,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 251,
+      "current": 252,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 252,
+      "current": 250,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-25",
+      "previous": 250,
+      "current": 247,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 247,
+      "current": 245,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 245,
+      "current": 243,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007307495994",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 243,
+      "current": 242,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 235,
+      "current": 232,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 232,
+      "current": 234,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 234,
+      "current": 236,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 236,
+      "current": 239,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 239,
+      "current": 239,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-05",
+      "previous": 239,
+      "current": 236,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 236,
+      "current": 238,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 238,
+      "current": 240,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 240,
+      "current": 242,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 242,
+      "current": 242,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-11",
+      "previous": 242,
+      "current": 242,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 242,
+      "current": 243,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 243,
+      "current": 238,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 238,
+      "current": 238,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 238,
+      "current": 242,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 242,
+      "current": 241,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 241,
+      "current": 242,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 242,
+      "current": 241,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-20",
+      "previous": 241,
+      "current": 240,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-23",
+      "previous": 240,
+      "current": 238,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 238,
+      "current": 236,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-26",
+      "previous": 236,
+      "current": 234,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310601960",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-28",
+      "previous": 234,
+      "current": 232,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 866,
+      "current": 864,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 864,
+      "current": 861,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 861,
+      "current": 859,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 859,
+      "current": 853,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 853,
+      "current": 844,
+      "delta": -9,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 844,
+      "current": 837,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 837,
+      "current": 827,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 827,
+      "current": 819,
+      "delta": -8,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 819,
+      "current": 818,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 818,
+      "current": 817,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 817,
+      "current": 810,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-11",
+      "previous": 810,
+      "current": 809,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 809,
+      "current": 805,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 805,
+      "current": 807,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 807,
+      "current": 797,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 797,
+      "current": 791,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 791,
+      "current": 782,
+      "delta": -9,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 782,
+      "current": 779,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 779,
+      "current": 774,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 774,
+      "current": 773,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 773,
+      "current": 770,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-22",
+      "previous": 770,
+      "current": 770,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 770,
+      "current": 765,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 765,
+      "current": 763,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 763,
+      "current": 761,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 761,
+      "current": 753,
+      "delta": -8,
+      "counted": 0
+    },
+    {
+      "id": "1005005310762179",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 753,
+      "current": 753,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 1957,
+      "current": 1957,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 1957,
+      "current": 1956,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 1956,
+      "current": 1955,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 1955,
+      "current": 1946,
+      "delta": -9,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 1946,
+      "current": 1941,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 1941,
+      "current": 1931,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 1931,
+      "current": 1938,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 1938,
+      "current": 1938,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 1938,
+      "current": 1939,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 1939,
+      "current": 1946,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 1946,
+      "current": 1942,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 1942,
+      "current": 1943,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 1943,
+      "current": 1944,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 1944,
+      "current": 1945,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-14",
+      "previous": 1945,
+      "current": 1946,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 1946,
+      "current": 1947,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 1947,
+      "current": 1945,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 1945,
+      "current": 1919,
+      "delta": -26,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 1919,
+      "current": 1912,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 1912,
+      "current": 1902,
+      "delta": -10,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 1902,
+      "current": 1894,
+      "delta": -8,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 1894,
+      "current": 1879,
+      "delta": -15,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 1879,
+      "current": 1873,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 1873,
+      "current": 1858,
+      "delta": -15,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 1858,
+      "current": 1845,
+      "delta": -13,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 1845,
+      "current": 1843,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 1843,
+      "current": 1826,
+      "delta": -17,
+      "counted": 0
+    },
+    {
+      "id": "1005005336081868",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-28",
+      "previous": 1826,
+      "current": 1824,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-02",
+      "previous": 31,
+      "current": 31,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-02",
+      "previous": 31,
+      "current": 30,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-04",
+      "previous": 30,
+      "current": 29,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-07",
+      "previous": 29,
+      "current": 30,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 30,
+      "current": 29,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-12",
+      "previous": 29,
+      "current": 28,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-21",
+      "previous": 28,
+      "current": 27,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 27,
+      "current": 26,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 26,
+      "current": 24,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007097522394",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 24,
+      "current": 23,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005010720214769",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 161,
+      "current": 162,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005010720214769",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-01",
+      "previous": 162,
+      "current": 158,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005010657350921",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 892,
+      "current": 919,
+      "delta": 27,
+      "counted": 27
+    },
+    {
+      "id": "1005010657350921",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-01",
+      "previous": 919,
+      "current": 937,
+      "delta": 18,
+      "counted": 18
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 101,
+      "current": 102,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 102,
+      "current": 103,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-02",
+      "previous": 103,
+      "current": 102,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 102,
+      "current": 99,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 99,
+      "current": 97,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-07",
+      "previous": 97,
+      "current": 96,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-10",
+      "previous": 96,
+      "current": 94,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 94,
+      "current": 93,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 93,
+      "current": 91,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 91,
+      "current": 89,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 89,
+      "current": 87,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 87,
+      "current": 86,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-17",
+      "previous": 86,
+      "current": 85,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 85,
+      "current": 78,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 78,
+      "current": 77,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 77,
+      "current": 76,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 76,
+      "current": 76,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 76,
+      "current": 75,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 75,
+      "current": 73,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 73,
+      "current": 72,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 72,
+      "current": 70,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 70,
+      "current": 69,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512384221",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-28",
+      "previous": 69,
+      "current": 68,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 100,
+      "current": 99,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 99,
+      "current": 98,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 98,
+      "current": 96,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 96,
+      "current": 97,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 97,
+      "current": 98,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-05",
+      "previous": 98,
+      "current": 99,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 99,
+      "current": 101,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 101,
+      "current": 100,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-09",
+      "previous": 100,
+      "current": 98,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 98,
+      "current": 95,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 95,
+      "current": 96,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 96,
+      "current": 95,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-14",
+      "previous": 95,
+      "current": 96,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-16",
+      "previous": 96,
+      "current": 97,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 97,
+      "current": 94,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 94,
+      "current": 91,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-20",
+      "previous": 91,
+      "current": 89,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 89,
+      "current": 88,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 88,
+      "current": 87,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-24",
+      "previous": 87,
+      "current": 85,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 85,
+      "current": 84,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 84,
+      "current": 81,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007512381212",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 81,
+      "current": 78,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-03",
+      "previousDate": "2026-05-31",
+      "previous": 183,
+      "current": 184,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 184,
+      "current": 186,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 186,
+      "current": 189,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 189,
+      "current": 190,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 190,
+      "current": 191,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 191,
+      "current": 193,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 193,
+      "current": 194,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 194,
+      "current": 194,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 194,
+      "current": 195,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 195,
+      "current": 195,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 195,
+      "current": 197,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-13",
+      "previous": 197,
+      "current": 199,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 199,
+      "current": 200,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-16",
+      "previous": 200,
+      "current": 201,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 201,
+      "current": 202,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-20",
+      "previous": 202,
+      "current": 203,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 203,
+      "current": 205,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 205,
+      "current": 207,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 207,
+      "current": 207,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-25",
+      "previous": 207,
+      "current": 208,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 208,
+      "current": 209,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005006141055543",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 209,
+      "current": 208,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 25,
+      "current": 25,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 25,
+      "current": 26,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 26,
+      "current": 29,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-03",
+      "previous": 29,
+      "current": 30,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 30,
+      "current": 31,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 31,
+      "current": 33,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-09",
+      "previous": 33,
+      "current": 34,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-11",
+      "previous": 34,
+      "current": 35,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-16",
+      "previous": 35,
+      "current": 36,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-18",
+      "previous": 36,
+      "current": 37,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-22",
+      "previous": 37,
+      "current": 38,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012088200569",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 38,
+      "current": 39,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012198627416",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 18,
+      "current": 18,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005012198627416",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-01",
+      "previous": 18,
+      "current": 19,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012198627416",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-05",
+      "previous": 19,
+      "current": 19,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005008003445535",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-07",
+      "previous": 12,
+      "current": 12,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005008003445535",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-07",
+      "previous": 12,
+      "current": 10,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005008003445535",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 10,
+      "current": 7,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005008003445535",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-19",
+      "previous": 7,
+      "current": 13,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005008003445535",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 13,
+      "current": 14,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 1907,
+      "current": 1929,
+      "delta": 22,
+      "counted": 22
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 1929,
+      "current": 1963,
+      "delta": 34,
+      "counted": 34
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 1963,
+      "current": 1975,
+      "delta": 12,
+      "counted": 12
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 1975,
+      "current": 1971,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 1971,
+      "current": 1997,
+      "delta": 26,
+      "counted": 26
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 1997,
+      "current": 2004,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 2004,
+      "current": 2010,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 2010,
+      "current": 2023,
+      "delta": 13,
+      "counted": 13
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 2023,
+      "current": 2025,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 2025,
+      "current": 2036,
+      "delta": 11,
+      "counted": 11
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 2036,
+      "current": 2039,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 2039,
+      "current": 2044,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 2044,
+      "current": 2041,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 2041,
+      "current": 2037,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 2037,
+      "current": 2044,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 2044,
+      "current": 2038,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 2038,
+      "current": 2048,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 2048,
+      "current": 2045,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 2045,
+      "current": 2040,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 2040,
+      "current": 2035,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 2035,
+      "current": 2036,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 2036,
+      "current": 2028,
+      "delta": -8,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 2028,
+      "current": 2026,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 2026,
+      "current": 2022,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 2022,
+      "current": 2021,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 2021,
+      "current": 2008,
+      "delta": -13,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 2008,
+      "current": 2006,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 2006,
+      "current": 2000,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 2000,
+      "current": 2001,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005008690711369",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 2001,
+      "current": 1999,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-06",
+      "previous": 303,
+      "current": 303,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-06",
+      "previous": 303,
+      "current": 304,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-09",
+      "previous": 304,
+      "current": 305,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 305,
+      "current": 306,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-12",
+      "previous": 306,
+      "current": 308,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 308,
+      "current": 310,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 310,
+      "current": 314,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 314,
+      "current": 314,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 314,
+      "current": 315,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 315,
+      "current": 317,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-20",
+      "previous": 317,
+      "current": 318,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 318,
+      "current": 329,
+      "delta": 11,
+      "counted": 11
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 329,
+      "current": 328,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 328,
+      "current": 332,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 332,
+      "current": 332,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 332,
+      "current": 335,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 335,
+      "current": 337,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011636747237",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-28",
+      "previous": 337,
+      "current": 338,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 762,
+      "current": 822,
+      "delta": 60,
+      "counted": 60
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 822,
+      "current": 886,
+      "delta": 64,
+      "counted": 64
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 886,
+      "current": 911,
+      "delta": 25,
+      "counted": 25
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 911,
+      "current": 926,
+      "delta": 15,
+      "counted": 15
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 926,
+      "current": 945,
+      "delta": 19,
+      "counted": 19
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 945,
+      "current": 956,
+      "delta": 11,
+      "counted": 11
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 956,
+      "current": 962,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 962,
+      "current": 977,
+      "delta": 15,
+      "counted": 15
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 977,
+      "current": 997,
+      "delta": 20,
+      "counted": 20
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 997,
+      "current": 1002,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 1002,
+      "current": 1015,
+      "delta": 13,
+      "counted": 13
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 1015,
+      "current": 1017,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 1017,
+      "current": 1018,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 1018,
+      "current": 1016,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 1016,
+      "current": 1016,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 1016,
+      "current": 1021,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 1021,
+      "current": 1025,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 1025,
+      "current": 1040,
+      "delta": 15,
+      "counted": 15
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 1040,
+      "current": 1050,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 1050,
+      "current": 1061,
+      "delta": 11,
+      "counted": 11
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 1061,
+      "current": 1068,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 1068,
+      "current": 1070,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 1070,
+      "current": 1071,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 1071,
+      "current": 1076,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 1076,
+      "current": 1079,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 1079,
+      "current": 1080,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 1080,
+      "current": 1084,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 1084,
+      "current": 1089,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 1089,
+      "current": 1093,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005011637456829",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 1093,
+      "current": 1097,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 10,
+      "current": 10,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 10,
+      "current": 13,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 13,
+      "current": 22,
+      "delta": 9,
+      "counted": 9
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 22,
+      "current": 25,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 25,
+      "current": 35,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 35,
+      "current": 39,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 39,
+      "current": 42,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 42,
+      "current": 46,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 46,
+      "current": 50,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 50,
+      "current": 55,
+      "delta": 5,
+      "counted": 5
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 55,
+      "current": 62,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 62,
+      "current": 68,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 68,
+      "current": 70,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 70,
+      "current": 74,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 74,
+      "current": 78,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 78,
+      "current": 86,
+      "delta": 8,
+      "counted": 8
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 86,
+      "current": 94,
+      "delta": 8,
+      "counted": 8
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 94,
+      "current": 97,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 97,
+      "current": 101,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 101,
+      "current": 102,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 102,
+      "current": 103,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 103,
+      "current": 104,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 104,
+      "current": 107,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 107,
+      "current": 111,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 111,
+      "current": 113,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 113,
+      "current": 115,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 115,
+      "current": 117,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 117,
+      "current": 119,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005012378760415",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 119,
+      "current": 120,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 15,
+      "current": 15,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-01",
+      "previous": 15,
+      "current": 16,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-04",
+      "previous": 16,
+      "current": 17,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 17,
+      "current": 18,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-09",
+      "previous": 18,
+      "current": 19,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-11",
+      "previous": 19,
+      "current": 21,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 21,
+      "current": 22,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 22,
+      "current": 23,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005011707901920",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-24",
+      "previous": 23,
+      "current": 22,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 184,
+      "current": 190,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 190,
+      "current": 190,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 190,
+      "current": 194,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 194,
+      "current": 192,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 192,
+      "current": 190,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 190,
+      "current": 192,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 192,
+      "current": 188,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 188,
+      "current": 198,
+      "delta": 10,
+      "counted": 10
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-08",
+      "previous": 198,
+      "current": 204,
+      "delta": 6,
+      "counted": 6
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 204,
+      "current": 205,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 205,
+      "current": 205,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 205,
+      "current": 206,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 206,
+      "current": 203,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 203,
+      "current": 204,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-15",
+      "previous": 204,
+      "current": 205,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-17",
+      "previous": 205,
+      "current": 202,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 202,
+      "current": 196,
+      "delta": -6,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 196,
+      "current": 197,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 197,
+      "current": 195,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 195,
+      "current": 191,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 191,
+      "current": 189,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 189,
+      "current": 189,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 189,
+      "current": 185,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 185,
+      "current": 184,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 184,
+      "current": 180,
+      "delta": -4,
+      "counted": 0
+    },
+    {
+      "id": "1005007821807595",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 180,
+      "current": 177,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-01",
+      "previousDate": "2026-06-01",
+      "previous": 454,
+      "current": 454,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-01",
+      "previous": 454,
+      "current": 468,
+      "delta": 14,
+      "counted": 14
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-03",
+      "previous": 468,
+      "current": 475,
+      "delta": 7,
+      "counted": 7
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-06",
+      "previousDate": "2026-06-05",
+      "previous": 475,
+      "current": 476,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-06",
+      "previous": 476,
+      "current": 478,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 478,
+      "current": 482,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-08",
+      "previous": 482,
+      "current": 486,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 486,
+      "current": 490,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-12",
+      "previous": 490,
+      "current": 493,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-14",
+      "previous": 493,
+      "current": 493,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 493,
+      "current": 495,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 495,
+      "current": 496,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 496,
+      "current": 500,
+      "delta": 4,
+      "counted": 4
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 500,
+      "current": 501,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 501,
+      "current": 503,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-21",
+      "previous": 503,
+      "current": 505,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 505,
+      "current": 507,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 507,
+      "current": 508,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-25",
+      "previous": 508,
+      "current": 509,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 509,
+      "current": 510,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 510,
+      "current": 510,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009986822359",
+      "date": "2026-06-30",
+      "previousDate": "2026-06-29",
+      "previous": 510,
+      "current": 510,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-02",
+      "previous": 276,
+      "current": 276,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 276,
+      "current": 277,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 277,
+      "current": 278,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-04",
+      "previous": 278,
+      "current": 277,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-11",
+      "previous": 277,
+      "current": 278,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-13",
+      "previous": 278,
+      "current": 279,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 279,
+      "current": 280,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-17",
+      "previous": 280,
+      "current": 281,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 281,
+      "current": 282,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 282,
+      "current": 283,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 283,
+      "current": 284,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-23",
+      "previous": 284,
+      "current": 284,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009152897202",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 284,
+      "current": 284,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-02",
+      "previous": 155,
+      "current": 155,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 155,
+      "current": 156,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 156,
+      "current": 157,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-04",
+      "previous": 157,
+      "current": 158,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 158,
+      "current": 159,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-08",
+      "previous": 159,
+      "current": 161,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-12",
+      "previous": 161,
+      "current": 163,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 163,
+      "current": 165,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 165,
+      "current": 167,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 167,
+      "current": 168,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 168,
+      "current": 170,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 170,
+      "current": 171,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 171,
+      "current": 172,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005009453492975",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-22",
+      "previous": 172,
+      "current": 173,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-01",
+      "previousDate": "2026-05-31",
+      "previous": 409,
+      "current": 411,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-02",
+      "previousDate": "2026-06-01",
+      "previous": 411,
+      "current": 414,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-03",
+      "previousDate": "2026-06-02",
+      "previous": 414,
+      "current": 415,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-04",
+      "previousDate": "2026-06-03",
+      "previous": 415,
+      "current": 413,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-05",
+      "previousDate": "2026-06-04",
+      "previous": 413,
+      "current": 414,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-07",
+      "previousDate": "2026-06-05",
+      "previous": 414,
+      "current": 416,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-07",
+      "previous": 416,
+      "current": 419,
+      "delta": 3,
+      "counted": 3
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-08",
+      "previous": 419,
+      "current": 421,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 421,
+      "current": 422,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 422,
+      "current": 421,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-12",
+      "previous": 421,
+      "current": 423,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-15",
+      "previousDate": "2026-06-14",
+      "previous": 423,
+      "current": 421,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-15",
+      "previous": 421,
+      "current": 423,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-17",
+      "previousDate": "2026-06-16",
+      "previous": 423,
+      "current": 424,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-18",
+      "previousDate": "2026-06-17",
+      "previous": 424,
+      "current": 426,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-19",
+      "previousDate": "2026-06-18",
+      "previous": 426,
+      "current": 424,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-20",
+      "previousDate": "2026-06-19",
+      "previous": 424,
+      "current": 421,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-20",
+      "previous": 421,
+      "current": 416,
+      "delta": -5,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 416,
+      "current": 413,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 413,
+      "current": 410,
+      "delta": -3,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-24",
+      "previousDate": "2026-06-23",
+      "previous": 410,
+      "current": 409,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-24",
+      "previous": 409,
+      "current": 407,
+      "delta": -2,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 407,
+      "current": 407,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 407,
+      "current": 409,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 409,
+      "current": 402,
+      "delta": -7,
+      "counted": 0
+    },
+    {
+      "id": "1005003968783405",
+      "date": "2026-06-29",
+      "previousDate": "2026-06-28",
+      "previous": 402,
+      "current": 403,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-02",
+      "previousDate": "2026-05-31",
+      "previous": 48,
+      "current": 50,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-08",
+      "previousDate": "2026-06-02",
+      "previous": 50,
+      "current": 52,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-09",
+      "previousDate": "2026-06-08",
+      "previous": 52,
+      "current": 53,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-10",
+      "previousDate": "2026-06-09",
+      "previous": 53,
+      "current": 52,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-11",
+      "previousDate": "2026-06-10",
+      "previous": 52,
+      "current": 51,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-12",
+      "previousDate": "2026-06-11",
+      "previous": 51,
+      "current": 50,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-13",
+      "previousDate": "2026-06-12",
+      "previous": 50,
+      "current": 50,
+      "delta": 0,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-14",
+      "previousDate": "2026-06-13",
+      "previous": 50,
+      "current": 49,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-16",
+      "previousDate": "2026-06-14",
+      "previous": 49,
+      "current": 48,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-21",
+      "previousDate": "2026-06-16",
+      "previous": 48,
+      "current": 47,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-22",
+      "previousDate": "2026-06-21",
+      "previous": 47,
+      "current": 49,
+      "delta": 2,
+      "counted": 2
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-23",
+      "previousDate": "2026-06-22",
+      "previous": 49,
+      "current": 48,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-25",
+      "previousDate": "2026-06-23",
+      "previous": 48,
+      "current": 47,
+      "delta": -1,
+      "counted": 0
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-26",
+      "previousDate": "2026-06-25",
+      "previous": 47,
+      "current": 48,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-27",
+      "previousDate": "2026-06-26",
+      "previous": 48,
+      "current": 49,
+      "delta": 1,
+      "counted": 1
+    },
+    {
+      "id": "1005005638279847",
+      "date": "2026-06-28",
+      "previousDate": "2026-06-27",
+      "previous": 49,
+      "current": 50,
+      "delta": 1,
+      "counted": 1
+    }
+  ],
+  "geoid": [
+    {
+      "product": "VE200",
+      "manual": 70,
+      "new": null,
+      "diff": null
+    },
+    {
+      "product": "X2max",
+      "manual": 35,
+      "new": 35,
+      "diff": 0
+    },
+    {
+      "product": "CC600",
+      "manual": 121,
+      "new": null,
+      "diff": null
+    },
+    {
+      "product": "G/G+",
+      "manual": 70,
+      "new": 81,
+      "diff": 11
+    },
+    {
+      "product": "G3/G3+",
+      "manual": 624,
+      "new": 621,
+      "diff": -3
+    },
+    {
+      "product": "bsc100S/MAX",
+      "manual": 756,
+      "new": 756,
+      "diff": 0
+    },
+    {
+      "product": "bsc200",
+      "manual": 1477,
+      "new": 1658,
+      "diff": 181
+    },
+    {
+      "product": "bsc200S",
+      "manual": 82,
+      "new": null,
+      "diff": null
+    },
+    {
+      "product": "BC107",
+      "manual": 48,
+      "new": 47,
+      "diff": -1
+    },
+    {
+      "product": "CS600",
+      "manual": 46,
+      "new": 46,
+      "diff": 0
+    },
+    {
+      "product": "CS500",
+      "manual": 10,
+      "new": 10,
+      "diff": 0
+    },
+    {
+      "product": "M1",
+      "manual": 42,
+      "new": 41,
+      "diff": -1
+    },
+    {
+      "product": "M2",
+      "manual": 7,
+      "new": 7,
+      "diff": 0
+    },
+    {
+      "product": "M3",
+      "manual": 160,
+      "new": 160,
+      "diff": 0
+    },
+    {
+      "product": "PM500",
+      "manual": 80,
+      "new": null,
+      "diff": null
+    },
+    {
+      "product": "盘爪功率计",
+      "manual": 9,
+      "new": 8,
+      "diff": -1
+    }
+  ]
+}

@@ -192,6 +192,27 @@ const note = computed(() => {
       </div>
 
       <section class="run-detail-section">
+        <h3 class="detail-section-title">运行参数</h3>
+        <div v-if="shown?.parameters?.length" class="run-detail-facts">
+          <div v-for="parameter in shown.parameters" :key="parameter.key" class="fact">
+            <span class="fact-label">{{ parameter.label }}</span>
+            <span class="fact-value break-all whitespace-pre-wrap">{{
+              parameter.value === null
+                ? '未填写'
+                : typeof parameter.value === 'boolean'
+                  ? parameter.value
+                    ? '是'
+                    : '否'
+                  : parameter.value
+            }}</span>
+          </div>
+        </div>
+        <p v-else class="muted">
+          {{ shown?.parameters ? '此流程没有运行参数' : '此历史记录未保存参数快照' }}
+        </p>
+      </section>
+
+      <section class="run-detail-section">
         <h3 class="detail-section-title">调用次数</h3>
         <div v-if="shown?.callCounts" class="run-detail-facts">
           <div class="fact">

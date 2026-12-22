@@ -1,0 +1,32 @@
+[
+  {
+    "month": "2026-06",
+    "ok": true,
+    "summaryRepairRunId": null
+  },
+  {
+    "month": "2026-07",
+    "ok": true,
+    "summaryRepairRunId": null
+  },
+  {
+    "month": "2026-08",
+    "ok": true,
+    "summaryRepairRunId": null
+  },
+  {
+    "month": "2026-09",
+    "ok": true,
+    "summaryRepairRunId": null
+  },
+  {
+    "month": "2026-10",
+    "ok": true,
+    "summaryRepairRunId": "45a633a1-36de-43db-bd7f-2811a51e7660"
+  },
+  {
+    "month": "2026-11",
+    "ok": true,
+    "summaryRepairRunId": "7f80fc01-e519-4440-b9d7-0a8c97d0bdd0"
+  }
+]

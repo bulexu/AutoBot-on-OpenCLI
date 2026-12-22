@@ -10,9 +10,13 @@ for (const name of [
   'competitor-sales-declarative',
 ]) {
   test(name + ' groups valid records by month and product despite warnings', async () => {
-    const { workflow } = importFlowPackage(
+    const { workflow: packaged } = importFlowPackage(
       await readFile(new URL('../examples/' + name + '.flow', import.meta.url)),
     );
+    const workflow =
+      packaged.steps[0]?.op === 'script.run'
+        ? (packaged.steps[0].config as { workflow: typeof packaged }).workflow
+        : packaged;
     const step = workflow.steps.find(
       (step) => step.op === 'records.transform' && /summary/i.test(step.id),
     );
@@ -36,12 +40,13 @@ for (const name of [
     assert.equal(result.records.length, 3);
     const october = result.records.find((row) => row.月份 === '2026-10' && row.产品名 === 'A')!;
     const amazon = name === 'competitor-sales-declarative';
-    assert.equal(october[amazon ? '销量' : '国内线上销量'], 5);
-    assert.equal(october[amazon ? '预估销额' : '国内线上销额预估'], 80);
-    assert.equal(october[amazon ? '客单价' : '国内线上客单价'], 16);
+    const ixspy = name === 'ixspy-monthly-sales';
+    assert.equal(october[amazon || ixspy ? '销量' : '国内线上销量'], 5);
+    assert.equal(october[amazon ? '预估销额' : ixspy ? '销额预估' : '国内线上销额预估'], 80);
+    assert.equal(october[amazon || ixspy ? '客单价' : '国内线上客单价'], 16);
     assert.equal(october.产品线, '产品线一、产品线二');
     const november = result.records.find((row) => row.月份 === '2026-11')!;
-    assert.equal(november[amazon ? '客单价' : '国内线上客单价'], 0);
+    assert.equal(november[amazon || ixspy ? '客单价' : '国内线上客单价'], 0);
     const writer = workflow.steps.find(
       (step) => step.op === 'bitable.upsert' && /summary/i.test(step.id),
     );
@@ -56,55 +61,13 @@ for (const name of [
   });
 }
 
-test('ixspy stops requests after exhausted credits and retains collected records', async () => {
-  const { executeFlow } = await import('../src/runtime/execute.ts');
+test('ixspy sums website order.inc directly without cumulative differencing', async () => {
   const definition = JSON.parse(
     await readFile(new URL('../examples/ixspy-monthly-sales.json', import.meta.url), 'utf8'),
   );
-  const step = definition.workflow.steps.find((step: { id: string }) => step.id === 'trends');
-  let calls = 0;
-  const collected: Record<string, unknown>[] = [];
-  await executeFlow(
-    definition.manifest,
-    {
-      steps: [
-        {
-          id: 'requests',
-          op: 'records.transform',
-          sources: [],
-          expression: '{"records":[{"product_id":1},{"product_id":2},{"product_id":3}]}',
-        },
-        { ...step, bind: { body: { product_id: 'product_id' } } },
-      ],
-    },
-    {
-      mode: 'replay',
-      inputs: { requestIntervalMs: 0 },
-      credentials: new Map([
-        ['ixspy-authorization', { origin: 'https://open.ixspy.com', value: 'fixture' }],
-      ]),
-      fetch: async () =>
-        Response.json(
-          ++calls === 1
-            ? { error: { code: 0 }, data: {} }
-            : { error: { code: 5024, message: '积分不足' } },
-        ),
-      savePage: (id, _page, rows) => {
-        if (id === 'trends') collected.push(...rows);
-      },
-    },
+  const step = definition.workflow.steps[0].config.workflow.steps.find(
+    (step: { id: string }) => step.id === 'monthly',
   );
-  assert.equal(calls, 2);
-  assert.equal(collected.length, 3);
-  assert.match(String(collected[2].error), /积分已耗尽/);
-  assert.equal((collected[0].response as { error: { code: number } }).error.code, 0);
-});
-
-test('ixspy always uses earliest and latest in-month records', async () => {
-  const definition = JSON.parse(
-    await readFile(new URL('../examples/ixspy-monthly-sales.json', import.meta.url), 'utf8'),
-  );
-  const step = definition.workflow.steps.find((step: { id: string }) => step.id === 'monthly');
   const calculate = async (points: unknown[]) =>
     (await flowExpression(step.expression)({
       inputs: { month: '2026-11' },
@@ -120,31 +83,46 @@ test('ixspy always uses earliest and latest in-month records', async () => {
               product: 'A',
               group: '["A","line","company"]',
             },
-            response: { error: { code: 0 }, data: { trend_data: points } },
+            response: { error: { code: 0 }, data: { daily: points } },
           },
         ],
       },
-    })) as { records: { fields?: { 销量: number }; warning?: string }[] };
-  const points = [
-    { date: '2026-11-30', total_sales: '110', price: '5' },
-    { date: '2026-11-03', total_sales: '100', price: '5' },
-  ];
-  const fallback = await calculate(points);
-  assert.equal(fallback.records[0].fields?.销量, 10);
-  assert.match(fallback.records[0].warning ?? '', /2026-11-03 至 2026-11-30/);
-  const baseline = await calculate([
-    ...points,
-    { date: '2026-10-31', total_sales: '90', price: '5' },
+    })) as { records: { fields?: { 销量: number }; warning?: string; notice?: string }[] };
+  const direct = await calculate([
+    { date: '2026-11-01', inc: 76, price: '5' },
+    { date: '2026-11-02', inc: -171, price: '5' },
+    { date: '2026-11-30', inc: 241, price: '5' },
   ]);
-  assert.equal(baseline.records[0].fields?.销量, 10);
-  assert.match(baseline.records[0].warning ?? '', /2026-11-03 至 2026-11-30/);
-  const declining = await calculate([
-    points[1],
-    { date: '2026-11-30', total_sales: '80', price: '5' },
-  ]);
-  assert.equal(declining.records[0].fields?.销量, 0);
-  assert.match(declining.records[0].warning ?? '', /差值为负/);
+  assert.equal(direct.records[0].fields?.销量, 317);
+  const negative = await calculate([{ date: '2026-11-30', inc: -5, price: '5' }]);
+  assert.equal(negative.records[0].fields?.销量, 0);
   const empty = await calculate([]);
-  assert.equal(empty.records[0].fields?.销量, 0);
-  assert.match(empty.records[0].warning ?? '', /未返回数据/);
+  assert.equal(empty.records[0].fields, undefined);
+  assert.match(empty.records[0].warning ?? '', /未返回 order.inc 数据/);
+});
+
+test('ixspy skips an empty product id without aborting other candidates', async () => {
+  const definition = JSON.parse(
+    await readFile(new URL('../examples/ixspy-monthly-sales.json', import.meta.url), 'utf8'),
+  );
+  const step = definition.workflow.steps[0].config.workflow.steps.find(
+    (step: { id: string }) => step.id === 'candidates',
+  );
+  const result = (await flowExpression(step.expression)({
+    inputs: { month: '2026-11' },
+    sources: {
+      products: [
+        { 产品名: 'T3', 产品线: '骑行台', 公司: 'CYCPLUS', 监控状态: '监控中', 产品ID: null },
+        {
+          产品名: 'T2',
+          产品线: '骑行台',
+          公司: 'CYCPLUS',
+          监控状态: '监控中',
+          产品ID: '1005003968783405',
+        },
+      ],
+    },
+  })) as { records: { product_id?: number; warning?: string }[] };
+  assert.equal(result.records.filter((row) => row.product_id).length, 1);
+  assert.match(result.records.find((row) => row.warning)?.warning ?? '', /缺少产品 ID/);
 });

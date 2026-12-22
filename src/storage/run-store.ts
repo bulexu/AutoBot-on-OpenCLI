@@ -33,6 +33,10 @@ export class RunStore {
         opencli INTEGER NOT NULL DEFAULT 0,
         larkcli INTEGER NOT NULL DEFAULT 0
       );
+      CREATE TABLE IF NOT EXISTS run_parameters (
+        run_id TEXT PRIMARY KEY REFERENCES runs(id) ON DELETE CASCADE,
+        parameters TEXT NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS run_pages (
         run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
         step_id TEXT NOT NULL,
@@ -97,6 +101,24 @@ export class RunStore {
       .prepare('SELECT api, opencli, larkcli FROM run_call_counts WHERE run_id = ?')
       .get(runId) as { api: number; opencli: number; larkcli: number } | undefined;
     return row ? { ...row } : undefined;
+  }
+
+  saveParameters(
+    runId: string,
+    parameters: { key: string; label: string; value: string | number | boolean | null }[],
+  ) {
+    this.db
+      .prepare('INSERT INTO run_parameters (run_id, parameters) VALUES (?, ?)')
+      .run(runId, JSON.stringify(parameters));
+  }
+
+  parameters(
+    runId: string,
+  ): { key: string; label: string; value: string | number | boolean | null }[] | undefined {
+    const row = this.db
+      .prepare('SELECT parameters FROM run_parameters WHERE run_id = ?')
+      .get(runId) as { parameters: string } | undefined;
+    return row ? JSON.parse(row.parameters) : undefined;
   }
 
   savePage(runId: string, stepId: string, page: number, records: RecordData[]) {

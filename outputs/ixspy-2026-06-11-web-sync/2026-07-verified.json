@@ -1,0 +1,14 @@
+{
+  "month": "2026-07",
+  "runId": "a5513a75-29e7-42c8-b4df-8c01c0871192",
+  "verifiedDetails": 146,
+  "verifiedSummaries": 33,
+  "qty": 6888,
+  "amount": 5335848.518649996,
+  "summaryFields": [
+    "销量",
+    "客单价",
+    "销额预估"
+  ],
+  "source": "previously verified extraction"
+}

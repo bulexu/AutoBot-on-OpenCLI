@@ -15,6 +15,7 @@ import type { ExecutionOptions } from './execute.ts';
 import { describeProcessFailure, failureStep } from './failure.ts';
 import { bindServices, validateServiceBindings } from './service-bindings.ts';
 import type { ServiceBindings } from './service-bindings.ts';
+import { resolveInputs } from '../flow/inputs.ts';
 
 type RunnerOptions = {
   node: string;
@@ -108,9 +109,23 @@ export class OpenCliRunner {
 
   async run(request: RunRequest) {
     const snapshot = structuredClone(request);
-    validateFlow(snapshot.manifest, snapshot.workflow);
+    const validated = validateFlow(snapshot.manifest, snapshot.workflow);
+    const inputs = resolveInputs(
+      validated.manifest.inputs ?? [],
+      snapshot.bindings?.inputs ??
+        (snapshot.bindings?.month ? { month: snapshot.bindings.month } : {}),
+    );
+    snapshot.bindings = { ...snapshot.bindings, inputs };
     const store = new RunStore(this.options.database);
     const runId = store.enqueue(snapshot.taskId, snapshot.mode);
+    store.saveParameters(
+      runId,
+      (validated.manifest.inputs ?? []).map((input) => ({
+        key: input.key,
+        label: input.label,
+        value: inputs[input.key] ?? null,
+      })),
+    );
     store.close();
     return this.queue.run(async () => {
       const current = new RunStore(this.options.database);

@@ -463,7 +463,12 @@ else
         try {
           const run = store.recentRuns().find((item) => item.id === value);
           if (!run) throw new Error('未找到该执行记录');
-          return { ...run, steps: store.steps(value), callCounts: store.callCounts(value) };
+          return {
+            ...run,
+            steps: store.steps(value),
+            callCounts: store.callCounts(value),
+            parameters: store.parameters(value),
+          };
         } finally {
           store.close();
         }

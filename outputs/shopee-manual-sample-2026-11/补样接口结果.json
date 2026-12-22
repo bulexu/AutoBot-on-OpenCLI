@@ -1,0 +1,2006 @@
+[
+  {
+    "site": "sg",
+    "itemId": "27857111193",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "21813422987",
+    "product": "1050",
+    "days": 29,
+    "sales": 35,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 1,
+        "totalSales": 96
+      },
+      {
+        "timest": "2026-11-22",
+        "sales": 1,
+        "totalSales": 97
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 1,
+        "totalSales": 98
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 2,
+        "totalSales": 100
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 2,
+        "totalSales": 100
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 1,
+        "totalSales": 101
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 1,
+        "totalSales": 102
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 1,
+        "totalSales": 103
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 1,
+        "totalSales": 104
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 2,
+        "totalSales": 106
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 1,
+        "totalSales": 107
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 1,
+        "totalSales": 108
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 1,
+        "totalSales": 109
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 1,
+        "totalSales": 110
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 111
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 1,
+        "totalSales": 112
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 1,
+        "totalSales": 113
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 1,
+        "totalSales": 114
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 1,
+        "totalSales": 115
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 1,
+        "totalSales": 116
+      },
+      {
+        "timest": "2026-12-11",
+        "sales": 2,
+        "totalSales": 118
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 2,
+        "totalSales": 120
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 1,
+        "totalSales": 121
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 2,
+        "totalSales": 123
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 1,
+        "totalSales": 124
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 1,
+        "totalSales": 125
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 1,
+        "totalSales": 126
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 1,
+        "totalSales": 127
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 1,
+        "totalSales": 128
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 1,
+        "totalSales": 129
+      }
+    ]
+  },
+  {
+    "site": "my",
+    "itemId": "29360691233",
+    "product": "1050",
+    "days": 6,
+    "sales": 6,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-22",
+        "sales": 1,
+        "totalSales": 66
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 1,
+        "totalSales": 67
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 1,
+        "totalSales": 68
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 1,
+        "totalSales": 68
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 1,
+        "totalSales": 69
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 1,
+        "totalSales": 70
+      }
+    ]
+  },
+  {
+    "site": "sg",
+    "itemId": "29901814515",
+    "product": "CS300",
+    "days": 1,
+    "sales": 3,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-29",
+        "sales": 3,
+        "totalSales": 288
+      }
+    ]
+  },
+  {
+    "site": "vn",
+    "itemId": "20896558500",
+    "product": "CS300",
+    "days": 8,
+    "sales": 8,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-12-02",
+        "sales": 1,
+        "totalSales": 201
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 1,
+        "totalSales": 202
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 205
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 1,
+        "totalSales": 206
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 1,
+        "totalSales": 207
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 1,
+        "totalSales": 209
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 1,
+        "totalSales": 210
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 1,
+        "totalSales": 213
+      }
+    ]
+  },
+  {
+    "site": "ph",
+    "itemId": "29901814522",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "45758472809",
+    "product": "CS300",
+    "days": 5,
+    "sales": 5,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-28",
+        "sales": 1,
+        "totalSales": 46
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 1,
+        "totalSales": 47
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 1,
+        "totalSales": 48
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 1,
+        "totalSales": 53
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 56
+      }
+    ]
+  },
+  {
+    "site": "my",
+    "itemId": "24281768754",
+    "product": "CS300",
+    "days": 20,
+    "sales": 24,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 1,
+        "totalSales": 86
+      },
+      {
+        "timest": "2026-11-22",
+        "sales": 1,
+        "totalSales": 87
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 1,
+        "totalSales": 88
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 1,
+        "totalSales": 89
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 1,
+        "totalSales": 89
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 1,
+        "totalSales": 92
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 106
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 2,
+        "totalSales": 108
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 2,
+        "totalSales": 110
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 1,
+        "totalSales": 111
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 2,
+        "totalSales": 113
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 1,
+        "totalSales": 114
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 1,
+        "totalSales": 117
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 1,
+        "totalSales": 118
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 1,
+        "totalSales": 119
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 2,
+        "totalSales": 121
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 1,
+        "totalSales": 122
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 1,
+        "totalSales": 123
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 1,
+        "totalSales": 124
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 1,
+        "totalSales": 125
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 1,
+        "totalSales": 126
+      }
+    ]
+  },
+  {
+    "site": "vn",
+    "itemId": "27687880897",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "29966713435",
+    "product": "X2max",
+    "days": 28,
+    "sales": 62,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 2,
+        "totalSales": 668
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 2,
+        "totalSales": 670
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 2,
+        "totalSales": 672
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 2,
+        "totalSales": 672
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 2,
+        "totalSales": 674
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 2,
+        "totalSales": 676
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 2,
+        "totalSales": 678
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 2,
+        "totalSales": 680
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 2,
+        "totalSales": 682
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 2,
+        "totalSales": 684
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 2,
+        "totalSales": 686
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 2,
+        "totalSales": 688
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 2,
+        "totalSales": 690
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 2,
+        "totalSales": 692
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 3,
+        "totalSales": 695
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 2,
+        "totalSales": 697
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 2,
+        "totalSales": 699
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 2,
+        "totalSales": 701
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 2,
+        "totalSales": 703
+      },
+      {
+        "timest": "2026-12-11",
+        "sales": 2,
+        "totalSales": 705
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 3,
+        "totalSales": 708
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 3,
+        "totalSales": 711
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 3,
+        "totalSales": 714
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 2,
+        "totalSales": 716
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 3,
+        "totalSales": 719
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 2,
+        "totalSales": 721
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 2,
+        "totalSales": 723
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 2,
+        "totalSales": 725
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 3,
+        "totalSales": 728
+      }
+    ]
+  },
+  {
+    "site": "ph",
+    "itemId": "27187514280",
+    "product": "X2max",
+    "days": 27,
+    "sales": 57,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 2,
+        "totalSales": 801
+      },
+      {
+        "timest": "2026-11-22",
+        "sales": 2,
+        "totalSales": 803
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 2,
+        "totalSales": 805
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 2,
+        "totalSales": 807
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 2,
+        "totalSales": 807
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 2,
+        "totalSales": 809
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 2,
+        "totalSales": 811
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 2,
+        "totalSales": 813
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 2,
+        "totalSales": 815
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 2,
+        "totalSales": 817
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 2,
+        "totalSales": 819
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 2,
+        "totalSales": 821
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 2,
+        "totalSales": 823
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 2,
+        "totalSales": 825
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 2,
+        "totalSales": 827
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 2,
+        "totalSales": 829
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 2,
+        "totalSales": 831
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 2,
+        "totalSales": 833
+      },
+      {
+        "timest": "2026-12-11",
+        "sales": 2,
+        "totalSales": 835
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 3,
+        "totalSales": 838
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 2,
+        "totalSales": 840
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 2,
+        "totalSales": 842
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 2,
+        "totalSales": 844
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 2,
+        "totalSales": 846
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 3,
+        "totalSales": 849
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 3,
+        "totalSales": 852
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 2,
+        "totalSales": 854
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 2,
+        "totalSales": 856
+      }
+    ]
+  },
+  {
+    "site": "my",
+    "itemId": "43951377209",
+    "product": "XXpro",
+    "days": 28,
+    "sales": 28,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-22",
+        "sales": 1,
+        "totalSales": 180
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 1,
+        "totalSales": 181
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 1,
+        "totalSales": 182
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 1,
+        "totalSales": 182
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 1,
+        "totalSales": 180
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 1,
+        "totalSales": 181
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 1,
+        "totalSales": 182
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 1,
+        "totalSales": 183
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 1,
+        "totalSales": 184
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 1,
+        "totalSales": 185
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 1,
+        "totalSales": 186
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 1,
+        "totalSales": 187
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 1,
+        "totalSales": 188
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 189
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 1,
+        "totalSales": 190
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 1,
+        "totalSales": 191
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 1,
+        "totalSales": 192
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 1,
+        "totalSales": 193
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 1,
+        "totalSales": 194
+      },
+      {
+        "timest": "2026-12-11",
+        "sales": 1,
+        "totalSales": 195
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 1,
+        "totalSales": 196
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 1,
+        "totalSales": 197
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 1,
+        "totalSales": 198
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 1,
+        "totalSales": 199
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 1,
+        "totalSales": 200
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 1,
+        "totalSales": 201
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 1,
+        "totalSales": 202
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 1,
+        "totalSales": 203
+      }
+    ]
+  },
+  {
+    "site": "ph",
+    "itemId": "26329599187",
+    "product": "XXpro",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "21344073557",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "23088447591",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "21454440364",
+    "product": "bsc100S/MAX",
+    "days": 26,
+    "sales": 51,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 2,
+        "totalSales": 2555
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 2,
+        "totalSales": 2557
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 2,
+        "totalSales": 2559
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 2,
+        "totalSales": 2561
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 2,
+        "totalSales": 2563
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 2,
+        "totalSales": 2565
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 1,
+        "totalSales": 2566
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 2,
+        "totalSales": 2568
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 2,
+        "totalSales": 2570
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 2,
+        "totalSales": 2572
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 2,
+        "totalSales": 2574
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 2575
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 2,
+        "totalSales": 2577
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 2,
+        "totalSales": 2579
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 2,
+        "totalSales": 2581
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 2,
+        "totalSales": 2583
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 2,
+        "totalSales": 2585
+      },
+      {
+        "timest": "2026-12-11",
+        "sales": 2,
+        "totalSales": 2587
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 2,
+        "totalSales": 2589
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 2,
+        "totalSales": 2591
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 2,
+        "totalSales": 2593
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 2,
+        "totalSales": 2595
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 2,
+        "totalSales": 2597
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 2,
+        "totalSales": 2599
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 2,
+        "totalSales": 2601
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 3,
+        "totalSales": 2604
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 2,
+        "totalSales": 2606
+      }
+    ]
+  },
+  {
+    "site": "sg",
+    "itemId": "21275677843",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "23383336406",
+    "product": "bsc100S/MAX",
+    "days": 2,
+    "sales": 4,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-30",
+        "sales": 2,
+        "totalSales": 252
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 2,
+        "totalSales": 256
+      }
+    ]
+  },
+  {
+    "site": "ph",
+    "itemId": "19885220726",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "20690946118",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "21633285441",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "4777662614",
+    "product": "bsc100S/MAX",
+    "days": 29,
+    "sales": 38,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 1,
+        "totalSales": 215
+      },
+      {
+        "timest": "2026-11-22",
+        "sales": 2,
+        "totalSales": 217
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 1,
+        "totalSales": 218
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 2,
+        "totalSales": 220
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 2,
+        "totalSales": 220
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 1,
+        "totalSales": 221
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 1,
+        "totalSales": 222
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 1,
+        "totalSales": 223
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 2,
+        "totalSales": 225
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 1,
+        "totalSales": 226
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 1,
+        "totalSales": 227
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 1,
+        "totalSales": 228
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 1,
+        "totalSales": 229
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 1,
+        "totalSales": 230
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 231
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 2,
+        "totalSales": 233
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 1,
+        "totalSales": 234
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 1,
+        "totalSales": 235
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 1,
+        "totalSales": 236
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 1,
+        "totalSales": 237
+      },
+      {
+        "timest": "2026-12-11",
+        "sales": 2,
+        "totalSales": 239
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 1,
+        "totalSales": 240
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 1,
+        "totalSales": 241
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 1,
+        "totalSales": 242
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 2,
+        "totalSales": 244
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 1,
+        "totalSales": 245
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 1,
+        "totalSales": 246
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 2,
+        "totalSales": 248
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 1,
+        "totalSales": 249
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 2,
+        "totalSales": 251
+      }
+    ]
+  },
+  {
+    "site": "my",
+    "itemId": "14991075199",
+    "product": "bsc100S/MAX",
+    "days": 4,
+    "sales": 4,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-12-13",
+        "sales": 1,
+        "totalSales": 1910
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 1,
+        "totalSales": 1911
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 1,
+        "totalSales": 1001
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 1,
+        "totalSales": 1002
+      }
+    ]
+  },
+  {
+    "site": "th",
+    "itemId": "18878365623",
+    "product": "bsc100S/MAX",
+    "days": 24,
+    "sales": 24,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 1,
+        "totalSales": 3596
+      },
+      {
+        "timest": "2026-11-22",
+        "sales": 1,
+        "totalSales": 3597
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 1,
+        "totalSales": 3598
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 1,
+        "totalSales": 3599
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 1,
+        "totalSales": 3599
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 1,
+        "totalSales": 3600
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 1,
+        "totalSales": 3601
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 1,
+        "totalSales": 3602
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 1,
+        "totalSales": 3603
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 1,
+        "totalSales": 3604
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 1,
+        "totalSales": 3605
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 1,
+        "totalSales": 3606
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 1,
+        "totalSales": 3607
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 1,
+        "totalSales": 3608
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 3609
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 1,
+        "totalSales": 3610
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 1,
+        "totalSales": 3611
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 1,
+        "totalSales": 3612
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 1,
+        "totalSales": 3613
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 1,
+        "totalSales": 3614
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 1,
+        "totalSales": 3630
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 1,
+        "totalSales": 3631
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 1,
+        "totalSales": 3632
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 1,
+        "totalSales": 3633
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 1,
+        "totalSales": 3634
+      }
+    ]
+  },
+  {
+    "site": "th",
+    "itemId": "23738116998",
+    "product": "bsc200",
+    "days": 29,
+    "sales": 94,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-21",
+        "sales": 3,
+        "totalSales": 4353
+      },
+      {
+        "timest": "2026-11-22",
+        "sales": 3,
+        "totalSales": 4356
+      },
+      {
+        "timest": "2026-11-23",
+        "sales": 3,
+        "totalSales": 4359
+      },
+      {
+        "timest": "2026-11-24",
+        "sales": 3,
+        "totalSales": 4362
+      },
+      {
+        "timest": "2026-11-25",
+        "sales": 3,
+        "totalSales": 4362
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 4,
+        "totalSales": 4366
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 3,
+        "totalSales": 4369
+      },
+      {
+        "timest": "2026-11-28",
+        "sales": 4,
+        "totalSales": 4373
+      },
+      {
+        "timest": "2026-11-29",
+        "sales": 4,
+        "totalSales": 4377
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 3,
+        "totalSales": 4380
+      },
+      {
+        "timest": "2026-12-01",
+        "sales": 3,
+        "totalSales": 4383
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 3,
+        "totalSales": 4386
+      },
+      {
+        "timest": "2026-12-03",
+        "sales": 3,
+        "totalSales": 4389
+      },
+      {
+        "timest": "2026-12-04",
+        "sales": 3,
+        "totalSales": 4392
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 3,
+        "totalSales": 4395
+      },
+      {
+        "timest": "2026-12-06",
+        "sales": 3,
+        "totalSales": 4398
+      },
+      {
+        "timest": "2026-12-07",
+        "sales": 3,
+        "totalSales": 4401
+      },
+      {
+        "timest": "2026-12-08",
+        "sales": 3,
+        "totalSales": 4404
+      },
+      {
+        "timest": "2026-12-09",
+        "sales": 4,
+        "totalSales": 4408
+      },
+      {
+        "timest": "2026-12-10",
+        "sales": 3,
+        "totalSales": 4411
+      },
+      {
+        "timest": "2026-12-11",
+        "sales": 4,
+        "totalSales": 4415
+      },
+      {
+        "timest": "2026-12-12",
+        "sales": 4,
+        "totalSales": 4419
+      },
+      {
+        "timest": "2026-12-13",
+        "sales": 3,
+        "totalSales": 4422
+      },
+      {
+        "timest": "2026-12-14",
+        "sales": 3,
+        "totalSales": 4425
+      },
+      {
+        "timest": "2026-12-15",
+        "sales": 3,
+        "totalSales": 4428
+      },
+      {
+        "timest": "2026-12-16",
+        "sales": 4,
+        "totalSales": 4432
+      },
+      {
+        "timest": "2026-12-17",
+        "sales": 3,
+        "totalSales": 4435
+      },
+      {
+        "timest": "2026-12-18",
+        "sales": 3,
+        "totalSales": 4438
+      },
+      {
+        "timest": "2026-12-19",
+        "sales": 3,
+        "totalSales": 4441
+      },
+      {
+        "timest": "2026-12-20",
+        "sales": 3,
+        "totalSales": 4444
+      }
+    ]
+  },
+  {
+    "site": "my",
+    "itemId": "14099071548",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "27256110165",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "19474098297",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "22162947833",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "27256110255",
+    "product": "bsc200",
+    "days": 6,
+    "sales": 6,
+    "totalSalesDiff": null,
+    "daysData": [
+      {
+        "timest": "2026-11-23",
+        "sales": 1,
+        "totalSales": 299
+      },
+      {
+        "timest": "2026-11-26",
+        "sales": 1,
+        "totalSales": 300
+      },
+      {
+        "timest": "2026-11-27",
+        "sales": 1,
+        "totalSales": 301
+      },
+      {
+        "timest": "2026-11-30",
+        "sales": 1,
+        "totalSales": 302
+      },
+      {
+        "timest": "2026-12-02",
+        "sales": 1,
+        "totalSales": 303
+      },
+      {
+        "timest": "2026-12-05",
+        "sales": 1,
+        "totalSales": 304
+      }
+    ]
+  },
+  {
+    "site": "vn",
+    "itemId": "29913395624",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "40959224940",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "28606301996",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "44902216873",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "51313154198",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "57015624170",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "27342148612",
+    "product": "1050",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "44608477072",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "24281768668",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "18296565862",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "29641478328",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "24281768678",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "24281768755",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "40061145768",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "45666839349",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "27552004161",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "42718814413",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "40279874500",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "18196565861",
+    "product": "CS300",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "27600057293",
+    "product": "M2",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "29712085626",
+    "product": "M2",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "54313188118",
+    "product": "M2",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "27365845409",
+    "product": "M2",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "46355814389",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "41986864260",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "56869520496",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "26321857263",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "47922728855",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "43976809507",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "26079895993",
+    "product": "X2max",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "50622010419",
+    "product": "XXpro",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "52669800885",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "46869812681",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "57772705127",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "56665992463",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "50019604778",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "46969812710",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "50969618602",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "47466009109",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "44869634465",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "42202445317",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "17985369973",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "25017330633",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "56665992407",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "25985508229",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "58006082974",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "50019604721",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "24395749538",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "28813603833",
+    "product": "bsc100S/MAX",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "vn",
+    "itemId": "45713381994",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "45719415941",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "sg",
+    "itemId": "18272792719",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "43808427088",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "18772791463",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "ph",
+    "itemId": "15797360861",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "57209166520",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "47771010936",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "43585240456",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "th",
+    "itemId": "22122843105",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  },
+  {
+    "site": "my",
+    "itemId": "21572790237",
+    "product": "bsc200",
+    "error": "接口业务失败 10001"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "runId": "7f80fc01-e519-4440-b9d7-0a8c97d0bdd0",
+  "result": {
+    "mode": "replay",
+    "writes": [
+      {
+        "stepId": "summary",
+        "target": "tbl4WGE6eqw0ZpX8",
+        "count": 33
+      }
+    ]
+  }
+}
