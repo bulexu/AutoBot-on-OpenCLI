@@ -1,6 +1,7 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('autobot', {
+  pathForFile: (file) => webUtils.getPathForFile(file),
   getModelConfig: () => ipcRenderer.invoke('model:get'),
   saveModelConfig: (value) => ipcRenderer.invoke('model:save', value),
   sendDesignMessage: (value) => ipcRenderer.invoke('design:message', value),

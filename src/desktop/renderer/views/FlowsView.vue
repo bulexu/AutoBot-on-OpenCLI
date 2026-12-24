@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/empty';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import LocalFileInput from '@/components/app/LocalFileInput.vue';
 import {
   Table,
   TableBody,
@@ -396,7 +397,15 @@ onMounted(async () => {
               <FieldGroup class="settings-grid">
                 <Field v-for="field in flow.inputs ?? []" :key="field.key">
                   <FieldLabel :for="'input-' + field.key">{{ field.label }}</FieldLabel>
+                  <LocalFileInput
+                    v-if="field.fileExtensions"
+                    :id="'input-' + field.key"
+                    :model-value="String(inputs[field.key] ?? '')"
+                    :extensions="field.fileExtensions"
+                    @update:model-value="inputs[field.key] = $event"
+                  />
                   <Input
+                    v-else
                     :id="'input-' + field.key"
                     v-model="inputs[field.key]"
                     :type="field.type === 'number' ? 'number' : 'text'"

@@ -18,10 +18,15 @@ test('the October package previews, writes numeric values, and replays without d
   let retryOnce = false;
   let frenchVariations = 0;
   let sharedParent = false;
+  let usdRate = 7;
   const requestTimes: number[] = [];
   const detail: { record_id: string; fields: Record<string, unknown> }[] = [];
   const summary: typeof detail = [];
   const generic: typeof detail = [];
+  const sites: typeof detail = [
+    { record_id: 'rec-us', fields: { 国家: '美国', 代码: 'US', 货币: 'USD', 汇率: 7 } },
+    { record_id: 'rec-fr', fields: { 国家: '法国', 代码: 'FR', 货币: 'EUR', 汇率: 8 } },
+  ];
   const envelope = (data: unknown) => Response.json({ code: 0, data });
 
   t.mock.method(globalThis, 'fetch', async (input: string | URL, init?: RequestInit) => {
@@ -49,6 +54,26 @@ test('the October package previews, writes numeric values, and replays without d
       });
     }
     if (url.hostname === 'source.example') return Response.json([{ id: 'generic-record' }]);
+    if (url.hostname === 'meta.magene.cn') {
+      const { id, method, params } = JSON.parse(String(init?.body));
+      if (method === 'initialize')
+        return Response.json({ jsonrpc: '2.0', id, result: { protocolVersion: '2024-11-05' } });
+      if (method === 'notifications/initialized') return new Response(null, { status: 202 });
+      assert.equal(params.name, 'today_fxrate');
+      const { fromcoin, tocoin } = params.arguments;
+      assert.equal(tocoin, 'CNY');
+      assert.ok(fromcoin === 'USD' || fromcoin === 'EUR');
+      return Response.json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          structuredContent: {
+            code: 0,
+            data: { fromcoin, tocoin, money: fromcoin === 'USD' ? usdRate : 8 },
+          },
+        },
+      });
+    }
     if (url.hostname === 'mcp.sellersprite.com') {
       requestTimes.push(performance.now());
       const { params } = JSON.parse(String(init?.body));
@@ -112,13 +137,17 @@ test('the October package previews, writes numeric values, and replays without d
     }
     const table = url.pathname.split('/')[7];
     if (table === 'tbl4IFfAMtykDmb2') {
-      return envelope({
-        items: [
-          { fields: { 国家: '美国', 代码: 'US', 货币: 'USD', 汇率: '7' } },
-          { fields: { 国家: '法国', 代码: 'FR', 货币: 'EUR', 汇率: '8' } },
-        ],
-        has_more: false,
-      });
+      assert.ok(!url.pathname.endsWith('/batch_create'));
+      if (url.pathname.endsWith('/batch_update')) {
+        const { records } = JSON.parse(String(init?.body)) as { records: typeof sites };
+        for (const { record_id, fields } of records) {
+          const site = sites.find((item) => item.record_id === record_id);
+          assert.ok(site);
+          assert.deepEqual(Object.keys(fields).sort(), ['国家', '汇率']);
+          Object.assign(site.fields, fields);
+        }
+      }
+      return envelope({ items: sites, has_more: false });
     }
     if (table === 'tbl1gGQJZpUsUPE8') {
       return envelope({
@@ -185,8 +214,10 @@ test('the October package previews, writes numeric values, and replays without d
     const run = async (mode: 'preview' | 'replay', migrated = false) => {
       const flow = migrated ? structuredClone(declarative) : { manifest, workflow };
       if (retryOnce) {
-        const sales = flow.workflow.steps.find((step) => step.op === 'http.read');
-        assert.ok(sales?.retry);
+        const sales = flow.workflow.steps.find(
+          (step) => step.op === 'http.read' && step.id === 'sales',
+        );
+        assert.ok(sales?.op === 'http.read' && sales.retry);
         sales.retry.waitMs = 0;
       }
       const runId = store.start('competitor-test', mode);
@@ -217,16 +248,20 @@ test('the October package previews, writes numeric values, and replays without d
       store.finish(runId, 'succeeded');
       assert.equal(
         store.pages(runId, migrated ? 'detail-rows' : 'monthly-sales').length,
-        result.writes[0].count,
+        result.writes.find((write) => write.stepId === 'detail')?.count,
       );
       return result;
     };
     const chat = new DesignConversation();
     const base = 'ViXsbD4aLa3ja5ss0jtcyPedngh';
-    const tables = declarative.workflow.steps.flatMap((step) =>
+    // Keep the designer fixture scoped to the endpoint supplied in its conversation below.
+    const generatedSteps = structuredClone(declarative.workflow.steps).filter(
+      (step) => !['fxRequests', 'fxCall', 'rates', 'fxUpdates', 'site-fx'].includes(step.id),
+    );
+    generatedSteps[0].id = 'rates';
+    const tables = generatedSteps.flatMap((step) =>
       step.op === 'bitable.read' ? [step.table] : step.op === 'bitable.upsert' ? [step.target] : [],
     );
-    const generatedSteps = structuredClone(declarative.workflow.steps);
     const candidates = generatedSteps.find(
       (step) => step.op === 'records.transform' && step.id === 'candidates',
     );
@@ -303,7 +338,7 @@ test('the October package previews, writes numeric values, and replays without d
     const exported = importFlowPackage(await generated.confirm());
     assert.deepEqual(
       exported.workflow.steps.map((step) => step.op),
-      declarative.workflow.steps.map((step) => step.op),
+      generatedSteps.map((step) => step.op),
     );
     const preview = await run('preview');
     assert.deepEqual(structuredClone(generated.state.preview), preview);
@@ -311,16 +346,25 @@ test('the October package previews, writes numeric values, and replays without d
       preview.writes.map((write) => write.count),
       [1, 1],
     );
-    assert.deepEqual(structuredClone(await run('preview', true)), preview);
+    const { writes: expectedWrites, ...expectedRun } = preview;
+    const checkMigrated = async (mode: 'preview' | 'replay') => {
+      const { writes, ...result } = await run(mode, true);
+      assert.deepEqual(structuredClone(result), expectedRun);
+      assert.deepEqual(structuredClone(writes.slice(1)), expectedWrites);
+      assert.equal(writes[0].stepId, 'site-fx');
+      assert.equal(writes[0].count, 2);
+    };
+    await checkMigrated('preview');
     assert.equal(detail.length + summary.length, 0);
     retryOnce = true;
     requestTimes.length = 0;
-    assert.deepEqual(structuredClone(await run('preview', true)), preview);
+    await checkMigrated('preview');
     assert.equal(requestTimes.length, 2);
     assert.ok(requestTimes[1] - requestTimes[0] >= 29);
     const replay = await run('replay');
     const written = structuredClone({ detail, summary });
-    assert.deepEqual(await run('replay', true), replay);
+    const migratedReplay = await run('replay', true);
+    assert.deepEqual({ ...migratedReplay, writes: migratedReplay.writes.slice(1) }, replay);
     assert.deepEqual({ detail, summary }, written);
     includeMissingSite = true;
     requestTimes.length = 0;
@@ -337,7 +381,7 @@ test('the October package previews, writes numeric values, and replays without d
     const partialSummary = await run('replay', true);
     assert.deepEqual(
       partialSummary.writes.map((write) => write.count),
-      [1, 1],
+      [2, 1, 1],
     );
     assert.deepEqual(
       partialSummary.warnings,
@@ -349,20 +393,31 @@ test('the October package previews, writes numeric values, and replays without d
     const singleVariant = await run('preview', true);
     assert.equal(singleVariant.warnings, undefined);
     assert.equal(
-      singleVariant.writes[0].records?.find((row) => row.平台 === 'amazon-法国')?.销量,
+      singleVariant.writes[1].records?.find((row) => row.平台 === 'amazon-法国')?.销量,
       30,
     );
-    assert.equal(singleVariant.writes[1].records?.[0]?.销量, 34);
+    assert.equal(singleVariant.writes[2].records?.[0]?.销量, 34);
     frenchVariations = 2;
     const multiVariant = await run('preview', true);
     assert.equal(multiVariant.warnings, undefined);
-    assert.equal(multiVariant.writes[1].records?.[0]?.销量, 34);
+    assert.equal(multiVariant.writes[2].records?.[0]?.销量, 34);
     includeMissingSite = false;
     sharedParent = true;
     const deduplicated = await run('preview', true);
-    assert.equal(deduplicated.writes[0].count, 1);
-    assert.equal(deduplicated.writes[1].records?.[0]?.销量, 4);
+    assert.equal(deduplicated.writes[1].count, 1);
+    assert.equal(deduplicated.writes[2].records?.[0]?.销量, 4);
     sharedParent = false;
+    usdRate = 9;
+    const changedRate = await run('preview', true);
+    assert.equal(changedRate.writes[2].records?.[0]?.预估销额, 180);
+    assert.equal(sites[0].fields.汇率, 7);
+    await run('replay', true);
+    assert.equal(sites[0].fields.汇率, 9);
+    assert.equal(sites[0].fields.货币, 'USD');
+    assert.equal(summary[0].fields.预估销额, 180);
+    usdRate = 7;
+    await run('replay', true);
+
     const genericRunId = store.start('generic-test', 'replay');
     await executeOpenCliCommand(
       Readable.from([

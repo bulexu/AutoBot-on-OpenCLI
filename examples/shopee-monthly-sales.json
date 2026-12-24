@@ -1,13 +1,18 @@
 {
   "manifest": {
     "id": "shopee-monthly-sales",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "schemaVersion": 1,
     "endpoints": [
       {
         "method": "POST",
         "origin": "https://api.menglar.com",
         "path": "/gateway/shopee-service/api/shopee/item/trend/query"
+      },
+      {
+        "method": "POST",
+        "origin": "https://meta.magene.cn",
+        "path": "/mcp"
       }
     ],
     "inputs": [
@@ -31,11 +36,59 @@
   "workflow": {
     "steps": [
       {
-        "id": "rates",
+        "id": "siteRates",
         "op": "bitable.read",
         "baseToken": "EE7sbElgCaLseDsyuKqc0OcfnZg",
         "table": "tblc21HFT8OllsN6",
         "view": "vew79KsI5e"
+      },
+      {
+        "id": "fxRequests",
+        "op": "records.transform",
+        "sources": ["siteRates"],
+        "expression": "(\n  $sites := sources.siteRates;\n  $rows := $sites.(\n    $site := $;\n    $country := 国家;\n    $coin := $type(货币) = \"string\" and $trim(货币) != \"\" ? $uppercase($trim(货币)) : ($lookup({\"菲律宾\":\"PHP\",\"马来西亚\":\"MYR\",\"泰国\":\"THB\",\"越南\":\"VND\",\"巴西\":\"BRL\",\"新加坡\":\"SGD\"}, 国家) ?? \"\");\n    $type($country) = \"string\" and $trim($country) != \"\" and\n      $count($sites[国家 = $country]) = 1 and $contains($coin, /^[A-Z]{3}$/)\n      ? {\"site\": $site, \"coin\": $coin}\n      : {\"warning\": ($country ?? \"未命名站点\") & \"：站点名称重复、缺失或币种无效，已跳过\"}\n  );\n  $currencies := $distinct($rows.coin);\n  {\"records\": [$map($currencies, function($coin) {{\n    \"coin\": $coin,\n    \"sites\": [$rows[coin = $coin].site],\n    \"params\": {\"name\": \"today_fxrate\", \"arguments\": {\"fromcoin\": $coin, \"tocoin\": \"CNY\"}}\n  }})], \"warnings\": [$rows.warning]}\n)"
+      },
+      {
+        "id": "fxCall",
+        "op": "http.read",
+        "url": "https://meta.magene.cn/mcp",
+        "method": "POST",
+        "readOnly": true,
+        "mcpSession": true,
+        "from": "fxRequests",
+        "recordsPath": "$",
+        "responseMode": "exchange",
+        "previewInputLimit": "source",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call"
+        },
+        "bind": {
+          "body": {
+            "params": "params"
+          }
+        }
+      },
+      {
+        "id": "rates",
+        "op": "records.transform",
+        "sources": ["fxCall"],
+        "expression": "(\n  $rows := sources.fxCall.(\n    $r := response.result;\n    $coin := input.coin;\n    $text := $r.content[0].text;\n    $d := $r.structuredContent ?? ($type($text) = \"string\" ? $parseJSON($text));\n    $money := $d.data.money;\n    $rate := $type($money) = \"number\" or ($type($money) = \"string\" and\n      $contains($trim($money), /^[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?$/)) ? $number($money);\n    ($r.isError ?? false) = false and $d.code = 0 and $d.data.fromcoin = $coin and\n      $d.data.tocoin = \"CNY\" and $rate > 0\n      ? input.sites.$merge([$, {\"汇率\": $rate}])\n      : {\"warning\": $coin & \"/CNY：当天汇率查询失败或结果无效，已跳过相关站点\"}\n  );\n  {\"records\": [$rows[$not($exists(warning))]], \"warnings\": [$rows.warning]}\n)"
+      },
+      {
+        "id": "fxUpdates",
+        "op": "records.transform",
+        "sources": ["rates"],
+        "expression": "{\"records\": [sources.rates.{\"国家\": 国家, \"汇率\": 汇率}]}"
+      },
+      {
+        "id": "site-fx",
+        "op": "bitable.upsert",
+        "from": "fxUpdates",
+        "baseToken": "EE7sbElgCaLseDsyuKqc0OcfnZg",
+        "target": "tblc21HFT8OllsN6",
+        "key": "国家"
       },
       {
         "id": "products",

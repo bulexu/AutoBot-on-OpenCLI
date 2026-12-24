@@ -24,13 +24,15 @@ node --env-file=.env examples/competitor-sales.ts replay examples/competitor-sal
 
 ## 声明式迁移验证
 
-`examples/competitor-sales-declarative.flow` 是声明式 1.3.1 流程包。它与 1.1.0 使用同一个流程 ID，可用以下命令生成和只读预览。直接导入客户端会替换该 ID 下已安装的包。
+`examples/competitor-sales-declarative.flow` 是声明式 1.4.6 流程包。它与 1.1.0 使用同一个流程 ID，可用以下命令生成和只读预览。直接导入客户端会替换该 ID 下已安装的包。
 
 ```sh
-node examples/competitor-sales-declarative.ts pack
+node examples/competitor-sales-declarative.ts pack amazon-new.flow
 node --env-file=.env examples/competitor-sales.ts preview examples/competitor-sales-declarative.flow
 node --test test/competitor-sales.test.ts
 ```
+
+1.4.6 版在抓取商品前通过 Meta Magene MCP 的 `today_fxrate` 按「货币」字段查询当日汇率，统一换算到 CNY。同币种只查询一次。正式执行按「国家」匹配并更新站点表的「汇率」字段，再用本次汇率计算销额。查询失败的站点会跳过并显示告警。预览展示拟更新值。
 
 新版流程包通过飞书读取、HTTP、记录表达式和飞书批量 Upsert 四类通用步骤运行。表达式定义站点展开、ASIN 匹配、汇率换算、月度取值和汇总分组。自动化对照使用相同模拟数据验证预览、缺数、节流和按已有飞书记录 ID 更新。
 

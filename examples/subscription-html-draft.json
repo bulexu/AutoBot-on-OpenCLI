@@ -1,0 +1,67 @@
+{
+  "manifest": {
+    "id": "subscription-html-draft",
+    "version": "1.1.0",
+    "schemaVersion": 1,
+    "endpoints": [
+      {
+        "method": "GET",
+        "origin": "https://oa.feishu.cn",
+        "path": "/subscriptions/"
+      }
+    ],
+    "inputs": [
+      {
+        "key": "htmlPath",
+        "label": "本地 HTML 文件",
+        "type": "string",
+        "fileExtensions": [".html", ".htm"]
+      },
+      {
+        "key": "adminUrl",
+        "label": "订阅号新建内容后台地址",
+        "type": "string",
+        "required": true,
+        "default": "https://oa.feishu.cn/subscriptions/admin/account-admin/7710139273966865666/article-card"
+      },
+      {
+        "key": "author",
+        "label": "作者",
+        "type": "string",
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "标题（留空使用 HTML 标题）",
+        "type": "string"
+      },
+      {
+        "key": "coverPath",
+        "label": "封面图片（留空使用正文第一张图）",
+        "type": "string",
+        "required": false,
+        "fileExtensions": [".png", ".jpg", ".jpeg"]
+      }
+    ]
+  },
+  "workflow": {
+    "steps": [
+      {
+        "id": "draft",
+        "op": "script.run",
+        "entry": "scripts/subscription-html.mjs",
+        "sourceDirectory": "subscription-flow",
+        "files": {},
+        "argv": {
+          "html": "htmlPath",
+          "url": "adminUrl",
+          "author": "author",
+          "title": "title",
+          "cover": "coverPath"
+        },
+        "env": {},
+        "credentials": []
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "ixspy-aliexpress-monthly-sales",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "schemaVersion": 1,
     "inputs": [
       {
@@ -67,7 +67,7 @@
         "config": {
           "manifest": {
             "id": "ixspy-aliexpress-monthly-sales",
-            "version": "1.3.1",
+            "version": "1.3.2",
             "schemaVersion": 1,
             "inputs": [
               {
@@ -134,7 +134,7 @@
                 "id": "fx",
                 "op": "records.transform",
                 "sources": ["fxCall"],
-                "expression": "(\n$r := sources.fxCall[0].response.result;\n$d := $r.structuredContent ?? $parseJSON($r.content[0].text);\n$assert($not($r.isError) and $d.code=0 and $d.data.fromcoin=\"USD\" and $d.data.tocoin=\"CNY\",\"汇率查询失败\");\n$rate := $number($d.data.money);\n$assert($rate>0,\"汇率无效\");\n{\"records\":[{\"rate\":$rate,\"date\":$d.data.date}]}\n)"
+                "expression": "(\n$r := sources.fxCall[0].response.result;\n$d := $r.structuredContent ?? $parseJSON($r.content[0].text);\n$assert(($r.isError ?? false) = false and $d.code=0 and $d.data.fromcoin=\"USD\" and $d.data.tocoin=\"CNY\",\"汇率查询失败\");\n$rate := $number($d.data.money);\n$assert($rate>0,\"汇率无效\");\n{\"records\":[{\"rate\":$rate,\"date\":$d.data.date}]}\n)"
               },
               {
                 "id": "products",

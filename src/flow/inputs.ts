@@ -4,6 +4,7 @@ export type FlowInput = {
   label: string;
   type: 'string' | 'number' | 'boolean' | 'month';
   required?: boolean;
+  fileExtensions?: string[];
   min?: number;
   max?: number;
   default?: InputValue;
@@ -39,6 +40,14 @@ export function validateInputs(value: unknown): FlowInput[] {
       (input.min !== undefined && (input.type !== 'number' || !Number.isFinite(input.min))) ||
       (input.max !== undefined && (input.type !== 'number' || !Number.isFinite(input.max))) ||
       (input.min ?? -Infinity) > (input.max ?? Infinity) ||
+      (input.fileExtensions !== undefined &&
+        (input.type !== 'string' ||
+          !Array.isArray(input.fileExtensions) ||
+          input.fileExtensions.length < 1 ||
+          input.fileExtensions.length > 20 ||
+          input.fileExtensions.some(
+            (ext) => typeof ext !== 'string' || !/^\.[a-z0-9]{1,12}$/i.test(ext),
+          ))) ||
       (input.required !== undefined && typeof input.required !== 'boolean') ||
       (input.defaultSource !== undefined &&
         (!['currentMonth', 'previousMonth'].includes(input.defaultSource) ||

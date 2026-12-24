@@ -1,3 +1,5 @@
+import type { FlowInput } from '../../flow/inputs.ts';
+
 import type { BrowserDoctor } from '../../runtime/opencli-doctor.ts';
 /**
  * Typed view of the `window.autobot` bridge that the preload script exposes.
@@ -25,17 +27,6 @@ export interface FlowStep {
   url?: string;
   method?: string;
   target?: string;
-}
-
-export interface FlowInput {
-  key: string;
-  label: string;
-  type: 'string' | 'number' | 'month' | 'boolean';
-  min?: number;
-  max?: number;
-  required?: boolean;
-  default?: string | number | boolean;
-  defaultSource?: 'currentMonth' | 'previousMonth';
 }
 
 export interface FlowStatus {
@@ -122,6 +113,7 @@ export interface RunResult {
 }
 
 export interface AutobotApi {
+  pathForFile(file: File): string;
   getModelConfig(): Promise<ModelConfig>;
   saveModelConfig(value: { base_url: string; model: string; ak: string }): Promise<ModelConfig>;
   sendDesignMessage(value: string): Promise<DesignResponse>;

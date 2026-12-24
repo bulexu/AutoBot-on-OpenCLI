@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { exportFlowPackage, importFlowPackage } from '../src/flow/package.ts';
+import { todayFxRateEndpoint, todaySiteFxRateSteps } from './today-fxrate.ts';
 
 const numberExpression = String.raw`function($value) {
   ($type($value) = "number" or ($type($value) = "string" and
@@ -21,7 +22,8 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
   return exportFlowPackage(
     {
       ...legacy.manifest,
-      version: '1.4.5',
+      version: '1.4.6',
+      endpoints: [...legacy.manifest.endpoints, todayFxRateEndpoint],
       inputs: [
         ...(legacy.manifest.inputs ?? []).map((input) => {
           if (input.key !== 'month') return input;
@@ -37,7 +39,22 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
     },
     {
       steps: [
-        { id: 'rates', op: 'bitable.read', baseToken, table: 'tbl4IFfAMtykDmb2' },
+        { id: 'siteRates', op: 'bitable.read', baseToken, table: 'tbl4IFfAMtykDmb2' },
+        ...todaySiteFxRateSteps('$type(货币) = "string" ? $uppercase($trim(货币)) : ""'),
+        {
+          id: 'fxUpdates',
+          op: 'records.transform',
+          sources: ['rates'],
+          expression: '{"records": [sources.rates.{"国家": 国家, "汇率": 汇率}]}',
+        },
+        {
+          id: 'site-fx',
+          op: 'bitable.upsert',
+          from: 'fxUpdates',
+          baseToken: baseToken,
+          target: 'tbl4IFfAMtykDmb2',
+          key: '国家',
+        },
         { id: 'competitors', op: 'bitable.read', baseToken, table: 'tbl1gGQJZpUsUPE8' },
         {
           id: 'candidates',
@@ -253,8 +270,9 @@ export function declarativeCompetitorPackage(legacy: ReturnType<typeof importFlo
 
 if (process.argv[2] === 'pack') {
   const legacy = importFlowPackage(await readFile('examples/competitor-sales-2026-10.flow'));
-  await writeFile(
-    'examples/competitor-sales-declarative.flow',
-    declarativeCompetitorPackage(legacy),
-  );
+  const bytes = declarativeCompetitorPackage(legacy);
+  importFlowPackage(bytes);
+  await writeFile(process.argv[3] ?? 'examples/competitor-sales-declarative.flow', bytes, {
+    flag: 'wx',
+  });
 }

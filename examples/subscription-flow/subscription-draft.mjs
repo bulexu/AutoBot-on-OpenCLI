@@ -2,7 +2,8 @@ import { countCall, useWorkerCallStats } from '../../src/runtime/call-stats.mjs'
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
 import { setTimeout } from 'node:timers/promises';
 
@@ -12,11 +13,9 @@ import { copyDocument } from './subscription-doc-copy.mjs';
 useWorkerCallStats();
 
 const markdownParser = new MarkdownIt();
-const opencli = fileURLToPath(
-  new URL('../node_modules/@jackwener/opencli/dist/src/main.js', import.meta.url),
-);
+const opencli = createRequire(import.meta.url).resolve('@jackwener/opencli');
 
-function browser(session, ...args) {
+export function browser(session, ...args) {
   const { SUBSCRIPTION_APP_ID: _appId, SUBSCRIPTION_APP_SECRET: _appSecret, ...env } = process.env;
   delete env.AUTOBOT_LLM_AK;
   delete env.AUTOBOT_IMAGE_AK;
@@ -43,7 +42,9 @@ function browser(session, ...args) {
     );
   } catch (error) {
     if (!error.stdout)
-      throw new Error(`OpenCLI ${args[0]} 执行失败（${error.code ?? error.signal}）`);
+      throw new Error(
+        `OpenCLI ${args[0]} 执行失败（${error.status ?? error.code ?? error.signal ?? '无返回'}）`,
+      );
     output = error.stdout;
   }
   const response = JSON.parse(output);
@@ -51,7 +52,7 @@ function browser(session, ...args) {
   return response.data;
 }
 
-async function waitFor(read, message) {
+export async function waitFor(read, message) {
   for (let attempt = 0; attempt < 25; attempt++) {
     const result = read();
     if (result) return result;
@@ -60,7 +61,7 @@ async function waitFor(read, message) {
   throw new Error(message);
 }
 
-export async function runDraft(values, { beforeSave } = {}) {
+export async function runDraft(values, { beforeSave, designedBody } = {}) {
   const url = URL.parse(values.url ?? '');
   const account = url?.pathname.match(
     /^\/subscriptions\/admin\/account-admin\/(\d+)\/article-card\/?$/,
@@ -146,6 +147,7 @@ export async function runDraft(values, { beforeSave } = {}) {
     }
   }
 
+  let editorTabId;
   if (draftId) {
     const target = new URL(editorPath, url.origin);
     target.search = new URLSearchParams({
@@ -190,6 +192,7 @@ export async function runDraft(values, { beforeSave } = {}) {
     );
     if (active.length !== 1 || active[0].id !== opened.id)
       throw new Error('新编辑页不在当前前台，请重新运行');
+    editorTabId = opened.id;
     if (!isEditor(browser(editor, 'bind').url)) throw new Error('OpenCLI 未绑定到新建图文页');
   }
 
@@ -286,6 +289,18 @@ export async function runDraft(values, { beforeSave } = {}) {
         ),
       `正文第 ${index + 1} 张图片上传未完成`,
     );
+    if (designedBody) {
+      const hosted = new URL(uploaded);
+      const safe = hosted.href
+        .replaceAll("'", '%27')
+        .replaceAll('"', '%22')
+        .replaceAll('&', '&amp;');
+      richHtml = richHtml.replaceAll(
+        new RegExp(`https://autobot\\.invalid/article-image/${index}(?!\\d)`, 'g'),
+        safe,
+      );
+      continue;
+    }
     richHtml = richHtml.replaceAll(
       `https://autobot.invalid/article-image/${index}"`,
       `${uploaded.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`,
@@ -305,6 +320,7 @@ export async function runDraft(values, { beforeSave } = {}) {
     const template = document.createElement('template');
     template.innerHTML = window.__autobotDraftInput;
     delete window.__autobotDraftInput;
+    if (!${Boolean(designedBody)}) {
     const allowed = new Set('p br div span h1 h2 h3 h4 h5 h6 ul ol li strong b em i u s del sup sub table thead tbody tfoot tr th td blockquote pre code hr a img'.toUpperCase().split(' '));
     for (const el of template.content.querySelectorAll('*')) {
       if (!allowed.has(el.tagName)) {
@@ -322,11 +338,19 @@ export async function runDraft(values, { beforeSave } = {}) {
         }
       }
     }
+    }
+    const snapshot = ${designedBody ?? 'null'};
+    const expectedDesign = snapshot?.(template.content);
     const expected = template.content.querySelectorAll('img[src]').length;
     instance.setContent(template.innerHTML);
     instance.fireEvent('contentchange');
     const actual = instance.body.querySelectorAll('img[src]').length;
-    if (actual !== expected || actual < ${richImages.length} || !(instance.body.textContent.trim() || actual)) return null;
+    if (actual !== expected || actual < ${designedBody ? 0 : richImages.length} || !(instance.body.textContent.trim() || actual)) return null;
+    if (snapshot) {
+      const current = snapshot(instance.body);
+      if (JSON.stringify(current) !== JSON.stringify(expectedDesign)) return null;
+      return current;
+    }
     return {
       text: instance.body.innerText.replace(/\\s+/g, ' ').trim(),
       images: [...instance.body.querySelectorAll('img[src]')].map(img => img.src),
@@ -334,7 +358,7 @@ export async function runDraft(values, { beforeSave } = {}) {
     };
   })()`,
   );
-  if (!body) throw new Error('富文本或图片输入校验失败');
+  if (!body) throw new Error('编辑器未完整保留正文、排版或图片，草稿未保存');
 
   function clickButton(label, selector = 'button') {
     const found = evaluate(
@@ -416,6 +440,26 @@ export async function runDraft(values, { beforeSave } = {}) {
 
   evaluate(editor, 'window.scrollTo(0, 0)');
   capture(editor, '02-保存前.png');
+  if (designedBody) {
+    const loaded = await evaluate(
+      editor,
+      `(async () => {
+      const body = (${focusBody}).body;
+      const urls = [...body.querySelectorAll('[style]')].flatMap(element =>
+        [...element.style.backgroundImage.matchAll(/url\\("([^"]+)"\\)/g)].map(match => match[1]));
+      const backgrounds = [...new Set(urls)].map(src => {
+        const image = new body.ownerDocument.defaultView.Image();
+        image.src = src;
+        return image;
+      });
+      return Promise.race([
+        Promise.all([...body.querySelectorAll('img'), ...backgrounds].map(img => img.decode())).then(() => true, () => false),
+        new Promise(resolve => setTimeout(() => resolve(false), 8000)),
+      ]);
+    })()`,
+    );
+    if (!loaded) throw new Error('正文或背景图片未全部加载，草稿未保存');
+  }
   await beforeSave?.();
   if (!clickButton('保存')) throw new Error('未找到唯一可用的「保存」按钮');
   if (draftId) await setTimeout(2500);
@@ -434,33 +478,57 @@ export async function runDraft(values, { beforeSave } = {}) {
     throw new Error('保存后返回的草稿地址无效');
   // The editing tab may still have an unsaved-changes guard during save.
   // Read back through a separate tab without navigating away from the editor.
-  const verifier = `subscription-verify-${process.pid}`;
+  const verifier = designedBody ? editor : `subscription-verify-${process.pid}`;
   const openVerificationTab = (address) => {
     const result = browser(verifier, 'tab', 'new', address);
     if (typeof result?.page !== 'string') throw new Error('OpenCLI 未返回验证标签页 ID');
     return result.page;
   };
   const draftTab = openVerificationTab(saved.draftUrl);
-  const persisted = await waitFor(
-    () =>
-      evaluate(
-        verifier,
-        `(() => {
+  let persisted;
+  try {
+    persisted = await waitFor(
+      () =>
+        evaluate(
+          verifier,
+          `(() => {
     const frame = document.querySelector(${JSON.stringify(bodySelector)});
     const content = frame?.contentDocument?.body;
-    if (!content?.innerText.trim() || document.querySelector(${JSON.stringify(titleSelector)})?.value !== ${JSON.stringify(title)}) return null;
+    if (!content || (!content.innerText.trim() && !(${Boolean(designedBody)} && content.querySelector('img'))) || document.querySelector(${JSON.stringify(titleSelector)})?.value !== ${JSON.stringify(title)}) return null;
+    const snapshot = ${designedBody ?? 'null'};
+    if (snapshot) {
+      if (![...content.querySelectorAll('img')].every(img => img.complete && img.naturalWidth > 0)) return null;
+      return snapshot(content);
+    }
     return {
       text: content.innerText.replace(/\\s+/g, ' ').trim(),
       images: [...content.querySelectorAll('img[src]')].map(img => img.src),
       structure: [...content.querySelectorAll('h1,h2,h3,h4,h5,h6,li,strong,b,em,i,table,a[href]')].map(el => el.tagName),
     };
   })()`,
-        draftTab,
-      ),
-    '草稿重新打开后未载入正文',
-  );
+          draftTab,
+        ),
+      '草稿重新打开后未载入正文',
+    );
+  } finally {
+    if (designedBody) {
+      try {
+        browser(verifier, 'tab', 'close', draftTab);
+      } finally {
+        browser(
+          editor,
+          'chrome',
+          'call',
+          'tabs.update',
+          JSON.stringify([editorTabId, { active: true }]),
+        );
+      }
+    }
+  }
   if (JSON.stringify(persisted) !== JSON.stringify(body))
     throw new Error('保存后的正文、格式或图片与编辑器内容不一致');
+  if (designedBody)
+    return { title, author, ...saved, status: '草稿', images: persisted.images.length };
   const manage = new URL(url.href);
   manage.pathname = manage.pathname.replace(/article-card\/?$/, 'article-manage');
   const manageTab = openVerificationTab(manage.href);
