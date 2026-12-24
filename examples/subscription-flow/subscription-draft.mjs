@@ -61,7 +61,7 @@ export async function waitFor(read, message) {
   throw new Error(message);
 }
 
-export async function runDraft(values, { beforeSave, designedBody } = {}) {
+export async function runDraft(values, { beforeSave, designedBody, fillOnly = false } = {}) {
   const url = URL.parse(values.url ?? '');
   const account = url?.pathname.match(
     /^\/subscriptions\/admin\/account-admin\/(\d+)\/article-card\/?$/,
@@ -69,7 +69,7 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
   if (!account || url.origin !== 'https://oa.feishu.cn' || url.username || url.password) {
     throw new Error('--url 必须是飞书订阅号的「新建内容」后台地址');
   }
-  if ((!values.article && !values.articleData) || !values.author?.trim()) {
+  if ((!values.article && !values.articleData) || (!fillOnly && !values.author?.trim())) {
     throw new Error('请指定 --article <缓存 JSON> 和 --author <作者>');
   }
   const {
@@ -89,7 +89,7 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
   }
   const draftId = values['draft-id'];
   if (draftId && !/^\d+$/.test(draftId)) throw new Error('--draft-id 必须是数字');
-  if (!values.cover && !values.coverData && !draftId)
+  if (!fillOnly && !values.cover && !values.coverData && !draftId)
     throw new Error('飞书要求封面，请指定 --cover <PNG 或 JPG 文件>');
   const extension = extname(values.cover ?? '').toLowerCase();
   if (values.cover && !['.png', '.jpg', '.jpeg'].includes(extension))
@@ -99,7 +99,7 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
     throw new Error('封面大小须在 10 MB 以内');
   const mime =
     values.coverMime ?? (values.coverData || extension === '.png' ? 'image/png' : 'image/jpeg');
-  const author = values.author.trim();
+  const author = values.author?.trim() ?? '';
   if (values.preview) {
     return { title, author, url: url.href, status: '只读预览', images: images.length };
   }
@@ -219,6 +219,7 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
     [titleSelector, title],
     [authorSelector, author],
   ]) {
+    if (fillOnly && selector === authorSelector && !text) continue;
     if (!browser(editor, 'fill', selector, text).verified)
       throw new Error('标题或作者输入校验失败');
   }
@@ -266,7 +267,58 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
   }
 
   const focusBody = `Object.values(window.UE?.instants ?? {}).find(item => item.body === document.querySelector(${JSON.stringify(bodySelector)})?.contentDocument?.body)`;
+  if (designedBody) {
+    sendToEditor(richHtml);
+    const changed = evaluate(
+      editor,
+      `(() => {
+        const source = window.__autobotDraftInput;
+        delete window.__autobotDraftInput;
+        const instance = ${focusBody};
+        const snapshot = ${designedBody};
+        const template = document.createElement('template');
+        const read = html => {
+          template.innerHTML = html;
+          return snapshot(template.content);
+        };
+        const before = read(source);
+        const input = UE.htmlparser(source);
+        instance.filterInputRule(input);
+        const output = UE.htmlparser(input.toHtml());
+        instance.filterOutputRule(output);
+        const after = read(output.toHtml());
+        return Object.keys(before).filter(key => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
+      })()`,
+    );
+    if (!Array.isArray(changed)) throw new Error('编辑器未返回排版预检结果，草稿未保存');
+    if (changed.length) {
+      const labels = {
+        text: '正文文本',
+        images: '图片',
+        elements: '结构或内联样式',
+        wrapping: '图文环绕',
+      };
+      throw new Error(
+        `飞书编辑器过滤时改变了${changed.map((key) => labels[key] ?? key).join('、')}，草稿未保存`,
+      );
+    }
+  }
+  function replaceDesignImage(index, uploaded) {
+    const safe = new URL(uploaded).href
+      .replaceAll("'", '%27')
+      .replaceAll('"', '%22')
+      .replaceAll('&', '&amp;');
+    richHtml = richHtml.replaceAll(
+      new RegExp(`https://autobot\\.invalid/article-image/${index}(?!\\d)`, 'g'),
+      safe,
+    );
+  }
+
   for (const [index, image] of richImages.entries()) {
+    if (designedBody && image.remoteUrl) {
+      replaceDesignImage(index, image.remoteUrl);
+      continue;
+    }
     // Use the editor's file-input handler and wait for it to replace the local preview with a hosted asset.
     evaluate(
       editor,
@@ -290,15 +342,7 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
       `正文第 ${index + 1} 张图片上传未完成`,
     );
     if (designedBody) {
-      const hosted = new URL(uploaded);
-      const safe = hosted.href
-        .replaceAll("'", '%27')
-        .replaceAll('"', '%22')
-        .replaceAll('&', '&amp;');
-      richHtml = richHtml.replaceAll(
-        new RegExp(`https://autobot\\.invalid/article-image/${index}(?!\\d)`, 'g'),
-        safe,
-      );
+      replaceDesignImage(index, uploaded);
       continue;
     }
     richHtml = richHtml.replaceAll(
@@ -359,6 +403,46 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
   })()`,
   );
   if (!body) throw new Error('编辑器未完整保留正文、排版或图片，草稿未保存');
+
+  let imageWarning;
+  if (designedBody) {
+    const loaded = await evaluate(
+      editor,
+      `(async () => {
+      const body = (${focusBody}).body;
+      const urls = [...body.querySelectorAll('[style]')].flatMap(element =>
+        [...element.style.backgroundImage.matchAll(/url\\("([^"]+)"\\)/g)].map(match => match[1]));
+      const backgrounds = [...new Set(urls)].map(src => {
+        const image = new body.ownerDocument.defaultView.Image();
+        image.src = src;
+        return image;
+      });
+      return Promise.race([
+        Promise.all([...body.querySelectorAll('img'), ...backgrounds].map(img => img.decode())).then(() => true, () => false),
+        new Promise(resolve => setTimeout(() => resolve(false), 8000)),
+      ]);
+    })()`,
+    );
+    if (!loaded) {
+      if (fillOnly && richImages.some((image) => image.remoteUrl)) {
+        imageWarning =
+          '部分图片未显示。飞书文件分享链接可能返回网页，请将原图下载后改为本地相对路径或内嵌图片。';
+      } else {
+        throw new Error('正文或背景图片未全部加载');
+      }
+    }
+  }
+  if (fillOnly) {
+    evaluate(editor, 'window.scrollTo(0, 0)');
+    return {
+      title,
+      author,
+      editorUrl: evaluate(editor, 'location.href'),
+      status: imageWarning ? '已填入编辑器，部分图片未加载' : '已填入编辑器',
+      images: body.images.length,
+      warnings: imageWarning ? [imageWarning] : [],
+    };
+  }
 
   function clickButton(label, selector = 'button') {
     const found = evaluate(
@@ -440,26 +524,6 @@ export async function runDraft(values, { beforeSave, designedBody } = {}) {
 
   evaluate(editor, 'window.scrollTo(0, 0)');
   capture(editor, '02-保存前.png');
-  if (designedBody) {
-    const loaded = await evaluate(
-      editor,
-      `(async () => {
-      const body = (${focusBody}).body;
-      const urls = [...body.querySelectorAll('[style]')].flatMap(element =>
-        [...element.style.backgroundImage.matchAll(/url\\("([^"]+)"\\)/g)].map(match => match[1]));
-      const backgrounds = [...new Set(urls)].map(src => {
-        const image = new body.ownerDocument.defaultView.Image();
-        image.src = src;
-        return image;
-      });
-      return Promise.race([
-        Promise.all([...body.querySelectorAll('img'), ...backgrounds].map(img => img.decode())).then(() => true, () => false),
-        new Promise(resolve => setTimeout(() => resolve(false), 8000)),
-      ]);
-    })()`,
-    );
-    if (!loaded) throw new Error('正文或背景图片未全部加载，草稿未保存');
-  }
   await beforeSave?.();
   if (!clickButton('保存')) throw new Error('未找到唯一可用的「保存」按钮');
   if (draftId) await setTimeout(2500);

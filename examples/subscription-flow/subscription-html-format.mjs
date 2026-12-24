@@ -1,55 +1,101 @@
-// Runs in a blank browser tab. Template contents stay inert while the document is inspected.
+// Runs in a blank browser tab. The parsed document stays inert.
 export function prepareDesign(source) {
-  const template = document.createElement('template');
-  const body = source.match(/<body\b([^>]*)>([\s\S]*?)<\/body\s*>/i);
-  if (!body) throw new Error('HTML 必须包含完整的 body');
-  const head = document.createElement('template');
-  head.innerHTML = source.slice(0, body.index);
-  template.innerHTML = '<section data-design-root ' + body[1] + '>' + body[2] + '</section>';
-  const root = template.content.firstElementChild;
-  if (template.content.childElementCount !== 1 || root?.tagName !== 'SECTION')
-    throw new Error('HTML 正文结构无效');
-  root.removeAttribute('data-design-root');
-
-  const tags =
-    'section div p span br h1 h2 h3 h4 h5 h6 ul ol li strong b em i u s del sup sub table thead tbody tfoot tr th td blockquote pre code hr a img'
+  // A document without a browsing context parses full documents and fragments without
+  // fetching assets or executing markup. Keep the original ancestors while matching CSS.
+  const parsed = document.implementation.createHTMLDocument('');
+  parsed.documentElement.innerHTML = source;
+  const root = parsed.body;
+  if (parsed.querySelector('base, link[rel~="stylesheet" i]'))
+    throw new Error('暂不支持 base 或外部样式表，请使用内联样式和本地相对路径');
+  const scripts = [...parsed.querySelectorAll('script')];
+  for (const script of scripts) script.remove();
+  const copyButton = root.querySelector('button#copyBtn');
+  if (copyButton?.textContent.trim() === '一键复制全文') {
+    const parent = copyButton.parentElement;
+    copyButton.remove();
+    if (parent.tagName === 'DIV' && !parent.childElementCount && !parent.textContent.trim())
+      parent.remove();
+  }
+  let skippedHover = false;
+  const containers = new Set('DIV MAIN ARTICLE ASIDE HEADER FOOTER FIGURE FIGCAPTION'.split(' '));
+  const tags = new Set(
+    'section p span br h1 h2 h3 h4 h5 h6 ul ol li strong b em i u s del sup sub table thead tbody tfoot tr th td blockquote pre code hr a img'
       .toUpperCase()
-      .split(' ');
-  if (head.content.querySelector('link[rel~="stylesheet" i]'))
-    throw new Error('请将外部样式表内联到 HTML');
+      .split(' '),
+  );
+  for (const element of root.querySelectorAll('*')) {
+    if (
+      element.namespaceURI !== 'http://www.w3.org/1999/xhtml' ||
+      (!tags.has(element.tagName) &&
+        !containers.has(element.tagName) &&
+        element.tagName !== 'STYLE')
+    )
+      throw new Error('正文含不支持的标签 <' + element.localName + '>');
+  }
   const rules = [];
-  for (const style of [
-    ...head.content.querySelectorAll('style'),
-    ...root.querySelectorAll('style'),
-  ]) {
+  for (const style of [...parsed.querySelectorAll('style')]) {
+    if (style.media && style.media.trim().toLowerCase() !== 'all')
+      throw new Error('暂不支持按媒体条件应用的样式，请使用静态 CSS');
     const sheet = new CSSStyleSheet();
-    if (/@/.test(style.textContent)) throw new Error('暂不支持 CSS @规则');
+    if (/(?:^|[;}])\s*@/m.test(style.textContent.replace(/\/\*[\s\S]*?\*\//g, '')))
+      throw new Error('暂不支持 CSS @规则');
     sheet.replaceSync(style.textContent);
     for (const rule of sheet.cssRules) {
-      for (const selector of rule.selectorText.split(',').map((value) => value.trim())) {
-        if (!/^(?:body|[a-z][\w-]*|[.#][\w-]+)$/i.test(selector))
-          throw new Error('暂不支持该 CSS 选择器，请将相关样式写为内联样式');
+      if (!rule.selectorText || rule.cssRules?.length)
+        throw new Error('暂不支持 CSS @规则或嵌套规则');
+      // Attribute values can contain commas, combinators and specificity characters.
+      // Let Chrome match the original selector and count each attribute as one class.
+      const attributes = [];
+      const selectorList = rule.selectorText.replace(
+        /\[(?:[^\]"']|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')*\]/g,
+        (attribute) => '\0' + (attributes.push(attribute) - 1) + '\0',
+      );
+      for (const group of selectorList.split(',')) {
+        const selector = group.trim().replace(/\0(\d+)\0/g, (_, index) => attributes[index]);
+        const weighted = group.trim().replace(/\0\d+\0/g, '.attribute');
+        if (weighted.includes(':hover')) {
+          skippedHover = true;
+          continue;
+        }
+        const compounds = weighted.replace(/\s*[>+~]\s*/g, ' ').split(/\s+/);
+        if (!compounds.every((part) => /^(?:[a-z][\w-]*|\*)?(?:[.#][\w-]+)*$/i.test(part) && part))
+          throw new Error('暂不支持 CSS 选择器 ' + selector + '，请将相关样式写为内联样式');
         rules.push({
           selector,
           style: rule.style,
-          priority: selector[0] === '#' ? 2 : selector[0] === '.' ? 1 : 0,
+          specificity: [
+            (weighted.match(/#/g) ?? []).length,
+            (weighted.match(/\./g) ?? []).length,
+            compounds.filter((part) => /^[a-z]/i.test(part)).length,
+          ],
         });
       }
     }
     style.remove();
   }
-  rules.sort((a, b) => a.priority - b.priority);
+  rules.sort(
+    (a, b) =>
+      a.specificity[0] - b.specificity[0] ||
+      a.specificity[1] - b.specificity[1] ||
+      a.specificity[2] - b.specificity[2],
+  );
   const assets = [];
+  const assetIndices = new Map();
   const assetUrl = (reference) => {
     if (!reference || reference.includes('autobot.invalid'))
       throw new Error('存在空或无效的图片地址');
-    let index = assets.indexOf(reference);
-    if (index < 0) index = assets.push(reference) - 1;
+    let index = assetIndices.get(reference);
+    if (index === undefined) {
+      index = assets.push(reference) - 1;
+      assetIndices.set(reference, index);
+    }
     return 'https://autobot.invalid/article-image/' + index;
   };
-  const formatted = [root, ...root.querySelectorAll('*')];
-  for (const element of formatted) {
-    if (!tags.includes(element.tagName)) throw new Error('正文含不支持的标签 ' + element.tagName);
+  const formatted = [parsed.documentElement, root, ...root.querySelectorAll('*')];
+  const matches = formatted.map((element) =>
+    rules.filter(({ selector }) => element.matches(selector)),
+  );
+  for (const [index, element] of formatted.entries()) {
     const inline = element.style.cssText;
     element.removeAttribute('style');
     const apply = (declarations) => {
@@ -59,10 +105,7 @@ export function prepareDesign(source) {
         element.style.setProperty(name, declarations.getPropertyValue(name), priority);
       }
     };
-    for (const { selector, style } of rules) {
-      if (selector.toLowerCase() === 'body' ? element === root : element.matches(selector))
-        apply(style);
-    }
+    for (const { style } of matches[index]) apply(style);
     const original = document.createElement('div');
     original.style.cssText = inline;
     apply(original.style);
@@ -88,6 +131,12 @@ export function prepareDesign(source) {
           throw new Error('背景图片地址无法解析');
       }
     }
+    if (
+      element.tagName === 'IMG' &&
+      !element.getAttribute('src')?.trim() &&
+      element.hasAttribute('data-src')
+    )
+      element.setAttribute('src', element.getAttribute('data-src'));
     for (const name of element.getAttributeNames()) {
       if (name === 'style') continue;
       if (element.tagName === 'IMG' && ['alt', 'width', 'height', 'src'].includes(name)) continue;
@@ -102,14 +151,20 @@ export function prepareDesign(source) {
       element.removeAttribute(name);
     }
     if (element.tagName === 'IMG')
-      element.setAttribute('src', assetUrl(element.getAttribute('src')));
+      element.setAttribute('src', assetUrl(element.getAttribute('src')?.trim()));
   }
   // UEditor unwraps divs and applies clear:both to paragraphs. Section wrappers
   // keep authored container styling and let text wrap around a floated image group.
-  for (const div of root.querySelectorAll('div')) {
+  for (const div of root.querySelectorAll([...containers].join(','))) {
     const section = document.createElement('section');
     for (const attribute of div.attributes) section.setAttribute(attribute.name, attribute.value);
-    section.append(...div.childNodes);
+    if (div.tagName === 'FIGURE') {
+      section.style.marginTop ||= '1em';
+      section.style.marginBottom ||= '1em';
+      section.style.marginLeft ||= '40px';
+      section.style.marginRight ||= '40px';
+    }
+    while (div.firstChild) section.append(div.firstChild);
     div.replaceWith(section);
   }
   for (const paragraph of root.querySelectorAll('p')) {
@@ -150,17 +205,34 @@ export function prepareDesign(source) {
     frame.append(line);
     line.append(image);
   }
-  const title =
-    head.content.querySelector('title')?.textContent.trim() ||
-    root.querySelector('h1')?.textContent.trim();
-  if (!root.textContent.trim() && !root.querySelector('img')) throw new Error('正文为空');
+  const title = parsed.title.trim() || root.querySelector('h1')?.textContent.trim();
+  if (!root.textContent.trim() && !root.querySelector('img')) {
+    if (scripts.length) throw new Error('跳过脚本后没有静态正文，请先在原应用导出渲染后的 HTML');
+    throw new Error('正文为空');
+  }
   const cover = root.querySelector('img')?.getAttribute('src').split('/').at(-1);
+  const section = parsed.createElement('section');
+  if (root.style.cssText) section.style.cssText = root.style.cssText;
+  section.innerHTML = root.innerHTML;
+  const documentStyle = parsed.documentElement.style.cssText;
+  const outer = parsed.createElement('section');
+  if (documentStyle) {
+    outer.style.cssText = documentStyle;
+    outer.append(section);
+  }
+  const html = (documentStyle ? outer : section).outerHTML;
+  if (new TextEncoder().encode(html).length > 500_000)
+    throw new Error('转换后的正文排版超过 500 KB，请拆分文章');
   return {
     title,
-    html: root.outerHTML,
+    html,
     assets,
     cover,
     imageCount: root.querySelectorAll('img').length,
+    warnings: [
+      ...(scripts.length ? [`已跳过 ${scripts.length} 个脚本，只导入文件中已有的正文。`] : []),
+      ...(skippedHover ? ['已跳过鼠标悬停样式，保留正文默认样式。'] : []),
+    ],
   };
 }
 

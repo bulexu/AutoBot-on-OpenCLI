@@ -1,16 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import {
-  mkdirSync,
-  openSync,
-  closeSync,
-  readFileSync,
-  realpathSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
-import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { basename, dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { browser, runDraft } from './subscription-draft.mjs';
@@ -61,7 +51,22 @@ function inspect(source, callBrowser) {
   }
 }
 
-function decodeImage(reference, directory, inline, index) {
+function feishuFileUrl(reference) {
+  const url = URL.parse(reference);
+  if (
+    !url ||
+    url.protocol !== 'https:' ||
+    url.username ||
+    url.password ||
+    url.port ||
+    !/^(?:[a-z0-9-]+\.)?feishu\.cn$/i.test(url.hostname) ||
+    !/^\/file\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname)
+  )
+    return;
+  return url.href;
+}
+
+function decodeImage(reference, directory, inline) {
   let bytes;
   const token = /^autobot-embedded-(\d+)$/.exec(reference);
   if (token) {
@@ -69,15 +74,32 @@ function decodeImage(reference, directory, inline, index) {
     if (!data) throw new Error('图片数据缺失');
     bytes = Buffer.from(data.slice(data.indexOf(',') + 1), 'base64');
   } else {
-    const path = decodeURIComponent(reference);
+    let path;
+    try {
+      path = decodeURIComponent(reference);
+    } catch {
+      throw new Error('相对图片路径包含无效的 URL 编码');
+    }
     if (/[:?#\\]/.test(path) || isAbsolute(path))
       throw new Error('图片须内嵌或使用 HTML 同目录下的相对路径');
-    const target = realpathSync(resolve(directory, path));
+    let target;
+    try {
+      target = realpathSync(resolve(directory, path));
+    } catch (error) {
+      if (error.code === 'ENOENT') throw new Error('找不到本地图片文件');
+      if (error.code === 'EACCES' || error.code === 'EPERM')
+        throw new Error('无法读取本地图片文件');
+      throw error;
+    }
     const local = relative(directory, target);
     if (!local || local === '..' || local.startsWith('..' + sep) || isAbsolute(local))
       throw new Error('图片路径超出 HTML 所在目录');
     bytes = readLocal(target, maxImage);
   }
+  return { bytes, type: imageType(bytes) };
+}
+
+function imageType(bytes) {
   const magic = bytes.subarray(0, 12).toString('hex');
   const type = magic.startsWith('89504e470d0a1a0a')
     ? ['png', 'png']
@@ -88,24 +110,18 @@ function decodeImage(reference, directory, inline, index) {
         : /^52494646.{8}57454250/.test(magic)
           ? ['webp', 'webp']
           : null;
-  if (!type || bytes.length > maxImage)
-    throw new Error(`第 ${index + 1} 个图片资源格式无效或超过 10 MB`);
-  return {
-    base64: bytes.toString('base64'),
-    mime: 'image/' + type[0],
-    name: `image-${index + 1}.${type[1]}`,
-  };
+  if (!type || bytes.length > maxImage) throw new Error('图片格式无效或超过 10 MB');
+  return type;
 }
 
-export async function runHtml(values, { callBrowser = browser, save = runDraft } = {}) {
+export async function runHtml(values, { callBrowser = browser, fill = runDraft } = {}) {
   const preview = values.preview || process.env.AUTOBOT_FLOW_MODE === 'preview';
   if (!preview && process.env.AUTOBOT_FLOW_INTERACTIVE !== '1')
     throw new Error('请从 Autobot 手动运行 HTML 草稿流程');
   const htmlPath = values.html || chooseHtml();
   if (!isAbsolute(htmlPath) || !/\.html?$/i.test(extname(htmlPath)))
     throw new Error('请指定 HTML 文件的绝对路径');
-  const author = values.author?.trim();
-  if (!author) throw new Error('请填写作者');
+  const author = values.author?.trim() ?? '';
   const admin = URL.parse(values.url ?? '');
   if (
     admin?.origin !== 'https://oa.feishu.cn' ||
@@ -116,23 +132,34 @@ export async function runHtml(values, { callBrowser = browser, save = runDraft }
     throw new Error('请填写有效的飞书订阅号「新建内容」后台地址');
 
   const inline = [];
-  const source = new TextDecoder('utf-8', { fatal: true })
-    .decode(readLocal(htmlPath, 30_000_000))
-    .replace(embedded, (data) => `autobot-embedded-${inline.push(data) - 1}`);
+  const input = readLocal(htmlPath, 30_000_000);
+  let source;
+  try {
+    source = new TextDecoder('utf-8', { fatal: true }).decode(input);
+  } catch {
+    throw new Error('HTML 文件不是有效的 UTF-8，请另存为 UTF-8 后重试');
+  }
+  source = source.replace(embedded, (data) => `autobot-embedded-${inline.push(data) - 1}`);
+  if (Buffer.byteLength(source) > 500_000)
+    throw new Error('HTML 正文和样式超过 500 KB，请拆分文章');
   const design = inspect(source, callBrowser);
   const title = values.title?.trim() || design.title || basename(htmlPath, extname(htmlPath));
-  const images = design.assets.map((reference, index) =>
-    decodeImage(reference, dirname(realpathSync(htmlPath)), inline, index),
-  );
-  let cover;
-  if (values.cover) {
-    if (!isAbsolute(values.cover) || !/\.(?:png|jpe?g)$/i.test(values.cover))
-      throw new Error('封面须为 PNG 或 JPG 文件的绝对路径');
-    cover = readLocal(values.cover, maxImage);
-    if (!cover.length) throw new Error('封面文件为空');
-  }
-  const first = images[Number(design.cover)];
-  if (!cover && !first) throw new Error('正文无图片，请提供封面');
+  const directoryOfHtml = dirname(realpathSync(htmlPath));
+  const images = design.assets.map((reference, index) => {
+    try {
+      const remoteUrl = feishuFileUrl(reference);
+      if (remoteUrl) return { remoteUrl };
+      const { bytes, type } = decodeImage(reference, directoryOfHtml, inline);
+      return {
+        base64: bytes.toString('base64'),
+        mime: 'image/' + type[0],
+        name: `image-${index + 1}.${type[1]}`,
+      };
+    } catch (error) {
+      const reason = error.path ? '本地图片不可读取' : error.message;
+      throw new Error(`第 ${index + 1} 个图片资源（含背景图）：${reason}`);
+    }
+  });
   if (preview)
     return {
       title,
@@ -140,61 +167,26 @@ export async function runHtml(values, { callBrowser = browser, save = runDraft }
       status: '只读预览',
       images: design.imageCount,
       imageAssets: images.length,
+      warnings: design.warnings ?? [],
+      linkedImages: images.filter((image) => image.remoteUrl).length,
     };
 
-  const profile = process.env.AUTOBOT_FLOW_STATE;
-  if (!profile) throw new Error('缺少 Autobot 流程状态目录');
-  const directory = join(profile, 'subscription-html-drafts');
-  mkdirSync(directory, { recursive: true });
-  const fingerprint = createHash('sha256')
-    .update(
-      JSON.stringify([
-        admin.pathname.replace(/\/$/, ''),
-        title,
-        author,
-        design.html,
-        images,
-        cover?.toString('base64'),
-      ]),
-    )
-    .digest('hex');
-  const receiptPath = join(directory, fingerprint + '.json');
-  try {
-    closeSync(openSync(receiptPath, 'wx'));
-  } catch (error) {
-    if (error.code !== 'EEXIST') throw error;
-    const existing = readFileSync(receiptPath, 'utf8');
-    if (!existing) throw new Error('同一稿件正在处理或上次保存结果待核对，请检查飞书草稿列表');
-    const receipt = JSON.parse(existing);
-    callBrowser(`subscription-html-saved-${process.pid}`, 'open', receipt.draftUrl);
-    return { ...receipt, status: '已打开已有草稿' };
-  }
-
-  let saveAttempted = false;
-  try {
-    const result = await save(
-      {
-        url: admin.href,
-        author,
-        articleData: { title, html: design.html, markdown: title, images },
-        coverData: cover ?? Buffer.from(first.base64, 'base64'),
-        coverMime: cover ? (/\.png$/i.test(values.cover) ? 'image/png' : 'image/jpeg') : first.mime,
-        normalizeCover: true,
-        coverActions: { sourceLabel: '从本地上传', nextLabel: '下一步', confirmLabel: '确定' },
-      },
-      {
-        designedBody: snapshotDesign.toString(),
-        beforeSave: () => {
-          saveAttempted = true;
-        },
-      },
-    );
-    writeFileSync(receiptPath, JSON.stringify(result));
-    return { ...result, imageAssets: images.length };
-  } catch (error) {
-    if (!saveAttempted) rmSync(receiptPath);
-    throw error;
-  }
+  const result = await fill(
+    {
+      url: admin.href,
+      author,
+      articleData: { title, html: design.html, markdown: title, images },
+    },
+    {
+      designedBody: snapshotDesign.toString(),
+      fillOnly: true,
+    },
+  );
+  return {
+    ...result,
+    imageAssets: images.length,
+    warnings: [...(design.warnings ?? []), ...(result.warnings ?? [])],
+  };
 }
 
 if (
@@ -209,7 +201,6 @@ if (
         url: { type: 'string' },
         author: { type: 'string' },
         title: { type: 'string' },
-        cover: { type: 'string' },
         preview: { type: 'boolean' },
       },
     });

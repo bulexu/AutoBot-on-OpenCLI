@@ -1,7 +1,7 @@
 {
   "manifest": {
     "id": "subscription-html-draft",
-    "version": "1.1.0",
+    "version": "2.0.1",
     "schemaVersion": 1,
     "endpoints": [
       {
@@ -26,21 +26,13 @@
       },
       {
         "key": "author",
-        "label": "作者",
-        "type": "string",
-        "required": true
+        "label": "作者（可选）",
+        "type": "string"
       },
       {
         "key": "title",
         "label": "标题（留空使用 HTML 标题）",
         "type": "string"
-      },
-      {
-        "key": "coverPath",
-        "label": "封面图片（留空使用正文第一张图）",
-        "type": "string",
-        "required": false,
-        "fileExtensions": [".png", ".jpg", ".jpeg"]
       }
     ]
   },
@@ -56,8 +48,7 @@
           "html": "htmlPath",
           "url": "adminUrl",
           "author": "author",
-          "title": "title",
-          "cover": "coverPath"
+          "title": "title"
         },
         "env": {},
         "credentials": []
