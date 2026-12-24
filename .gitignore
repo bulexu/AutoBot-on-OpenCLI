@@ -13,3 +13,9 @@ dist/
 renderer-dist/
 
 /outputs/
+
+.DS_Store
+/.claude/worktrees/
+/.lark-cli/cache/
+/docs/ixspy-run-*.md
+/examples/dist.zip
