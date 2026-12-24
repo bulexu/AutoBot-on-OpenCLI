@@ -12,3 +12,5 @@ dist/
 
 renderer-dist/
 outputs/
+
+/outputs/
